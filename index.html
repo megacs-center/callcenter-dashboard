@@ -12859,13 +12859,27 @@ setInterval(()=>{
     let startRow=0;
     if(vals.length && /커뮤니티\s*모니터링\s*월간\s*보고/.test(String(vals[0]?.[0]||''))) startRow=1;
     while(startRow<vals.length && (vals[startRow]||[]).every(v=>String(v??'').trim()==='')) startRow++;
-    let html='<table class="cmr-excel-webtable"><colgroup><col><col><col><col><col></colgroup><tbody>';
+    // Excel의 완전 빈 행은 웹에서 숨기고, 병합셀 rowspan은 실제 표시되는 행 수 기준으로 재계산
+    const visibleRows=[];
     for(let r=startRow;r<vals.length;r++){
+      const row=vals[r]||[];
+      const hasValue=row.some(v=>String(v??'').trim()!=='');
+      if(hasValue) visibleRows.push(r);
+    }
+    const visibleSet=new Set(visibleRows);
+    const visibleRowspan=(merge)=>{
+      if(!merge) return 1;
+      let n=0;
+      for(let rr=merge.s.r;rr<=merge.e.r;rr++) if(visibleSet.has(rr)) n++;
+      return Math.max(1,n);
+    };
+    let html='<table class="cmr-excel-webtable"><colgroup><col><col><col><col><col></colgroup><tbody>';
+    for(const r of visibleRows){
       const row=vals[r]||[]; const cls=rowClass(row,r); const nonEmpty=row.filter(v=>String(v??'').trim()!=='').length;
       html+=`<tr class="${cls}">`;
       for(let c=0;c<5;c++){
         if(coveredByMerge(merges,r,c)) continue;
-        let merge=mergeForCell(merges,r,c); let rowspan=merge?merge.e.r-merge.s.r+1:1, colspan=merge?merge.e.c-merge.s.c+1:1;
+        let merge=mergeForCell(merges,r,c); let rowspan=visibleRowspan(merge), colspan=merge?merge.e.c-merge.s.c+1:1;
         let v=row[c]??'';
         // Excel에서 A열 텍스트가 빈 셀 위로 흘러가는 상단/설명 행은 웹에서 전체 폭으로 표현
         if(c===0 && !merge && nonEmpty===1 && String(v).trim() && (r<24 || cls==='cmr-xl-section' || cls==='cmr-xl-note')) colspan=5;
