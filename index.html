@@ -990,6 +990,7 @@ th{position:sticky;top:0;background:#f8fafc}
 #call .call-two-charts .detail-chart-box{
   height:300px !important;
 }
+.cmr-table td[rowspan]{vertical-align:middle}.cmr-table td[rowspan] .cmr-no{min-height:148px}.cmr-table td[rowspan] select,.cmr-table td[rowspan] textarea{min-height:148px}.cmr-fixed-item{background:#eef3fb!important;color:#233f64;font-weight:900;text-align:center;vertical-align:middle!important;padding:10px 6px!important;line-height:1.45}.cmr-watch-first td,.cmr-watch-second td{height:74px}.cmr-watch-first textarea,.cmr-watch-second textarea{min-height:74px}
 @media(max-width:900px){
   #call .call-two-charts{
     grid-template-columns:1fr !important;
@@ -2925,6 +2926,51 @@ tr.saturday .perf-weekday-badge{background:#e3f1ff;color:#2672bb}tr.sunday .perf
   text-align:right;
 }
 
+
+/* ===== 목표관리 / 차년도 예측 ===== */
+.goal-page{padding-bottom:28px}
+.goal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin:3px 0 12px}
+.goal-title{font-size:19px;font-weight:950;color:#0f2c52}
+.goal-sub{font-size:10.5px;color:#75859a;margin-top:4px}
+.goal-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.goal-year-badge{padding:8px 12px;border:1px solid #dbe5ef;border-radius:9px;background:#fff;font-size:11px;font-weight:900;color:#35516f}
+.goal-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.goal-summary .card{padding:13px 15px}
+.goal-summary-label{font-size:10.5px;color:#60748b;font-weight:900}
+.goal-summary-value{font-size:23px;font-weight:950;color:#173b67;margin-top:7px}
+.goal-summary-sub{font-size:9px;color:#8b98a8;margin-top:4px}
+.goal-note{padding:10px 13px;margin-bottom:10px;font-size:10px;line-height:1.55;color:#52677f;background:#f9fbfd}
+.goal-note b{color:#173b67}
+.goal-table-card{overflow:hidden}
+.goal-table-wrap{overflow:auto;max-height:680px}
+.goal-table{border-collapse:separate;border-spacing:0;width:100%;min-width:2050px;font-size:9.5px}
+.goal-table th,.goal-table td{border-right:1px solid #dfe6ee;border-bottom:1px solid #dfe6ee;padding:6px 7px;text-align:right;white-space:nowrap}
+.goal-table th{position:sticky;top:0;z-index:5;background:#edf3f9;color:#304b68;text-align:center;font-weight:950}
+.goal-table th:nth-child(1),.goal-table th:nth-child(2){z-index:7}
+.goal-table th:nth-child(1),.goal-table td:nth-child(1){position:sticky;left:0;min-width:120px;text-align:left}
+.goal-table th:nth-child(2),.goal-table td:nth-child(2){position:sticky;left:120px;min-width:155px;text-align:left}
+.goal-table td:nth-child(1){background:#f5f8fb;font-weight:950;color:#284765;z-index:3}
+.goal-table td:nth-child(2){background:#fff;font-weight:850;color:#35516f;z-index:3}
+.goal-table .goal-base{background:#f5f7fa;color:#42566d;font-weight:800}
+.goal-table .goal-policy{background:#f7f9fc;color:#42566d}
+.goal-table .goal-trend{background:#eef6ff;color:#174f8d;font-weight:900}
+.goal-table .goal-recommend{background:#fff8dc;color:#6f5810;font-weight:950}
+.goal-table .goal-final{background:#eefaf3;color:#187447;font-weight:950}
+.goal-table .goal-total{background:#eef3f8;font-weight:950}
+.goal-table .goal-season{background:#fff4bf;font-weight:950}
+.goal-table .goal-edit-input{width:82px;height:27px;border:1px solid #cfd9e5;border-radius:6px;text-align:right;padding:0 6px;font:inherit;font-weight:900;color:#173b67;background:#fff}
+.goal-group-start td{border-top:2px solid #aebdcd}
+.goal-status{font-size:9.5px;color:#7b8999;margin-top:8px}
+.goal-rule-warn{display:none;color:#b45309;font-weight:800}
+@media(max-width:1100px){.goal-summary{grid-template-columns:repeat(2,1fr)}.goal-head{flex-direction:column}}
+
+
+.goal-progress-wrap{display:flex;align-items:center;gap:8px;min-width:120px}
+.goal-progress-bar{width:86px;height:7px;background:#e8eef5;border-radius:99px;overflow:hidden}
+.goal-progress-fill{height:100%;background:#4d79a8;border-radius:99px}
+.goal-progress-text{font-weight:950;color:#274a6f}
+.goal-target-cell{background:#f7f9fc;font-weight:900}
+
 </style>
 
 <style>
@@ -3288,6 +3334,15 @@ tbody tr:hover{background:#fbfdff}
 /* 반응형에서 원래 구조 보호 */
 @media (max-width:1100px){.main{padding-left:12px;padding-right:12px}}
 </style>
+
+<style id="cmrManualReportStyles">
+.cmr-page{padding:2px 0 28px;font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}.cmr-page input,.cmr-page textarea,.cmr-page select,.cmr-page button{font-family:inherit}.cmr-toolbar{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:17px 18px;margin-bottom:14px}.cmr-kicker{font-size:11px;letter-spacing:1.2px;font-weight:900;color:#59739b}.cmr-toolbar-title{font-size:21px;font-weight:950;color:#173b67;margin-top:3px}.cmr-toolbar-sub{font-size:13px;color:#6d7d90;margin-top:5px;line-height:1.55}.cmr-controls{display:flex;flex-wrap:wrap;align-items:end;justify-content:flex-end;gap:7px}.cmr-controls label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:800;color:#66778e}.cmr-controls select{min-width:88px;padding:8px 9px;border:1px solid #d6dfeb;border-radius:7px;background:#fff;color:#263c5b;font-size:12px}.cmr-sheet{padding:25px 28px;background:#fff}.cmr-report-title{font-size:21px;font-weight:950;color:#132845;margin-bottom:24px}.cmr-meta{font-size:13px;line-height:1.8;margin-bottom:14px}.cmr-meta>div{display:flex;align-items:center;gap:5px}.cmr-meta input{border:none;border-bottom:1px solid transparent;flex:1;min-width:180px;padding:4px 6px;font-size:13px;line-height:1.6;color:#26384e;background:transparent}.cmr-meta input:focus{outline:none;border-bottom-color:#7d9bc4;background:#f8fbff}.cmr-guide{background:#f1f3f5;border:1px solid #e1e5ea;padding:12px 14px;font-size:12px;line-height:1.85;color:#283a52;margin-bottom:20px}.cmr-guide-title{font-size:13px;font-weight:950;color:#1e334f;margin-bottom:3px}.cmr-section{margin-top:21px}.cmr-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.cmr-section-title{font-size:15px;font-weight:950;color:#193454;margin-bottom:8px}.cmr-section-head .cmr-section-title{margin-bottom:0}.cmr-muted{font-size:11px;font-weight:700;color:#7d8999}.cmr-large-input{display:block;width:100%;resize:vertical;min-height:135px;border:1px solid #d9e1eb;border-radius:6px;padding:12px 13px;font-size:13px;line-height:1.75;color:#27394f;background:#fff;box-shadow:inset 0 1px 2px #00000005}.cmr-large-input::placeholder,.cmr-table input::placeholder,.cmr-table textarea::placeholder{color:#8a96a6;opacity:1}.cmr-large-input:focus,.cmr-table textarea:focus,.cmr-table input:focus,.cmr-table select:focus{outline:2px solid #aac3e5;outline-offset:-1px}.cmr-table-wrap{overflow-x:auto;border:1px solid #c8d3e2}.cmr-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}.cmr-table th{background:#173b67;color:#fff;border:1px solid #9eb0c8;padding:8px 6px;text-align:center;font-size:12px;line-height:1.4;font-weight:900}.cmr-table td{border:1px solid #c8d3e2;padding:0;vertical-align:top;background:#fff}.cmr-table th.no{width:44px}.cmr-table th.type{width:92px}.cmr-table th.issue{width:230px}.cmr-table th.item{width:120px}.cmr-table th.action{width:58px}.cmr-table .cmr-no{display:flex;align-items:center;justify-content:center;min-height:74px;font-size:12px;font-weight:900;color:#415875}.cmr-table input,.cmr-table select,.cmr-table textarea{width:100%;height:100%;min-height:74px;border:0;border-radius:0;padding:10px 10px;font-size:12px;line-height:1.65;background:#fff;color:#27394f;letter-spacing:0;word-break:keep-all}.cmr-table textarea{resize:vertical;min-height:74px;overflow-wrap:anywhere}.cmr-table select{cursor:pointer;padding-right:26px}.cmr-row-del{display:flex;margin:20px auto 0;border:1px solid #dfb6b6;background:#fff8f8;color:#a84444;border-radius:5px;padding:5px 7px;font-size:11px;cursor:pointer}.cmr-row-del:hover{background:#fdecec}.cmr-add-row{border:1px solid #9bb1ce;background:#f4f8fd;color:#234d82;border-radius:6px;padding:7px 11px;font-size:11px;font-weight:900;cursor:pointer}.cmr-add-row:hover{background:#eaf2fc}.cmr-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;border-top:1px solid #e1e7ee;padding-top:12px;font-size:11px;color:#7b8796}.cmr-footer .saved{color:#25734d;font-weight:900}.cmr-footer .warn{color:#b15f23;font-weight:900}
+
+.cmr-excel-preview{padding:20px 22px;background:#fff;margin-bottom:14px}.cmr-excel-preview-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}.cmr-excel-preview-title{font-size:18px;font-weight:950;color:#173b67}.cmr-excel-preview-sub{font-size:11px;color:#718096;margin-top:4px}.cmr-excel-preview-badge{font-size:10px;font-weight:900;color:#315783;background:#edf4fc;border:1px solid #c8d9ee;border-radius:999px;padding:5px 9px}.cmr-excel-websheet{overflow-x:auto;background:#fff}.cmr-excel-webtable{width:100%;min-width:900px;border-collapse:collapse;table-layout:fixed;font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",Arial,sans-serif;font-size:11px;color:#202c3b}.cmr-excel-webtable col:nth-child(1){width:6%}.cmr-excel-webtable col:nth-child(2){width:10%}.cmr-excel-webtable col:nth-child(3){width:27%}.cmr-excel-webtable col:nth-child(4){width:15%}.cmr-excel-webtable col:nth-child(5){width:42%}.cmr-excel-webtable td{border:1px solid #bfc8d3;padding:6px 8px;vertical-align:top;white-space:pre-wrap;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;background:#fff}.cmr-excel-webtable tr.cmr-xl-blank td{height:9px;padding:0;border-color:transparent}.cmr-excel-webtable tr.cmr-xl-title td{font-size:17px;font-weight:950;color:#132845;border:0;padding:6px 3px 12px}.cmr-excel-webtable tr.cmr-xl-meta td{border:0;padding:3px 3px;font-size:11px}.cmr-excel-webtable tr.cmr-xl-guide-title td{background:#e9edf2;font-weight:950;color:#23374e}.cmr-excel-webtable tr.cmr-xl-guide td{background:#f3f5f7;border-color:#e2e7ec}.cmr-excel-webtable tr.cmr-xl-section td{border:0!important;padding:12px 3px 7px;font-size:13px;font-weight:950;color:#193454;background:#fff}.cmr-excel-webtable tr.cmr-xl-header td{background:#173b67;color:#fff;font-weight:900;text-align:center;vertical-align:middle;border-color:#8fa5bf}.cmr-excel-webtable td.cmr-xl-no{text-align:center;font-weight:900;vertical-align:middle}.cmr-excel-webtable td.cmr-xl-type{text-align:center;font-weight:800;vertical-align:middle}.cmr-excel-webtable td.cmr-xl-item{text-align:center;font-weight:800;vertical-align:middle;background:#f5f7fa}.cmr-excel-webtable tr.cmr-xl-note td{font-size:10px;color:#607086;background:#fafbfc}.cmr-excel-webtable .cmr-xl-singleline{border-left:0!important;border-right:0!important}.cmr-excel-webtable td[contenteditable="true"]{outline:2px dashed #5c8fd1;outline-offset:-2px;background:#fffdf1!important;cursor:text}.cmr-excel-webtable td[contenteditable="true"]:focus{outline:2px solid #1f6fd1;background:#fff!important}.cmr-excel-preview.cmr-editing{box-shadow:0 0 0 2px #8bb4e6 inset}.cmr-controls button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:900px){.cmr-toolbar{flex-direction:column}.cmr-controls{justify-content:flex-start}.cmr-sheet{padding:18px 14px}.cmr-table{min-width:820px}.cmr-meta>div{display:block}.cmr-meta input{width:100%;margin-top:2px}}
+@media print{body{background:#fff!important}.sidebar,.topbar,.cmr-toolbar,.cmr-add-row,.cmr-row-del,.cmr-footer{display:none!important}.main{margin:0!important;padding:0!important}.section{display:none!important}#community{display:block!important}.cmr-sheet,.cmr-excel-preview{box-shadow:none!important;border:0!important;padding:0!important}.cmr-large-input,.cmr-table input,.cmr-table select,.cmr-table textarea,.cmr-meta input{border:0!important;outline:0!important;appearance:none!important;-webkit-appearance:none!important}.cmr-table textarea{resize:none!important}.cmr-page{padding:0!important}}
+</style>
+
 </head>
 <body class="auth-pending">
 <div id="authGate" class="auth-gate">
@@ -3324,6 +3379,7 @@ tbody tr:hover{background:#fbfdff}
     <button data-target="community">💬　<span>커뮤니티</span></button>
     <div class="sep"></div>
     <button data-target="performanceDaily" data-role="admin" style="display:none">▣　<span>일일현황</span></button>
+    <button data-target="goalManagement" data-role="admin" style="display:none">◎　<span>목표관리</span></button>
     <button data-target="admin" data-role="admin" style="display:none">🔒　<span>관리자</span></button>
   </div>
 </aside>
@@ -3547,7 +3603,7 @@ tbody tr:hover{background:#fbfdff}
       <div class="spark"><canvas id="spChat"></canvas></div>
     </div>
   </div>
-  <div class="bottom-summary-note">※ 건수 지표는 선택 기간 합계, CPH는 운영일 평균 기준이며, 비교값은 직전 동기간 및 전년 동기간과 비교한 값입니다.</div>
+  <div class="bottom-summary-note">※ 건수 지표는 선택 기간 합계이며, CPH는 (총응답호 + 아웃콜) ÷ 총근무시간으로 산출합니다. 비교값은 직전 동기간 및 전년 동기간과 비교한 값입니다.</div>
 </section>
 
 
@@ -4234,112 +4290,190 @@ tbody tr:hover{background:#fbfdff}
 
 
 <section id="community" class="section">
-  <div class="community-page">
-    <div class="community-head">
+  <div class="cmr-page">
+    <div class="cmr-toolbar card">
       <div>
-        <div class="community-title">💬 커뮤니티</div>
-        <div class="community-sub">교육 서비스 관련 커뮤니티 언급을 긍정·부정·기타로 구분하여 항목별 동향을 분석합니다.</div>
+        <div class="cmr-kicker">COMMUNITY MONTHLY REPORT</div>
+        <div class="cmr-toolbar-title">커뮤니티 모니터링 월간 보고</div>
+        <div class="cmr-toolbar-sub">원본 월간보고 Excel을 업로드하면 병합 구조를 유지한 웹 보고서로 표시합니다. 웹보기 화면에서 직접 편집할 수 있습니다.</div>
+      </div>
+      <div class="cmr-controls">
+        <label>연도 <select id="cmrYear"></select></label>
+        <label>월 <select id="cmrMonth"></select></label>
+        <input type="file" id="cmrExcelInput" accept=".xlsx,.xls" hidden>
+        <button type="button" class="btn secondary" id="cmrExcelBtn">원본 Excel 업로드</button>
+        <button type="button" class="btn secondary" id="cmrViewExcelBtn" disabled>원본 웹보기</button>
+        <button type="button" class="btn secondary" id="cmrEditViewBtn" disabled>편집</button>
+        <button type="button" class="btn primary" id="cmrSaveBtn">저장</button>
+        <button type="button" class="btn secondary" id="cmrPrintBtn">인쇄 / PDF</button>
       </div>
     </div>
 
-    <div class="card community-filterbar">
-      <div class="community-filter-unit"><label>연도</label><select id="communityYear"></select></div>
-      <div class="community-filter-unit"><label>항목</label><select id="communityItem"></select></div>
-      <div class="community-filter-unit community-period-unit">
-        <label>기간</label>
-        <select id="communityStartMonth"></select><span>~</span><select id="communityEndMonth"></select>
-      </div>
-      <button class="btn primary" id="communitySearchBtn" type="button">조회</button>
-      <div class="community-filter-note" id="communityStatus">데이터 로딩 전</div>
+    <div class="cmr-excel-preview card" id="cmrExcelPreview" style="display:none">
+      <div class="cmr-excel-websheet" id="cmrExcelWebsheet"></div>
     </div>
 
-    <div class="community-kpis">
-      <div class="card community-kpi">
-        <div class="community-kpi-label">총 언급</div>
-        <div class="community-kpi-value" id="communityKpiTotal">-</div>
-        <div class="community-kpi-sub">선택기간 기준</div>
-      </div>
-      <div class="card community-kpi positive">
-        <div class="community-kpi-label">긍정 언급</div>
-        <div class="community-kpi-value" id="communityKpiPos">-</div>
-        <div class="community-kpi-rate" id="communityKpiPosRate">-</div>
-        <div class="community-progress"><i id="communityPosBar"></i></div>
-      </div>
-      <div class="card community-kpi negative">
-        <div class="community-kpi-label">부정 언급</div>
-        <div class="community-kpi-value" id="communityKpiNeg">-</div>
-        <div class="community-kpi-rate" id="communityKpiNegRate">-</div>
-        <div class="community-progress"><i id="communityNegBar"></i></div>
-      </div>
-      <div class="card community-kpi other">
-        <div class="community-kpi-label">기타 언급</div>
-        <div class="community-kpi-value" id="communityKpiOther">-</div>
-        <div class="community-kpi-rate" id="communityKpiOtherRate">-</div>
-        <div class="community-progress"><i id="communityOtherBar"></i></div>
-      </div>
-    </div>
+    <div class="cmr-sheet card" id="cmrSheet">
+      <div class="cmr-report-title" id="cmrReportTitle">(2026년 11월) 커뮤니티 모니터링 월간 보고</div>
 
-    <div class="community-issue-grid">
-      <div class="card community-issue-card positive">
-        <div class="community-issue-head"><span>긍정 주요 내용</span><b id="communityPosHead">-</b></div>
-        <div id="communityPosIssues" class="community-issue-list"></div>
+      <div class="cmr-meta">
+        <div><b>· 목적 :</b> <input id="cmrPurpose" value="커뮤니티에서 반복 수집되는 내용 중 브랜드·강사·상품 관점에서 예외주시할 사항과 그 이유, 추가로 확인할 사항을 정리함."></div>
+        <div><b>· 담당 :</b> <input id="cmrOwner" value="학습지원팀"></div>
       </div>
-      <div class="card community-issue-card negative">
-        <div class="community-issue-head"><span>부정 주요 내용</span><b id="communityNegHead">-</b></div>
-        <div id="communityNegIssues" class="community-issue-list"></div>
-      </div>
-      <div class="card community-issue-card other">
-        <div class="community-issue-head"><span>기타 주요 내용</span><b id="communityOtherHead">-</b></div>
-        <div id="communityOtherIssues" class="community-issue-list"></div>
-      </div>
-    </div>
 
-    <div class="community-chart-grid">
-      <div class="card community-chart-card trend">
-        <div class="community-card-title">월별 언급량 추이 <span id="communityTrendItem"></span></div>
-        <div class="community-chart-box"><canvas id="communityTrendChart"></canvas></div>
+      <div class="cmr-guide">
+        <div class="cmr-guide-title">읽는 법</div>
+        <div>· 수집 게시글은 모니터링 중 눈에 띈 글 위주로 규모·비중·타사 비교로 해석하지 않음</div>
+        <div>· 이 보고서는 건수가 아니라 ‘같은 내용이 반복 수집되는가’를 주요 근거로 판단함.</div>
+        <div>· 모니터링 대상 커뮤니티는 수만휘, 오르비, 기출비, 디시인사이드 등 일일 모니터링 대상 커뮤니티와 동일</div>
       </div>
-      <div class="card community-chart-card ratio">
-        <div class="community-card-title">감성 비율 <span id="communityRatioItem"></span></div>
-        <div class="community-chart-box"><canvas id="communityRatioChart"></canvas></div>
-      </div>
-      <div class="card community-compare-card">
-        <div class="community-card-title">항목별 현황 <span>(선택기간)</span></div>
-        <div class="community-compare-head">
-          <span>항목</span><span>총 언급</span><span>감성 비율</span>
+
+      <section class="cmr-section">
+        <div class="cmr-section-title">1. 결론</div>
+        <textarea id="cmrConclusion" class="cmr-large-input" rows="9" placeholder="예) 가. 11월 기준 예외주시 사항은 크게 ...\n나. 11월 주요 직후 특이 동향 두 가지 ..."></textarea>
+      </section>
+
+      <section class="cmr-section">
+        <div class="cmr-section-head">
+          <div class="cmr-section-title">2. 예의주시 사항</div>
+          <button type="button" class="cmr-add-row" data-table="watch">＋ 행 추가</button>
         </div>
-        <div id="communityCompareBody"></div>
+        <div class="cmr-table-wrap">
+          <table class="cmr-table" data-table="watch">
+            <thead><tr><th class="no">No</th><th class="type">구분</th><th class="issue">주요 사항</th><th class="item">항목</th><th>내용</th><th class="action">관리</th></tr></thead>
+            <tbody id="cmrWatchBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="cmr-section">
+        <div class="cmr-section-head">
+          <div class="cmr-section-title">3. 지속 관찰 사항 <span class="cmr-muted">(반복 기준은 충족했으나 11월에는 수집되지 않음)</span></div>
+          <button type="button" class="cmr-add-row" data-table="observe">＋ 행 추가</button>
+        </div>
+        <div class="cmr-table-wrap">
+          <table class="cmr-table" data-table="observe">
+            <thead><tr><th class="no">No</th><th class="type">구분</th><th class="issue">사항</th><th class="item">항목</th><th>내용</th><th class="action">관리</th></tr></thead>
+            <tbody id="cmrObserveBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="cmr-section">
+        <div class="cmr-section-head">
+          <div class="cmr-section-title">4. 단발성이지만 지속적인 확인이 필요한 사항 <span class="cmr-muted">(반복 기준 미충족)</span></div>
+          <button type="button" class="cmr-add-row" data-table="single">＋ 행 추가</button>
+        </div>
+        <div class="cmr-table-wrap">
+          <table class="cmr-table" data-table="single">
+            <thead><tr><th class="no">No</th><th class="type">구분</th><th class="issue">사항</th><th class="item">항목</th><th>내용</th><th class="action">관리</th></tr></thead>
+            <tbody id="cmrSingleBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="cmr-section">
+        <div class="cmr-section-head">
+          <div class="cmr-section-title">5. 반복 기준은 충족했으나 주의 사항에서 제외한 것</div>
+          <button type="button" class="cmr-add-row" data-table="exclude">＋ 행 추가</button>
+        </div>
+        <div class="cmr-table-wrap">
+          <table class="cmr-table" data-table="exclude">
+            <thead><tr><th class="no">No</th><th class="type">구분</th><th class="issue">사항</th><th class="item">항목</th><th>내용</th><th class="action">관리</th></tr></thead>
+            <tbody id="cmrExcludeBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="cmr-section">
+        <div class="cmr-section-title">6. 시기 패턴</div>
+        <textarea id="cmrSeasonPattern" class="cmr-large-input" rows="7" placeholder="예) 가. 수능 직후(11월): ...\n나. 모의평가 직후(5·9·10월): ..."></textarea>
+      </section>
+
+      <div class="cmr-footer">
+        <span id="cmrSaveStatus">자동 저장은 브라우저에 보관되며, 저장 버튼은 Firebase에도 저장을 시도합니다.</span>
+        <button type="button" class="btn secondary" id="cmrClearBtn">현재 월 내용 비우기</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="goalManagement" class="section">
+  <div class="goal-page">
+    <div class="goal-head">
+      <div>
+        <div class="goal-title">◎ 목표관리 / 차년도 예측</div>
+        <div class="goal-sub">2025년 대비 2026년의 실제 변화 흐름을 월별로 계산하고, 그 변화 흐름을 2026년 대비 2027년 목표예측에 연계합니다.</div>
+      </div>
+      <div class="goal-actions">
+        <span class="goal-year-badge" id="goalYearBadge">2027 목표</span>
+        <button class="btn secondary" id="goalGenerateBtn" type="button">권고안 재산출</button>
+        <button class="btn secondary" id="goalEditBtn" type="button">관리자 수정</button>
+        <button class="btn primary" id="goalSaveBtn" type="button">목표 확정</button>
       </div>
     </div>
 
-    <div class="card community-detail-card">
-      <div class="community-detail-head">
-        <div>
-          <div class="community-card-title">월별 상세 분석 <span id="communityDetailItem"></span></div>
-          <div class="community-detail-sub">엑셀의 월별 긍정·부정·기타 주요 내용을 그대로 확인합니다.</div>
-        </div>
+    <div class="goal-summary">
+      <div class="card"><div class="goal-summary-label">기준연도</div><div class="goal-summary-value" id="goalBaseYear">-</div><div class="goal-summary-sub">가장 최근 실적연도</div></div>
+      <div class="card"><div class="goal-summary-label">콜 최근 추세</div><div class="goal-summary-value" id="goalCallTrend">-</div><div class="goal-summary-sub">전년 동기간 대비</div></div>
+      <div class="card"><div class="goal-summary-label">채팅 최근 추세</div><div class="goal-summary-value" id="goalChatTrend">-</div><div class="goal-summary-sub">전년 동기간 대비</div></div>
+      <div class="card"><div class="goal-summary-label">목표 예측 방식</div><div class="goal-summary-value" id="goalProgress">전년비 연계</div><div class="goal-summary-sub">2025→2026 변화 → 2026→2027 목표</div></div>
+    </div>
+
+    <div class="card goal-note">
+      <b>2027 목표 산정 기준</b><br>
+      <span style="display:inline-block;margin-top:5px">① <b>기준 데이터</b> : 일일 운영실적의 2025년 1월~2026년 최신 실제데이터를 사용합니다.</span><br>
+      <span>② <b>2026 연말예상</b> : 실제 데이터가 있는 월은 원데이터를 그대로 사용하고, 미확정월은 2025년 동월 실적에 2026년 전년 동기간 변화율을 반영합니다.</span><br>
+      <span>③ <b>기본 원칙</b> : 각 월의 <b>2025년 → 2026년 실제/예상 변화</b>를 먼저 계산하고, 동일한 변화 방향을 <b>2026년 → 2027년 목표예측</b>에 연계합니다.</span><br>
+      <span>④ <b>건수형 지표</b> : 문의·응답·챗봇·메일·스마트러닝·교재 등은 월별 전년 동월 증감률을 적용합니다. 예: 2027년 3월 = 2026년 3월 × (2026년 3월 ÷ 2025년 3월).</span><br>
+      <span>⑤ <b>비율형 지표</b> : 응답률·챗봇 연결비율·반품·교환 비율은 관련 건수의 2027 월별 목표값으로 다시 계산하므로 매월 값이 달라집니다.</span><br>
+      <span>⑥ <b>CPH</b> : CPH=(총응답호+아웃콜)÷총근무시간이며, 월별 2025→2026 CPH 절대 변화값을 2026→2027 목표에 동일하게 연계합니다.</span><br>
+      <span>⑦ <b>임의 가중치 미사용</b> : 60:40 가중치, ±15% 제한, 월별 동일 고정목표는 사용하지 않습니다.</span>
+      <span id="goalRuleWarn" class="goal-rule-warn"> · Firestore 저장을 사용하려면 goalTargets 컬렉션 관리자 권한 규칙이 필요합니다.</span>
+    </div>
+
+    
+    <div class="card goal-table-card" style="margin-bottom:10px">
+      <div style="padding:11px 13px;border-bottom:1px solid #e1e8f0;background:#f8fafc">
+        <div style="font-size:12px;font-weight:950;color:#173b67">2026년 월별 실적 / 연말예상</div>
+        <div style="font-size:9px;color:#7c8b9b;margin-top:3px">2026년 실제 월은 원데이터를 그대로 표시하고, 미확정월만 전년 동월과 2026년 동기간 변화율을 이용해 예상합니다. 우측에서 2025년 대비 변화를 확인합니다.</div>
       </div>
-      <div class="community-detail-wrap">
-        <table class="community-detail-table">
+      <div class="goal-table-wrap">
+        <table class="goal-table">
           <thead>
             <tr>
-              <th rowspan="2">월</th><th rowspan="2">총합</th>
-              <th colspan="3" class="pos">긍정</th>
-              <th colspan="3" class="neg">부정</th>
-              <th colspan="3" class="oth">기타</th>
-            </tr>
-            <tr>
-              <th>건수</th><th>비율</th><th>주요 내용</th>
-              <th>건수</th><th>비율</th><th>주요 내용</th>
-              <th>건수</th><th>비율</th><th>주요 내용</th>
+              <th>구분</th><th>지표</th>
+              <th>1월</th><th>2월</th><th>3월</th><th>4월</th><th>5월</th><th>6월</th>
+              <th>7월</th><th>8월</th><th>9월</th><th>10월</th><th>11월</th><th>12월</th>
+              <th>합계/평균</th><th>2025 실적</th><th>2025 대비</th>
             </tr>
           </thead>
-          <tbody id="communityDetailBody">
-            <tr><td colspan="11" class="community-empty">관리자에서 커뮤니티 Excel 데이터를 등록해 주세요.</td></tr>
-          </tbody>
+          <tbody id="goalActualTableBody"></tbody>
         </table>
       </div>
     </div>
+
+    <div class="card goal-table-card">
+      <div style="padding:11px 13px;border-bottom:1px solid #e1e8f0;background:#fffaf0">
+        <div style="font-size:12px;font-weight:950;color:#6d5610">2027년 월별 예측 / 권고 목표</div>
+        <div style="font-size:9px;color:#8a7a56;margin-top:3px">각 월의 2025→2026 실제/예상 변화를 2026→2027 목표예측에 연계합니다. 월별 전년동월 기준으로 산출되므로 목표값은 월마다 달라집니다.</div>
+      </div>
+      <div class="goal-table-wrap">
+        <table class="goal-table">
+          <thead>
+            <tr>
+              <th>구분</th><th>지표</th><th>산정기준</th>
+              <th>2025→2026 변화</th><th>2027 연간 목표</th>
+              <th>1월</th><th>2월</th><th>3월</th><th>4월</th><th>5월</th><th>6월</th>
+              <th>7월</th><th>8월</th><th>9월</th><th>10월</th><th>11월</th><th>12월</th>
+              <th>연간 목표</th>
+            </tr>
+          </thead>
+          <tbody id="goalForecastTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="goal-status" id="goalStatus">권고안 산출 전</div>
   </div>
 </section>
 
@@ -4728,7 +4862,7 @@ tbody tr:hover{background:#fbfdff}
       const btn=e.target.closest('button[data-target]');
       if(!btn || !menu.contains(btn)) return;
       const targetId=btn.getAttribute('data-target');
-      if((targetId==='admin'||targetId==='performanceDaily') && window.__dashboardRole!=='admin') return;
+      if((targetId==='admin'||targetId==='performanceDaily'||targetId==='goalManagement') && window.__dashboardRole!=='admin') return;
       const target=document.getElementById(targetId);
       if(!target) return;
 
@@ -4738,7 +4872,7 @@ tbody tr:hover{background:#fbfdff}
       target.classList.add('active');
 
       const topFilters=document.querySelector('.top .filters');
-      if(topFilters) topFilters.style.display=(targetId==='consulttype'||targetId==='consultgrade'||targetId==='ai'||targetId==='report'||targetId==='performanceDaily'||targetId==='community')?'none':'flex';
+      if(topFilters) topFilters.style.display=(targetId==='consulttype'||targetId==='consultgrade'||targetId==='ai'||targetId==='report'||targetId==='performanceDaily'||targetId==='community'||targetId==='goalManagement')?'none':'flex';
 
       const pop=document.getElementById('dataInfoPopover');
       if(pop){ pop.classList.remove('open'); pop.setAttribute('aria-hidden','true'); }
@@ -4746,6 +4880,7 @@ tbody tr:hover{background:#fbfdff}
       if(targetId==='report' && typeof window.renderOperationReport==='function') window.renderOperationReport();
       if(targetId==='performanceDaily' && typeof window.performanceDailyOpen==='function') window.performanceDailyOpen();
       if(targetId==='community' && typeof window.communityOpen==='function') window.communityOpen();
+      if(targetId==='goalManagement' && typeof window.goalManagementOpen==='function') window.goalManagementOpen();
 
       window.dispatchEvent(new Event('resize'));
     });
@@ -4794,7 +4929,7 @@ const DATA_INFO = {
       <div class="data-info-section"><div class="data-info-label">주요 지표</div>
         <div class="data-info-row">총 문의량·총 답변량·인입호·응답호·ERMS·스마트러닝·챗봇 이용은 선택기간 합계입니다.</div>
         <div class="data-info-formula">답변률 = 총 답변량 ÷ 총 문의량 × 100<br>Call 응답률 = 총 응답호 ÷ 인입호 × 100</div>
-        <div class="data-info-row">통합현황의 CPH는 선택기간 일별 CPH 중 <span class="data-info-em">0을 제외한 운영일 단순평균</span>입니다.</div>
+        <div class="data-info-row">통합현황의 CPH는 선택기간 <span class="data-info-em">(총응답호 합계 + 아웃콜 합계) ÷ 총근무시간 합계</span>로 산출합니다.</div>
       </div>
       <div class="data-info-section"><div class="data-info-label">채널·비교값</div>
         <div class="data-info-row">상담 채널의 비중은 각 채널 건수 ÷ 총 문의량 기준입니다.</div>
@@ -5033,6 +5168,25 @@ const app = initializeApp(firebaseConfig);
 const firestore = getFirestore(app);
 const auth = getAuth(app);
 
+// 커뮤니티 월간보고: 브라우저 수기/Excel 입력을 Firestore에도 보관하기 위한 브리지
+window.communityReportCloud = {
+  async save(id, data){
+    if(!auth.currentUser) throw new Error("로그인이 필요합니다.");
+    const payload={...data, updatedAt:new Date().toISOString(), updatedBy:auth.currentUser.email||""};
+    await setDoc(doc(firestore,"communityMonthlyReports",id),payload,{merge:false});
+    return payload;
+  },
+  async load(id){
+    if(!auth.currentUser) return null;
+    const snap=await getDoc(doc(firestore,"communityMonthlyReports",id));
+    return snap.exists()?snap.data():null;
+  },
+  async remove(id){
+    if(!auth.currentUser) throw new Error("로그인이 필요합니다.");
+    await deleteDoc(doc(firestore,"communityMonthlyReports",id));
+  }
+};
+
 // 로그인은 브라우저 세션 동안만 유지합니다.
 // 브라우저를 완전히 종료한 뒤 다시 접속하면 재로그인이 필요합니다.
 await setPersistence(auth, browserSessionPersistence);
@@ -5107,6 +5261,19 @@ function num(v){
   if(v===null||v===undefined||v==="") return 0;
   const x=Number(String(v).replace(/[,%₩원]/g,""));
   return isNaN(x)?0:x;
+}
+function workHoursNum(v){
+  if(v===null||v===undefined||v==="") return 0;
+  if(typeof v==="number"){
+    // Excel 시간/기간 셀은 1일=1로 저장되므로 1 미만 값은 시간으로 환산
+    return v>0 && v<1 ? v*24 : v;
+  }
+  const t=String(v).trim();
+  const hm=t.match(/^(\d+):([0-5]?\d)(?::([0-5]?\d))?$/);
+  if(hm) return Number(hm[1]) + Number(hm[2])/60 + Number(hm[3]||0)/3600;
+  const kor=t.match(/(?:(\d+(?:\.\d+)?)\s*시간)?\s*(?:(\d+(?:\.\d+)?)\s*분)?/);
+  if(kor && (kor[1]||kor[2])) return Number(kor[1]||0)+Number(kor[2]||0)/60;
+  return num(v);
 }
 function nullableNum(v){
   if(v===null||v===undefined||String(v).trim()==="") return null;
@@ -7532,13 +7699,19 @@ function yearShift(dateStr, years){
   const lastDay=new Date(targetY,m,0).getDate();
   return `${targetY}-${String(m).padStart(2,"0")}-${String(Math.min(d,lastDay)).padStart(2,"0")}`;
 }
+function calcCphFromRows(rows){
+  const hours=sum(rows,"workHours");
+  if(hours>0) return (sum(rows,"phoneAns")+sum(rows,"outbound"))/hours;
+  // 구형 데이터 호환: 총근무시간이 없으면 기존 일별 CPH 평균 사용
+  return mean(rows.filter(r=>Number(r.cphDay)>0),"cphDay");
+}
 function periodMetrics(rows){
   return {
     totalQ:sum(rows,"totalQ"), totalA:sum(rows,"totalA"),
     phoneIn:sum(rows,"phoneIn"), phoneAns:sum(rows,"phoneAns"),
     phoneRate:pct(sum(rows,"phoneAns"),sum(rows,"phoneIn")),
     answerPct:pct(sum(rows,"totalA"),sum(rows,"totalQ")),
-    chatUse:sum(rows,"chatUse"), cph:mean(rows.filter(r=>Number(r.cphDay)>0),"cphDay"),
+    chatUse:sum(rows,"chatUse"), cph:calcCphFromRows(rows),
     erms:sum(rows,"ermsCount"), smart:sum(rows,"smart")
   };
 }
@@ -8810,35 +8983,42 @@ async function uploadCore(file,type){
       passProductScheduleData=sync.rows; dashboardSortLoadedData(); renderRaw();
       alert(`패스상품 일정 ${rows.length.toLocaleString()}건을 반영했습니다.\n${syncSummaryText(sync)}`);
     }else if(type==="daily"){
-      const rows=raw.map(o=>({
-        date:asDate(pick(o,["일자"])),
-        day:String(pick(o,["요일"])),
-        totalQ:num(pick(o,["총문의량"])),
-        totalA:num(pick(o,["총답변량"])),
-        answerPct:num(pick(o,["총답변률"])),
-        phoneIn:num(pick(o,["전화인입호"])),
-        phoneRateExcel:num(pick(o,["전화 응답률","전화응답률"])),
-        phoneAns:num(pick(o,["총응답호","총응답호 (a+b+c)"])),
-        hq:num(pick(o,["응답호 (주간/본사)a"])),
-        sourcing:num(pick(o,["응답호 (주간/소싱)b"])),
-        night:num(pick(o,["응답호 (야간)c"])),
-        ermsCount:num(pick(o,["ERMS 건수","ERMS건수","ERMS"])),
-        infoChange:num(pick(o,["정보변경"])),
-        bookApply:num(pick(o,["교재신청"])),
-        refundInquiry:num(pick(o,["환급문의"])),
-        unblockDelete:num(pick(o,["차단해제/삭제","차단해제삭제"])),
-        smart:num(pick(o,["스마트러닝앱"])),
-        chatAccess:num(pick(o,["챗봇접속"])),
-        bookBuy:num(pick(o,["교재구매건수"])),
-        bookReturn:num(pick(o,["반품(환불)","반품"])),
-        bookExchange:num(pick(o,["교환"])),
-        chatUse:num(pick(o,["챗봇이용건"])),
-        cancel:num(pick(o,["바로취소","바로취소(직접)"])),
-        cphDay:num(pick(o,["CPH (일별)","CPH일별"])),
-        cphWeek:num(pick(o,["CPH (주간누적)"])),
-        cphMonth:num(pick(o,["CPH (월간누적)"])),
-        cphYear:num(pick(o,["CPH (연간누적)"]))
-      })).filter(r=>r.date);
+      const rows=raw.map(o=>{
+        const phoneAns=num(pick(o,["총응답호","총응답호 (a+b+c)"]));
+        const outbound=num(pick(o,["아웃콜","아웃콜건수","아웃콜 건수"]));
+        const workHours=workHoursNum(pick(o,["총근무시간","총 근무시간","근무시간"]));
+        const importedCph=num(pick(o,["CPH (일별)","CPH일별"]));
+        const derivedCph=workHours>0?(phoneAns+outbound)/workHours:importedCph;
+        return {
+          date:asDate(pick(o,["일자"])),
+          day:String(pick(o,["요일"])),
+          totalQ:num(pick(o,["총문의량"])),
+          totalA:num(pick(o,["총답변량"])),
+          answerPct:num(pick(o,["총답변률"])),
+          phoneIn:num(pick(o,["전화인입호"])),
+          phoneRateExcel:num(pick(o,["전화 응답률","전화응답률"])),
+          phoneAns, outbound, workHours,
+          hq:num(pick(o,["응답호 (주간/본사)a"])),
+          sourcing:num(pick(o,["응답호 (주간/소싱)b"])),
+          night:num(pick(o,["응답호 (야간)c"])),
+          ermsCount:num(pick(o,["ERMS 건수","ERMS건수","ERMS"])),
+          infoChange:num(pick(o,["정보변경"])),
+          bookApply:num(pick(o,["교재신청"])),
+          refundInquiry:num(pick(o,["환급문의"])),
+          unblockDelete:num(pick(o,["차단해제/삭제","차단해제삭제"])),
+          smart:num(pick(o,["스마트러닝앱"])),
+          chatAccess:num(pick(o,["챗봇접속"])),
+          bookBuy:num(pick(o,["교재구매건수"])),
+          bookReturn:num(pick(o,["반품(환불)","반품"])),
+          bookExchange:num(pick(o,["교환"])),
+          chatUse:num(pick(o,["챗봇이용건"])),
+          cancel:num(pick(o,["바로취소","바로취소(직접)"])),
+          cphDay:derivedCph,
+          cphWeek:num(pick(o,["CPH (주간누적)"])),
+          cphMonth:num(pick(o,["CPH (월간누적)"])),
+          cphYear:num(pick(o,["CPH (연간누적)"]))
+        };
+      }).filter(r=>r.date);
 
       if(!rows.length) throw new Error("일자 컬럼을 인식하지 못했습니다.");
 
@@ -9235,8 +9415,8 @@ function renderRaw(){
     $("rawHead").innerHTML="<tr><th>일자</th><th>구분</th><th>항목</th><th>전체건수</th><th>전체금액</th><th>회원수</th><th>부분환불</th><th>바로취소</th><th>바로취소율</th><th>재구매회원</th><th>재구매율</th></tr>";
     $("rawBody").innerHTML=rows.map(r=>`<tr><td>${r.date||""}</td><td>${r.kind||""}</td><td>${r.item||""}</td><td>${fmt(r.totalCount)}</td><td>${money(r.totalAmount)}</td><td>${fmt(r.totalMembers)}</td><td>${fmt(r.partialCount)}</td><td>${fmt(r.instantCount)}</td><td>${Number(r.totalCount)?(Number(r.instantCount||0)/Number(r.totalCount)*100).toFixed(1)+"%":"-"}</td><td>${fmt(r.repurchaseMembers)}</td><td>${Number(r.instantMembers)?(Number(r.repurchaseMembers||0)/Number(r.instantMembers)*100).toFixed(1)+"%":"-"}</td></tr>`).join("");
   }else if(type==="daily"){
-    $("rawHead").innerHTML="<tr><th>일자</th><th>총문의</th><th>총답변</th><th>인입호</th><th>전화 응답률</th><th>응답호</th><th>ERMS</th><th>정보변경</th><th>교재신청</th><th>환급문의</th><th>차단해제/삭제</th><th>스마트러닝</th><th>챗봇접속</th><th>챗봇이용</th><th>교재구매</th><th>CPH</th></tr>";
-    $("rawBody").innerHTML=rows.map(r=>`<tr><td>${r.date}</td><td>${fmt(r.totalQ)}</td><td>${fmt(r.totalA)}</td><td>${fmt(r.phoneIn)}</td><td>${r.phoneRateExcel?((Number(r.phoneRateExcel)<=1?Number(r.phoneRateExcel)*100:Number(r.phoneRateExcel)).toFixed(1)+"%") :"-"}</td><td>${fmt(r.phoneAns)}</td><td>${fmt(r.ermsCount)}</td><td>${fmt(r.infoChange)}</td><td>${fmt(r.bookApply)}</td><td>${fmt(r.refundInquiry)}</td><td>${fmt(r.unblockDelete)}</td><td>${fmt(r.smart)}</td><td>${fmt(r.chatAccess)}</td><td>${fmt(r.chatUse)}</td><td>${fmt(r.bookBuy)}</td><td>${Number(r.cphDay||0).toFixed(1)}</td></tr>`).join("");
+    $("rawHead").innerHTML="<tr><th>일자</th><th>총문의</th><th>총답변</th><th>인입호</th><th>전화 응답률</th><th>응답호</th><th>아웃콜</th><th>총근무시간</th><th>ERMS</th><th>정보변경</th><th>교재신청</th><th>환급문의</th><th>차단해제/삭제</th><th>스마트러닝</th><th>챗봇접속</th><th>챗봇이용</th><th>교재구매</th><th>CPH</th></tr>";
+    $("rawBody").innerHTML=rows.map(r=>`<tr><td>${r.date}</td><td>${fmt(r.totalQ)}</td><td>${fmt(r.totalA)}</td><td>${fmt(r.phoneIn)}</td><td>${r.phoneRateExcel?((Number(r.phoneRateExcel)<=1?Number(r.phoneRateExcel)*100:Number(r.phoneRateExcel)).toFixed(1)+"%") :"-"}</td><td>${fmt(r.phoneAns)}</td><td>${fmt(r.outbound)}</td><td>${Number(r.workHours||0).toFixed(2)}</td><td>${fmt(r.ermsCount)}</td><td>${fmt(r.infoChange)}</td><td>${fmt(r.bookApply)}</td><td>${fmt(r.refundInquiry)}</td><td>${fmt(r.unblockDelete)}</td><td>${fmt(r.smart)}</td><td>${fmt(r.chatAccess)}</td><td>${fmt(r.chatUse)}</td><td>${fmt(r.bookBuy)}</td><td>${Number(r.cphDay||0).toFixed(2)}</td></tr>`).join("");
   }else if(type==="mdm"){
     $("rawHead").innerHTML="<tr><th>날짜</th><th>해제 건 수</th><th>설치 건 수</th><th>합계</th><th>웹 접수 건 수</th><th>웹 접수 비율</th></tr>";
     $("rawBody").innerHTML=rows.map(r=>`<tr><td>${r.date}</td><td>${fmt(r.releaseCount)}</td><td>${fmt(r.installCount)}</td><td>${fmt((Number(r.releaseCount)||0)+(Number(r.installCount)||0))}</td><td>${fmt(r.webCount)}</td><td>${Number(r.webRate||0).toFixed(1)}%</td></tr>`).join("");
@@ -10257,8 +10437,8 @@ function consultRenderEmpty(){
 }
 
 function dailySample(){
-  const h=["일자","요일","총문의량","총답변량","총답변률","전화인입호","전화 응답률","총응답호 (a+b+c)","응답호 (주간/본사)a","응답호 (주간/소싱)b","응답호 (야간)c","ERMS 건수","정보변경","교재신청","환급문의","차단해제/삭제","스마트러닝앱","챗봇접속","교재구매건수","반품(환불)","교환","챗봇이용건","바로취소","CPH (일별)","CPH (주간누적)","CPH (월간누적)","CPH (연간누적)"];
-  const r=["2026-08-17","월",1140,1121,0.9833,484,0.9607,465,0,383,82,283,0,0,0,0,33,252,14345,238,42,1710,649,7.40,7.37,7.41,7.38];
+  const h=["일자","요일","총문의량","총답변량","총답변률","전화인입호","전화 응답률","총응답호 (a+b+c)","아웃콜","총근무시간","응답호 (주간/본사)a","응답호 (주간/소싱)b","응답호 (야간)c","ERMS 건수","정보변경","교재신청","환급문의","차단해제/삭제","스마트러닝앱","챗봇접속","교재구매건수","반품(환불)","교환","챗봇이용건","바로취소","CPH (일별)","CPH (주간누적)","CPH (월간누적)","CPH (연간누적)"];
+  const r=["2026-08-17","월",1140,1121,0.9833,484,0.9607,465,35,67.57,0,383,82,283,0,0,0,0,33,252,14345,238,42,1710,649,7.40,7.37,7.41,7.38];
   const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet([h,r]);
   if(ws["E2"]) ws["E2"].z="0.0%";
   if(ws["G2"]) ws["G2"].z="0.0%";
@@ -11513,6 +11693,515 @@ $("perfYearBtn")?.addEventListener("click",()=>{perfSetLatestYearRange();perform
 $("perfMonthBtn")?.addEventListener("click",()=>{perfSetLatestMonthRange();performanceDailyRender()});
 
 
+
+// ===== 목표관리 / 차년도 예측 =====
+const GOAL_COLLECTION="goalTargets";
+let goalState={editing:false,rows:[],baseYear:null,targetYear:null,saved:null};
+
+const GOAL_BASELINE_2025={
+  phoneIn:[38172,21814,22773,12041,11131,10237,17108,11342,11896,12819,19930,23192],
+  phoneAns:[23906,17308,18199,11170,10302,9639,15089,10182,10753,10824,16897,18121],
+  chatUse:[93779,53730,54844,35115,32772,36048,47556,42693,46809,42964,46798,52094],
+  chatAccess:[10993,6486,7252,3666,3279,3539,5168,4679,6039,5301,5879,7108],
+  ermsCount:[10170,6505,8165,4068,3801,4252,5747,5472,5609,5784,7640,10108],
+  ermsAnswered:[9703,6239,7665,3995,3693,4170,5655,5362,5537,5538,7401,9745]
+};
+const GOAL_2026_TARGETS={
+  phoneIn:Math.round(212455*0.90),
+  chatAccess:Math.round(69389*0.90)
+};
+function goalBaselineMonth2025(key,month){
+  const arr=GOAL_BASELINE_2025[key];
+  return arr&&arr[month-1]!=null?Number(arr[month-1]):NaN;
+}
+function goalBaselineAnnual2025(key){
+  const arr=GOAL_BASELINE_2025[key];
+  return arr?arr.reduce((a,b)=>a+Number(b||0),0):0;
+}
+
+
+
+function goalRowsByYear(year){ return (daily||[]).filter(r=>String(r.date||"").startsWith(String(year)+"-")); }
+function goalPerfRowsByYear(year){ return (performanceDailyRows||[]).filter(r=>String(r.date||"").startsWith(String(year)+"-")); }
+function goalMonthNo(date){ return Number(String(date||"").slice(5,7))||0; }
+function goalSum(rows,key){ return rows.reduce((a,r)=>a+(Number(r[key])||0),0); }
+function goalAvg(rows,key){ const v=rows.map(r=>Number(r[key])||0).filter(x=>x>0); return v.length?v.reduce((a,b)=>a+b,0)/v.length:0; }
+function goalPct(a,b){ return b?100*a/b:0; }
+function goalClamp(v,min,max){ return Math.min(max,Math.max(min,v)); }
+function goalFmtRate(v,d=1){ return Number.isFinite(v)?Number(v).toFixed(d)+"%":"-"; }
+function goalFmtNum(v,d=0){ if(!Number.isFinite(v)) return "-"; return d?Number(v).toFixed(d):Math.round(v).toLocaleString("ko-KR"); }
+function goalGrowth(cur,prev){ return prev?((cur-prev)/Math.abs(prev)*100):0; }
+
+function goalIsCallKey(key){
+  return ["phoneIn","phoneAns","phoneRate","cphDay"].includes(key);
+}
+function goalSourceRowsByYear(year,key){
+  // 목표관리의 실제 실적은 관리자에서 업로드한 "일일 운영실적(daily)"을 단일 원본으로 사용
+  return goalRowsByYear(year);
+}
+function goalLatestMonth(year,key){
+  const rows=goalSourceRowsByYear(year,key);
+  return rows.length?Math.max(...rows.map(r=>goalMonthNo(r.date))):0;
+}
+function goalMonthValue(year,key,type,month){
+  if(Number(year)===2025){
+    const base=goalBaselineMonth2025(key,month);
+    if(Number.isFinite(base)) return base;
+    if(key==="phoneRate"){
+      const i=goalBaselineMonth2025("phoneIn",month),a=goalBaselineMonth2025("phoneAns",month);
+      if(Number.isFinite(i)&&i) return a/i*100;
+    }
+    if(key==="chatRate"){
+      const u=goalBaselineMonth2025("chatUse",month),a=goalBaselineMonth2025("chatAccess",month);
+      if(Number.isFinite(u)&&u) return a/u*100;
+    }
+  }
+  if(goalIsCallKey(key)){
+    const rows=goalRowsByYear(year).filter(r=>goalMonthNo(r.date)===month);
+    if(!rows.length) return NaN;
+    if(key==="phoneIn") return goalSum(rows,"phoneIn");
+    if(key==="phoneAns") return goalSum(rows,"phoneAns");
+    if(key==="phoneRate"){
+      const i=goalSum(rows,"phoneIn"),h=goalSum(rows,"phoneAns");
+      return i?h/i*100:NaN;
+    }
+    if(key==="cphDay"){
+      const hours=goalSum(rows,"workHours");
+      return hours>0?(goalSum(rows,"phoneAns")+goalSum(rows,"outbound"))/hours:goalAvg(rows,"cphDay");
+    }
+  }
+
+  const rows=goalRowsByYear(year).filter(r=>goalMonthNo(r.date)===month);
+  if(!rows.length) return NaN;
+  if(type==="count") return goalSum(rows,key);
+  if(type==="avg") return goalAvg(rows,key);
+  if(key==="chatRate"){
+    const use=goalSum(rows,"chatUse"),access=goalSum(rows,"chatAccess");
+    return use?access/use*100:NaN;
+  }
+  if(key==="returnRate"){
+    const buy=goalSum(rows,"bookBuy");
+    return buy?(goalSum(rows,"bookReturn")+goalSum(rows,"bookExchange"))/buy*100:NaN;
+  }
+  return NaN;
+}
+function goalAnnualActual(year,key,type,throughMonth=12){
+  const vals=[];
+  for(let m=1;m<=throughMonth;m++){
+    const v=goalMonthValue(year,key,type,m);
+    if(Number.isFinite(v)) vals.push({m,v});
+  }
+  if(!vals.length) return 0;
+
+  if(type==="count") return vals.reduce((a,x)=>a+x.v,0);
+  if(key==="phoneRate"){
+    const rows=goalRowsByYear(year).filter(r=>goalMonthNo(r.date)<=throughMonth);
+    const i=goalSum(rows,"phoneIn"),h=goalSum(rows,"phoneAns");
+    return i?h/i*100:0;
+  }
+  if(key==="chatRate"){
+    const rows=goalRowsByYear(year).filter(r=>goalMonthNo(r.date)<=throughMonth);
+    const use=goalSum(rows,"chatUse"),access=goalSum(rows,"chatAccess");
+    return use?access/use*100:0;
+  }
+  if(key==="returnRate"){
+    const rows=goalRowsByYear(year).filter(r=>goalMonthNo(r.date)<=throughMonth);
+    const buy=goalSum(rows,"bookBuy");
+    return buy?(goalSum(rows,"bookReturn")+goalSum(rows,"bookExchange"))/buy*100:0;
+  }
+  if(key==="cphDay"){
+    const rows=goalRowsByYear(year).filter(r=>goalMonthNo(r.date)<=throughMonth);
+    const hours=goalSum(rows,"workHours");
+    return hours>0?(goalSum(rows,"phoneAns")+goalSum(rows,"outbound"))/hours:(vals.reduce((a,x)=>a+x.v,0)/vals.length);
+  }
+  return vals.reduce((a,x)=>a+x.v,0)/vals.length;
+}
+
+function goalMonthlyYoY(curYear,key,type){
+  const latest=goalLatestMonth(curYear,key);
+  const out=[];
+  for(let m=1;m<=latest;m++){
+    const cur=goalMonthValue(curYear,key,type,m);
+    const prev=goalMonthValue(curYear-1,key,type,m);
+    if(Number.isFinite(cur)&&Number.isFinite(prev)&&prev!==0){
+      out.push({month:m,rate:goalGrowth(cur,prev)});
+    }
+  }
+  return out;
+}
+function goalComparableTrend(curYear,key){
+  const type=["phoneRate","chatRate","returnRate"].includes(key)?"rate":(key==="cphDay"?"avg":"count");
+  const latest=goalLatestMonth(curYear,key);
+  if(!latest) return 0;
+  const cur=goalAnnualActual(curYear,key,type,latest);
+  const prev=goalAnnualActual(curYear-1,key,type,latest);
+  return goalGrowth(cur,prev);
+}
+function goalRecommendedTrend(curYear,key){
+  const type=["phoneRate","chatRate","returnRate"].includes(key)?"rate":(key==="cphDay"?"avg":"count");
+  const yoy=goalMonthlyYoY(curYear,key,type);
+  const annual=goalComparableTrend(curYear,key);
+  if(!yoy.length) return goalClamp(annual,-15,15);
+
+  // 최근 3~6개월 흐름. 챗봇은 초기 급성장 기저효과를 줄이기 위해 최신 구간 비중을 더 높임.
+  const recentN=key==="chatUse"||key==="chatAccess"?6:3;
+  const recent=yoy.slice(-recentN);
+  const recentAvg=recent.reduce((a,x)=>a+x.rate,0)/recent.length;
+
+  let trend;
+  if(key==="chatUse"||key==="chatAccess"){
+    trend=annual*0.30+recentAvg*0.70;
+    return goalClamp(trend,-20,20);
+  }
+  trend=annual*0.60+recentAvg*0.40;
+  return goalClamp(trend,-15,15);
+}
+function goalForecastMonth(year,key,type,month){
+  const actual=goalMonthValue(year,key,type,month);
+  if(Number.isFinite(actual)) return {v:actual,estimated:false};
+
+  const prev=goalMonthValue(year-1,key,type,month);
+  if(Number.isFinite(prev)){
+    if(type==="count"){
+      const tr=goalComparableTrend(year,key);
+      return {v:Math.max(0,prev*(1+tr/100)),estimated:true};
+    }
+    // 비율/CPH는 전년 동월값을 우선 사용
+    return {v:prev,estimated:true};
+  }
+
+  // 전년 동월도 없으면 금년 실제월 평균
+  const vals=[];
+  for(let m=1;m<=12;m++){
+    const v=goalMonthValue(year,key,type,m);
+    if(Number.isFinite(v)) vals.push(v);
+  }
+  return {v:vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0,estimated:true};
+}
+function goalForecastYear(year,key,type="count"){
+  const months=Array.from({length:12},(_,i)=>goalForecastMonth(year,key,type,i+1).v);
+  if(type==="count") return months.reduce((a,b)=>a+Number(b||0),0);
+  if(key==="phoneRate"){
+    const ins=Array.from({length:12},(_,i)=>goalForecastMonth(year,"phoneIn","count",i+1).v);
+    const ans=Array.from({length:12},(_,i)=>goalForecastMonth(year,"phoneAns","count",i+1).v);
+    const ii=ins.reduce((a,b)=>a+b,0),hh=ans.reduce((a,b)=>a+b,0);
+    return ii?hh/ii*100:0;
+  }
+  if(key==="chatRate"){
+    const use=Array.from({length:12},(_,i)=>goalForecastMonth(year,"chatUse","count",i+1).v);
+    const acc=Array.from({length:12},(_,i)=>goalForecastMonth(year,"chatAccess","count",i+1).v);
+    const u=use.reduce((a,b)=>a+b,0),a=acc.reduce((x,y)=>x+y,0);
+    return u?a/u*100:0;
+  }
+  if(key==="returnRate"){
+    const buy=Array.from({length:12},(_,i)=>goalForecastMonth(year,"bookBuy","count",i+1).v);
+    const ret=Array.from({length:12},(_,i)=>goalForecastMonth(year,"bookReturn","count",i+1).v);
+    const exc=Array.from({length:12},(_,i)=>goalForecastMonth(year,"bookExchange","count",i+1).v);
+    const b=buy.reduce((a,x)=>a+x,0),r=ret.reduce((a,x)=>a+x,0)+exc.reduce((a,x)=>a+x,0);
+    return b?r/b*100:0;
+  }
+  return months.length?months.reduce((a,b)=>a+b,0)/months.length:0;
+}
+
+function goalMonthlyShares(year,key){
+  const type=["phoneRate","chatRate","returnRate"].includes(key)?"rate":(key==="cphDay"?"avg":"count");
+  const vals26=Array.from({length:12},(_,i)=>goalForecastMonth(year,key,type,i+1).v);
+  const total26=vals26.reduce((a,b)=>a+(Number(b)||0),0);
+  const share26=total26?vals26.map(v=>(Number(v)||0)/total26):Array(12).fill(1/12);
+
+  const vals25=Array.from({length:12},(_,i)=>goalMonthValue(year-1,key,type,i+1));
+  const clean25=vals25.map(v=>Number.isFinite(v)?v:0);
+  const total25=clean25.reduce((a,b)=>a+b,0);
+  const share25=total25?clean25.map(v=>v/total25):share26;
+
+  // 2개년 월별 계절성을 동일 비중으로 반영
+  const blended=share25.map((v,i)=>v*0.50+share26[i]*0.50);
+  const total=blended.reduce((a,b)=>a+b,0);
+  return total?blended.map(v=>v/total):Array(12).fill(1/12);
+}
+function goalDistribute(annual,year,key){
+  const shares=goalMonthlyShares(year,key);
+  const vals=shares.map(x=>annual*x);
+  const rounded=vals.map(x=>Math.round(x));
+  const diff=Math.round(annual)-rounded.reduce((a,b)=>a+b,0);
+  if(rounded.length) rounded[rounded.indexOf(Math.max(...rounded))]+=diff;
+  return rounded;
+}
+function goalPatternMonths(baseYear,d){
+  if(d.flatTarget) return Array(12).fill(d.rec);
+  if(d.type==="count") return goalDistribute(d.rec,baseYear,d.key);
+  const basePattern=Array.from({length:12},(_,i)=>goalForecastMonth(baseYear,d.key,d.type,i+1).v);
+  const finite=basePattern.filter(Number.isFinite);
+  if(!finite.length) return Array(12).fill(d.rec);
+  const avg=finite.reduce((a,b)=>a+b,0)/finite.length;
+  if(!avg) return Array(12).fill(d.rec);
+  return basePattern.map(v=>Number.isFinite(v)?Math.max(0,v*(d.rec/avg)):d.rec);
+}
+
+function goalRecentPhoneRate(baseYear,months=3){
+  const latest=goalLatestMonth(baseYear,"phoneIn");
+  if(!latest) return 0;
+  const from=Math.max(1,latest-months+1);
+  const rows=goalRowsByYear(baseYear).filter(r=>{const m=goalMonthNo(r.date); return m>=from&&m<=latest;});
+  const inbound=goalSum(rows,"phoneIn"), answered=goalSum(rows,"phoneAns");
+  return inbound>0?answered/inbound*100:0;
+}
+function goalMonthlyCphValues(baseYear){
+  const latest=goalLatestMonth(baseYear,"phoneAns");
+  const vals=[];
+  for(let m=1;m<=latest;m++){
+    const v=goalMonthValue(baseYear,"cphDay","avg",m);
+    if(Number.isFinite(v)&&v>0) vals.push(v);
+  }
+  return vals;
+}
+function goalPercentile(values,p=0.75){
+  const a=(values||[]).filter(Number.isFinite).sort((x,y)=>x-y);
+  if(!a.length) return 0;
+  if(a.length===1) return a[0];
+  const pos=(a.length-1)*p, lo=Math.floor(pos), hi=Math.ceil(pos);
+  return lo===hi?a[lo]:a[lo]+(a[hi]-a[lo])*(pos-lo);
+}
+function goalActualTrend(baseYear,key){
+  const t=goalComparableTrend(baseYear,key);
+  return Number.isFinite(t)?t:0;
+}
+function goalCountRecommendation(baseYear,key,forecast){
+  const trend=goalActualTrend(baseYear,key);
+  return {trend,rec:Math.max(0,forecast*(1+trend/100))};
+}
+function goalProjectedMonth(baseYear,key,type,month){
+  const cur=goalForecastMonth(baseYear,key,type,month).v;
+  const prev=goalMonthValue(baseYear-1,key,type,month);
+  if(!Number.isFinite(cur)) return 0;
+  if(!Number.isFinite(prev) || prev===0) return Math.max(0,cur);
+
+  if(type==="count"){
+    // 2025→2026의 전년동월 증감률을 2026→2027에 동일하게 연계
+    return Math.max(0,cur*(cur/prev));
+  }
+  if(type==="avg"){
+    // CPH 등 평균/생산성 지표는 절대값 변화폭을 연계
+    return Math.max(0,cur+(cur-prev));
+  }
+  return cur;
+}
+function goalProjectedMonths(baseYear,key,type){
+  return Array.from({length:12},(_,i)=>goalProjectedMonth(baseYear,key,type,i+1));
+}
+function goalAnnualFromMonths(months,type){
+  if(type==="count") return months.reduce((a,b)=>a+Number(b||0),0);
+  const v=months.filter(Number.isFinite);
+  return v.length?v.reduce((a,b)=>a+b,0)/v.length:0;
+}
+function goalTrendLabel(baseYear,key,type){
+  const latest=goalLatestMonth(baseYear,key);
+  if(!latest) return "-";
+  const cur=goalAnnualActual(baseYear,key,type,latest);
+  const prev=goalAnnualActual(baseYear-1,key,type,latest);
+  if(!Number.isFinite(cur)||!Number.isFinite(prev)||prev===0) return "-";
+  if(type==="count"){
+    const g=goalGrowth(cur,prev);
+    return `${g>=0?"+":""}${g.toFixed(1)}%`;
+  }
+  const diff=cur-prev;
+  return `${diff>=0?"+":""}${diff.toFixed(1)}${type==="rate"?"%p":""}`;
+}
+function goalMetricDefs(baseYear){
+  const def=(group,label,key,type,basis)=>{
+    const forecast=goalForecastYear(baseYear,key,type);
+    const months=goalProjectedMonths(baseYear,key,type);
+    return {group,label,key,type,basis,forecast,months,rec:goalAnnualFromMonths(months,type),trendLabel:goalTrendLabel(baseYear,key,type)};
+  };
+
+  const phoneIn=def("콜","예상 문의건수","phoneIn","count","월별 2025→2026 전년동월 증감률을 2026→2027에 연계");
+  const phoneAns=def("콜","목표 응답건수","phoneAns","count","월별 2025→2026 전년동월 증감률을 2026→2027에 연계");
+  const cph=def("콜","목표 CPH","cphDay","avg","월별 2025→2026 CPH 절대 변화폭을 2026→2027에 연계");
+
+  const chatUse=def("챗봇","이용건수","chatUse","count","월별 2025→2026 전년동월 증감률을 2026→2027에 연계");
+  const chatAccess=def("챗봇","채팅연결건수","chatAccess","count","월별 2025→2026 전년동월 증감률을 2026→2027에 연계");
+  const erms=def("메일","예상 문의건수","ermsCount","count","월별 2025→2026 전년동월 증감률을 2026→2027에 연계");
+  const smart=def("스마트러닝","예상 문의건수","smart","count","월별 2025→2022026 전년동월 증감률을 2026→2027에 연계".replace("2022026","2026"));
+  const buy=def("교재","예상 구매건수","bookBuy","count","월별 2025→2026 전년동월 증감률을 2026→2027에 연계");
+  const ret=def("교재","예상 반품건수","bookReturn","count","월별 2025→2026 전년동월 증감률을 2026→2027에 연계");
+  const exc=def("교재","예상 교환건수","bookExchange","count","월별 2025→2026 전년동월 증감률을 2026→2027에 연계");
+
+  // 비율은 2027 관련 건수 목표에서 재계산하여 월별로 자동 변동
+  const phoneRateMonths=phoneIn.months.map((v,i)=>v?phoneAns.months[i]/v*100:0);
+  const phoneRate={group:"콜",label:"목표 응답률",key:"phoneRate",type:"rate",
+    basis:"2027 월별 목표 응답건수 ÷ 2027 월별 예상 문의건수",
+    forecast:goalForecastYear(baseYear,"phoneRate","rate"),months:phoneRateMonths,
+    rec:phoneIn.rec?phoneAns.rec/phoneIn.rec*100:0,trendLabel:goalTrendLabel(baseYear,"phoneRate","rate")};
+
+  const chatRateMonths=chatUse.months.map((v,i)=>v?chatAccess.months[i]/v*100:0);
+  const chatRate={group:"챗봇",label:"연결비율",key:"chatRate",type:"rate",
+    basis:"2027 월별 채팅연결건수 ÷ 2027 월별 챗봇 이용건수",
+    forecast:goalForecastYear(baseYear,"chatRate","rate"),months:chatRateMonths,
+    rec:chatUse.rec?chatAccess.rec/chatUse.rec*100:0,trendLabel:goalTrendLabel(baseYear,"chatRate","rate")};
+
+  const returnRateMonths=buy.months.map((v,i)=>v?(ret.months[i]+exc.months[i])/v*100:0);
+  const returnRate={group:"교재",label:"반품·교환 비율",key:"returnRate",type:"rate",
+    basis:"(2027 월별 반품건수 + 교환건수) ÷ 2027 월별 구매건수",
+    forecast:goalForecastYear(baseYear,"returnRate","rate"),months:returnRateMonths,
+    rec:buy.rec?(ret.rec+exc.rec)/buy.rec*100:0,trendLabel:goalTrendLabel(baseYear,"returnRate","rate")};
+
+  return [phoneIn,phoneRate,phoneAns,cph,chatUse,chatAccess,chatRate,erms,smart,buy,ret,exc,returnRate];
+}
+function goalPrevYearValue(baseYear,d){
+  return goalAnnualActual(baseYear-1,d.key,d.type,12);
+}
+
+function goal2026Target(d){
+  if(d.key==="phoneIn") return GOAL_2026_TARGETS.phoneIn;
+  if(d.key==="chatAccess") return GOAL_2026_TARGETS.chatAccess;
+  return NaN;
+}
+function goal2026Progress(d){
+  const target=goal2026Target(d);
+  if(!Number.isFinite(target)||target<=0) return {target:NaN,current:NaN,rate:NaN};
+  const latest=goalLatestMonth(goalState.baseYear,d.key);
+  const current=goalAnnualActual(goalState.baseYear,d.key,d.type,latest);
+  return {target,current,rate:current/target*100};
+}
+function goalProgressHtml(rate){
+  if(!Number.isFinite(rate)) return "-";
+  const width=Math.max(0,Math.min(100,rate));
+  return `<div class="goal-progress-wrap"><div class="goal-progress-bar"><div class="goal-progress-fill" style="width:${width}%"></div></div><span class="goal-progress-text">${rate.toFixed(1)}%</span></div>`;
+}
+function goalFormat(v,type){
+  if(type==="rate") return goalFmtRate(v,1);
+  if(type==="avg") return goalFmtNum(v,1);
+  return goalFmtNum(v,0);
+}
+function goalBuildRows(){
+  const yearsDaily=[...new Set((daily||[]).map(r=>Number(String(r.date||"").slice(0,4))).filter(Boolean))];
+  const years=[...yearsDaily].sort((a,b)=>a-b);
+  const baseYear=years.at(-1)||new Date().getFullYear();
+  const targetYear=baseYear+1;
+  goalState.baseYear=baseYear; goalState.targetYear=targetYear;
+  const defs=goalMetricDefs(baseYear);
+  defs.forEach(d=>{
+    d.finalAnnual=d.rec;
+    d.finalMonths=[...(d.months||[])];
+  });
+  goalState.rows=defs;
+}
+function goalRender(){
+  if(!goalState.rows.length) goalBuildRows();
+  const baseYear=goalState.baseYear,targetYear=goalState.targetYear;
+  $("goalYearBadge").textContent=`${targetYear} 목표`;
+  $("goalBaseYear").textContent=String(baseYear);
+  const callTrend=goalComparableTrend(baseYear,"phoneIn"),chatTrend=goalComparableTrend(baseYear,"chatAccess");
+  $("goalCallTrend").textContent=(callTrend>=0?"+":"")+callTrend.toFixed(1)+"%";
+  $("goalChatTrend").textContent=(chatTrend>=0?"+":"")+chatTrend.toFixed(1)+"%";
+  $("goalProgress").textContent="전년비 연계";
+
+  const actualBody=$("goalActualTableBody");
+  const forecastBody=$("goalForecastTableBody");
+  let lastGroupA="",lastGroupF="";
+
+  actualBody.innerHTML=goalState.rows.map((d)=>{
+    const cls=d.group!==lastGroupA?"goal-group-start":"";
+    lastGroupA=d.group;
+
+    const actualMonths=Array.from({length:12},(_,i)=>goalForecastMonth(baseYear,d.key,d.type,i+1));
+    const vals=actualMonths.map(x=>x.v);
+    const annual=d.type==="count"?vals.reduce((a,b)=>a+Number(b||0),0):d.forecast;
+
+    const monthCells=actualMonths.map((x)=>`<td class="${x.estimated?'goal-policy':''}" title="${x.estimated?'미확정월 예상값':'등록 실데이터'}">${goalFormat(x.v,d.type)}${x.estimated?'<span style="display:block;font-size:8px;color:#b7791f">예상</span>':''}</td>`).join("");
+
+    return `<tr class="${cls}">
+      <td>${d.group}</td><td>${d.label}</td>
+      ${monthCells}
+      <td class="goal-total">${goalFormat(annual,d.type)}</td>
+      <td class="goal-target-cell">${goalFormat(goalPrevYearValue(baseYear,d),d.type)}</td>
+      <td>${d.trendLabel||"-"}</td>
+    </tr>`;
+  }).join("");
+
+  forecastBody.innerHTML=goalState.rows.map((d,idx)=>{
+    const cls=d.group!==lastGroupF?"goal-group-start":"";
+    lastGroupF=d.group;
+    const m=d.finalMonths||d.months;
+    const annual=d.type==="count"?m.reduce((a,b)=>a+Number(b||0),0):(m.length?m.reduce((a,b)=>a+Number(b||0),0)/m.length:d.rec);
+    const monthCells=m.map((v,i)=>`<td class="${goalState.editing?'goal-final':'goal-recommend'}">${goalState.editing?`<input class="goal-edit-input" data-goal-row="${idx}" data-goal-month="${i}" value="${d.type==='count'?Math.round(v):Number(v).toFixed(1)}">`:goalFormat(v,d.type)}</td>`).join("");
+    return `<tr class="${cls}">
+      <td>${d.group}</td><td>${d.label}</td><td style="text-align:left">${d.basis}</td>
+      <td class="goal-trend">${d.trendLabel||"-"}</td>
+      <td class="goal-recommend">${goalFormat(d.rec,d.type)}</td>
+      ${monthCells}
+      <td class="goal-total">${goalFormat(annual,d.type)}</td>
+    </tr>`;
+  }).join("");
+
+  $("goalStatus").textContent=`${baseYear} 월별 실적/미확정월 예상 + ${targetYear} 월별 권고 목표 · ${new Date().toLocaleString("ko-KR")}`;
+}
+function goalCollectEdits(){
+  document.querySelectorAll(".goal-edit-input").forEach(inp=>{
+    const ri=Number(inp.dataset.goalRow),mi=Number(inp.dataset.goalMonth);
+    const d=goalState.rows[ri]; if(!d) return;
+    let v=Number(String(inp.value).replace(/,/g,""));
+    if(!Number.isFinite(v)) v=0;
+    d.finalMonths[mi]=v;
+  });
+  goalState.rows.forEach(d=>{
+    d.finalAnnual=d.type==="count"?d.finalMonths.reduce((a,b)=>a+Number(b||0),0):(d.finalMonths.length?d.finalMonths.reduce((a,b)=>a+Number(b||0),0)/d.finalMonths.length:d.rec);
+  });
+}
+async function goalLoadSaved(){
+  try{
+    const y=goalState.targetYear;
+    const snap=await getDoc(doc(firestore,GOAL_COLLECTION,String(y)));
+    if(!snap.exists()) return;
+    const data=snap.data()||{};
+    const saved=Array.isArray(data.rows)?data.rows:[];
+    saved.forEach(sr=>{
+      const d=goalState.rows.find(x=>x.key===sr.key);
+      if(d&&Array.isArray(sr.months)&&sr.months.length===12){
+        d.finalMonths=sr.months.map(Number);
+        d.finalAnnual=Number(sr.annual)||d.finalAnnual;
+      }
+    });
+    goalState.saved=data;
+    $("goalStatus").textContent=`${y} 확정 목표 불러옴 · ${data.updatedAt||""}`;
+  }catch(e){
+    console.warn("goalTargets 읽기 실패",e);
+    $("goalRuleWarn")?.style.setProperty("display","inline");
+  }
+}
+async function goalSave(){
+  if(currentRole!=="admin") return alert("관리자 권한이 필요합니다.");
+  if(goalState.editing) goalCollectEdits();
+  const payload={
+    year:goalState.targetYear,
+    baseYear:goalState.baseYear,
+    status:"confirmed",
+    rows:goalState.rows.map(d=>({group:d.group,label:d.label,key:d.key,type:d.type,basis:d.basis,months:d.finalMonths.map(Number),annual:Number(d.finalAnnual)})),
+    updatedAt:new Date().toISOString(),
+    updatedBy:currentUser?.email||""
+  };
+  try{
+    await setDoc(doc(firestore,GOAL_COLLECTION,String(goalState.targetYear)),payload,{merge:true});
+    goalState.editing=false; goalState.saved=payload; goalRender();
+    $("goalStatus").textContent=`${goalState.targetYear} 목표 확정 저장 완료 · ${new Date().toLocaleString("ko-KR")}`;
+  }catch(e){
+    console.error(e);
+    $("goalRuleWarn")?.style.setProperty("display","inline");
+    alert("목표 저장 실패: Firestore Rules에 goalTargets 관리자 권한을 추가해 주세요.");
+  }
+}
+async function goalManagementOpen(){
+  if(currentRole!=="admin") return;
+  // 실제 실적은 이미 로드된 일일 운영실적(daily)을 기준으로 집계
+  goalBuildRows();
+  await goalLoadSaved();
+  goalRender();
+}
+window.goalManagementOpen=goalManagementOpen;
+$("goalGenerateBtn")?.addEventListener("click",async()=>{goalState.editing=false;goalBuildRows();goalRender();});
+$("goalEditBtn")?.addEventListener("click",()=>{goalState.editing=!goalState.editing;if(!goalState.editing)goalCollectEdits();goalRender();});
+$("goalSaveBtn")?.addEventListener("click",goalSave);
+
 const ACCESS_COLLECTION="dashboardAccess";
 const normalizeEmail=email=>String(email||"").trim().toLowerCase();
 const accessRef=email=>doc(firestore,ACCESS_COLLECTION,normalizeEmail(email));
@@ -11546,7 +12235,7 @@ function applyRoleUI(){
   }
   if($("sessionEmail")) $("sessionEmail").textContent=currentUser?.email||"-";
   if($("adminUserText") && currentUser) $("adminUserText").textContent=`로그인: ${currentUser.email} · ${isAdmin?"관리자":"일반"}`;
-  if(!isAdmin && (document.getElementById("admin")?.classList.contains("active") || document.getElementById("performanceDaily")?.classList.contains("active"))){
+  if(!isAdmin && (document.getElementById("admin")?.classList.contains("active") || document.getElementById("performanceDaily")?.classList.contains("active") || document.getElementById("goalManagement")?.classList.contains("active"))){
     document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
     document.getElementById("overview")?.classList.add("active");
     document.querySelectorAll('.menu button[data-target]').forEach(x=>x.classList.toggle('active',x.dataset.target==='overview'));
@@ -12019,6 +12708,330 @@ setInterval(()=>{
     markOutageIssues();
   }
   new MutationObserver(markOutageIssues).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+
+
+<script id="cmrManualReportScript">
+(()=>{
+  const $c=id=>document.getElementById(id);
+  const tableMap={watch:'cmrWatchBody',observe:'cmrObserveBody',single:'cmrSingleBody',exclude:'cmrExcludeBody'};
+  const sectionToTable={'2':'watch','3':'observe','4':'single','5':'exclude'};
+  const tableToSection={watch:'2',observe:'3',single:'4',exclude:'5'};
+  const storagePrefix='communityMonthlyReport_v4_';
+  let currentExcelPreview=null;
+  let excelEditMode=false;
+  const defaultRows={watch:5,observe:2,single:3,exclude:2};
+  const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const docId=()=>`${$c('cmrYear')?.value||''}-${String($c('cmrMonth')?.value||'').padStart(2,'0')}`;
+  const key=()=>`${storagePrefix}${docId()}`;
+  const updateTitle=()=>{if($c('cmrReportTitle')) $c('cmrReportTitle').textContent=`(${$c('cmrYear').value}년 ${Number($c('cmrMonth').value)}월) 커뮤니티 모니터링 월간 보고`;};
+  const blankRow=()=>({type:'',issue:'',item:'',content:''});
+  const blankWatchRow=()=>({type:'',issue:'',repeatContent:'',reasonContent:''});
+  const norm=s=>String(s??'').trim();
+  const val=(o,names)=>{for(const n of names){if(o && Object.prototype.hasOwnProperty.call(o,n)) return o[n];}return '';};
+
+  function normalRowHtml(table,row={},idx=0){
+    return `<tr data-row="${idx}">
+      <td><div class="cmr-no">${idx+1}</div></td>
+      <td><select data-field="type"><option value=""></option>${['브랜드','강사','상품','공통'].map(x=>`<option ${row.type===x?'selected':''}>${x}</option>`).join('')}</select></td>
+      <td><textarea data-field="issue" placeholder="주요 사항 입력">${esc(row.issue||'')}</textarea></td>
+      <td><input data-field="item" value="${esc(row.item||'')}" placeholder="예: 반복 근거"></td>
+      <td><textarea data-field="content" placeholder="세부 내용 입력">${esc(row.content||'')}</textarea></td>
+      <td><button type="button" class="cmr-row-del" data-delete="${table}">삭제</button></td>
+    </tr>`;
+  }
+  function watchRowHtml(row={},idx=0){
+    const repeatContent=row.repeatContent ?? ((row.item||'').includes('반복') ? (row.content||'') : '');
+    const reasonContent=row.reasonContent ?? ((row.item||'').includes('주의') ? (row.content||'') : '');
+    return `<tr data-watch="${idx}" class="cmr-watch-first">
+      <td rowspan="2"><div class="cmr-no">${idx+1}</div></td>
+      <td rowspan="2"><select data-field="type"><option value=""></option>${['브랜드','강사','상품','공통'].map(x=>`<option ${row.type===x?'selected':''}>${x}</option>`).join('')}</select></td>
+      <td rowspan="2"><textarea data-field="issue" placeholder="주요 사항 입력">${esc(row.issue||'')}</textarea></td>
+      <td class="cmr-fixed-item">반복 근거</td>
+      <td><textarea data-field="repeatContent" placeholder="반복 수집된 근거를 입력하세요">${esc(repeatContent)}</textarea></td>
+      <td rowspan="2"><button type="button" class="cmr-row-del" data-delete="watch">삭제</button></td>
+    </tr>
+    <tr data-watch="${idx}" class="cmr-watch-second">
+      <td class="cmr-fixed-item">주의해야 할 이유</td>
+      <td><textarea data-field="reasonContent" placeholder="주의해서 볼 이유를 입력하세요">${esc(reasonContent)}</textarea></td>
+    </tr>`;
+  }
+  function renumber(table){
+    const body=$c(tableMap[table]); if(!body) return;
+    if(table==='watch'){
+      [...body.querySelectorAll('tr.cmr-watch-first')].forEach((tr,i)=>{
+        const n=tr.querySelector('.cmr-no'); if(n)n.textContent=i+1;
+        tr.dataset.watch=i; const next=tr.nextElementSibling; if(next?.classList.contains('cmr-watch-second')) next.dataset.watch=i;
+      }); return;
+    }
+    [...body.querySelectorAll('tr')].forEach((tr,i)=>{tr.dataset.row=i; const n=tr.querySelector('.cmr-no'); if(n)n.textContent=i+1;});
+  }
+  function addRow(table,row){
+    const body=$c(tableMap[table]); if(!body) return;
+    if(table==='watch'){
+      const idx=body.querySelectorAll('tr.cmr-watch-first').length;
+      body.insertAdjacentHTML('beforeend',watchRowHtml(row||blankWatchRow(),idx));
+    }else body.insertAdjacentHTML('beforeend',normalRowHtml(table,row||blankRow(),body.children.length));
+    renumber(table);
+  }
+  function rowsFor(table){
+    const body=$c(tableMap[table]); if(!body) return [];
+    if(table==='watch') return [...body.querySelectorAll('tr.cmr-watch-first')].map(tr=>({
+      type:tr.querySelector('[data-field="type"]')?.value||'', issue:tr.querySelector('[data-field="issue"]')?.value||'',
+      repeatContent:tr.querySelector('[data-field="repeatContent"]')?.value||'', reasonContent:tr.nextElementSibling?.querySelector('[data-field="reasonContent"]')?.value||''
+    }));
+    return [...body.querySelectorAll('tr')].map(tr=>({
+      type:tr.querySelector('[data-field="type"]')?.value||'', issue:tr.querySelector('[data-field="issue"]')?.value||'',
+      item:tr.querySelector('[data-field="item"]')?.value||'', content:tr.querySelector('[data-field="content"]')?.value||''
+    }));
+  }
+  function syncExcelPreviewFromDom(){
+    if(!currentExcelPreview)return;
+    $c('cmrExcelWebsheet')?.querySelectorAll('td[data-r][data-c]').forEach(td=>{
+      const r=Number(td.dataset.r),c=Number(td.dataset.c);
+      if(!Number.isInteger(r)||!Number.isInteger(c))return;
+      if(!currentExcelPreview.values[r]) currentExcelPreview.values[r]=[];
+      currentExcelPreview.values[r][c]=td.innerText.replace(/\u00a0/g,' ').trimEnd();
+    });
+  }
+  function collect(){
+    syncExcelPreviewFromDom();
+    return {
+    year:$c('cmrYear').value,month:$c('cmrMonth').value,purpose:$c('cmrPurpose').value,owner:$c('cmrOwner').value,
+    conclusion:$c('cmrConclusion').value,seasonPattern:$c('cmrSeasonPattern').value,
+    tables:Object.fromEntries(Object.keys(tableMap).map(t=>[t,rowsFor(t)])),excelPreview:currentExcelPreview,updatedAt:new Date().toISOString()
+  };}
+  function setCommunityMode(mode){
+    const preview=$c('cmrExcelPreview'), sheet=$c('cmrSheet');
+    if(currentExcelPreview){
+      if(preview) preview.style.display='block';
+      if(sheet) sheet.style.display='none';
+      $c('cmrViewExcelBtn')?.classList.add('primary');
+      $c('cmrEditViewBtn')?.classList.toggle('primary',excelEditMode);
+      $c('cmrEditViewBtn') && ($c('cmrEditViewBtn').textContent=excelEditMode?'편집 완료':'편집');
+    }else{
+      if(preview) preview.style.display='none';
+      if(sheet) sheet.style.display='block';
+      $c('cmrViewExcelBtn')?.classList.remove('primary');
+      $c('cmrEditViewBtn')?.classList.remove('primary');
+      $c('cmrEditViewBtn') && ($c('cmrEditViewBtn').textContent='편집');
+    }
+  }
+  function setExcelEditMode(on){
+    if(!currentExcelPreview)return;
+    excelEditMode=!!on;
+    const preview=$c('cmrExcelPreview');
+    preview?.classList.toggle('cmr-editing',excelEditMode);
+    $c('cmrExcelWebsheet')?.querySelectorAll('td[data-r][data-c]').forEach(td=>{
+      const tr=td.closest('tr');
+      const locked=tr?.classList.contains('cmr-xl-header') || tr?.classList.contains('cmr-xl-section') || tr?.classList.contains('cmr-xl-guide-title');
+      td.contentEditable=(excelEditMode && !locked)?'true':'false';
+      if(excelEditMode && !locked) td.setAttribute('spellcheck','false'); else td.removeAttribute('spellcheck');
+    });
+    setCommunityMode('excel');
+    status(excelEditMode?'편집 모드입니다. 웹 표의 내용을 직접 수정한 뒤 저장을 눌러 주세요.':'편집을 종료했습니다. 변경 내용은 저장 버튼을 눌러 저장하세요.',excelEditMode?'warn':'');
+  }
+    function mergeForCell(merges,r,c){
+    return (merges||[]).find(m=>m.s.r===r&&m.s.c===c)||null;
+  }
+  function coveredByMerge(merges,r,c){
+    return (merges||[]).some(m=>r>=m.s.r&&r<=m.e.r&&c>=m.s.c&&c<=m.e.c && !(r===m.s.r&&c===m.s.c));
+  }
+  function rowClass(vals,r){
+    const first=String(vals?.[0]??'').trim();
+    const nonEmpty=(vals||[]).filter(v=>String(v??'').trim()!=='').length;
+    if(r===0 || /커뮤니티\s*모니터링\s*월간\s*보고/.test(first)) return 'cmr-xl-title';
+    if(!nonEmpty) return 'cmr-xl-blank';
+    if(first==='읽는 법') return 'cmr-xl-guide-title';
+    if(r>=6&&r<=8) return 'cmr-xl-guide';
+    if(/^\s*[1-6]\.\s*/.test(first)) return 'cmr-xl-section';
+    if(first==='No' && String(vals?.[1]??'').includes('구분')) return 'cmr-xl-header';
+    if(r<=4) return 'cmr-xl-meta';
+    if(/반복 기준|"충족"|※|주\s*\d/.test(first)) return 'cmr-xl-note';
+    return '';
+  }
+  function renderExcelPreview(model){
+    const host=$c('cmrExcelWebsheet'); if(!host)return;
+    if(!model?.values?.length){host.innerHTML='<div style="padding:30px;text-align:center;color:#7b8796">원본 Excel 웹보기 데이터가 없습니다.</div>';return;}
+    const vals=model.values, merges=model.merges||[];
+    // 상단 대시보드 제목과 중복되는 Excel 제목행 및 뒤따르는 빈행은 웹보기에서 숨김
+    let startRow=0;
+    if(vals.length && /커뮤니티\s*모니터링\s*월간\s*보고/.test(String(vals[0]?.[0]||''))) startRow=1;
+    while(startRow<vals.length && (vals[startRow]||[]).every(v=>String(v??'').trim()==='')) startRow++;
+    let html='<table class="cmr-excel-webtable"><colgroup><col><col><col><col><col></colgroup><tbody>';
+    for(let r=startRow;r<vals.length;r++){
+      const row=vals[r]||[]; const cls=rowClass(row,r); const nonEmpty=row.filter(v=>String(v??'').trim()!=='').length;
+      html+=`<tr class="${cls}">`;
+      for(let c=0;c<5;c++){
+        if(coveredByMerge(merges,r,c)) continue;
+        let merge=mergeForCell(merges,r,c); let rowspan=merge?merge.e.r-merge.s.r+1:1, colspan=merge?merge.e.c-merge.s.c+1:1;
+        let v=row[c]??'';
+        // Excel에서 A열 텍스트가 빈 셀 위로 흘러가는 상단/설명 행은 웹에서 전체 폭으로 표현
+        if(c===0 && !merge && nonEmpty===1 && String(v).trim() && (r<24 || cls==='cmr-xl-section' || cls==='cmr-xl-note')) colspan=5;
+        const t=String(v??'');
+        let tdcls='';
+        if(c===0 && /^\d+$/.test(t.trim())) tdcls='cmr-xl-no';
+        else if(c===1) tdcls='cmr-xl-type';
+        else if(c===3) tdcls='cmr-xl-item';
+        const locked=cls==='cmr-xl-header'||cls==='cmr-xl-section'||cls==='cmr-xl-guide-title';
+        html+=`<td data-r="${r}" data-c="${c}" class="${tdcls}"${rowspan>1?` rowspan="${rowspan}"`:''}${colspan>1?` colspan="${colspan}"`:''}${excelEditMode&&!locked?' contenteditable="true" spellcheck="false"':''}>${esc(t).replace(/\n/g,'<br>')}</td>`;
+        if(colspan>1)c+=colspan-1;
+      }
+      html+='</tr>';
+    }
+    html+='</tbody></table>'; host.innerHTML=html; $c('cmrExcelPreview')?.classList.toggle('cmr-editing',excelEditMode);
+  }
+  function serializeReportSheet(ws,fileName,sheetName){
+    const range=XLSX.utils.decode_range(ws['!ref']||'A1:E1');
+    range.e.c=Math.min(Math.max(range.e.c,4),4);
+    const values=[];
+    for(let r=range.s.r;r<=range.e.r;r++){
+      const row=[]; for(let c=0;c<=4;c++){const cell=ws[XLSX.utils.encode_cell({r,c})]; row.push(cell?(cell.w??cell.v??''):'');} values.push(row);
+    }
+    const merges=(ws['!merges']||[]).filter(m=>m.s.c<=4).map(m=>({s:{r:m.s.r-range.s.r,c:m.s.c},e:{r:m.e.r-range.s.r,c:Math.min(m.e.c,4)}}));
+    const a1=String(values?.[0]?.[0]||'');
+    return {fileName,sheetName,title:a1||'커뮤니티 모니터링 월간 보고',rows:values.length,values,merges};
+  }
+  function reportYearMonth(ws,fileName){
+    const a1=String(ws?.A1?.w??ws?.A1?.v??'');
+    const src=`${a1} ${fileName||''}`;
+    const ym=src.match(/(20\d{2})\s*[.년\-\/]\s*(\d{1,2})/);
+    return ym?{year:Number(ym[1]),month:Number(ym[2])}:{year:null,month:null};
+  }
+  function originalReportSheetName(wb){
+    return wb.SheetNames.find(n=>/\d+월\s*보고|월간\s*보고/.test(n)) || wb.SheetNames.find(n=>{const w=wb.Sheets[n];return /커뮤니티\s*모니터링\s*월간\s*보고/.test(String(w?.A1?.w??w?.A1?.v??''));}) || null;
+  }
+
+  function apply(data){
+    currentExcelPreview=data?.excelPreview||null;
+    excelEditMode=false;
+    if($c('cmrViewExcelBtn')) $c('cmrViewExcelBtn').disabled=!currentExcelPreview;
+    if($c('cmrEditViewBtn')) $c('cmrEditViewBtn').disabled=!currentExcelPreview;
+    if(currentExcelPreview) renderExcelPreview(currentExcelPreview);
+    $c('cmrPurpose').value=data?.purpose??'커뮤니티에서 반복 수집되는 내용 중 브랜드·강사·상품 관점에서 예외주시할 사항과 그 이유, 추가로 확인할 사항을 정리함.';
+    $c('cmrOwner').value=data?.owner??'학습지원팀'; $c('cmrConclusion').value=data?.conclusion??''; $c('cmrSeasonPattern').value=data?.seasonPattern??'';
+    Object.keys(tableMap).forEach(t=>{const body=$c(tableMap[t]); if(!body)return; body.innerHTML=''; const rows=data?.tables?.[t];
+      if(Array.isArray(rows)&&rows.length) rows.forEach(r=>addRow(t,r)); else for(let i=0;i<defaultRows[t];i++) addRow(t);});
+    updateTitle();
+    setCommunityMode(currentExcelPreview?'excel':'edit');
+  }
+  function status(msg,cls=''){const e=$c('cmrSaveStatus'); if(!e)return; e.textContent=msg; e.className=cls;}
+  function saveLocal(data=collect()){localStorage.setItem(key(),JSON.stringify(data)); return data;}
+  async function save(){
+    try{
+      const data=saveLocal();
+      if(window.communityReportCloud?.save){
+        try{await window.communityReportCloud.save(docId(),data);status(`${$c('cmrYear').value}년 ${Number($c('cmrMonth').value)}월 보고서를 브라우저 + Firebase에 저장했습니다.`,'saved');}
+        catch(e){status(`브라우저에는 저장됨 · Firebase 저장 실패: ${e.message||e}`,'warn');}
+      }else status('브라우저에 저장했습니다. Firebase 연결은 사용할 수 없습니다.','saved');
+    }catch(e){status('저장에 실패했습니다. 브라우저 저장공간을 확인해 주세요.','warn');}
+  }
+  async function load(showStatus=true){
+    updateTitle(); let cloud=null;
+    if(window.communityReportCloud?.load){try{cloud=await window.communityReportCloud.load(docId());}catch(e){}}
+    if(cloud){apply(cloud); try{saveLocal(cloud);}catch(e){} if(showStatus)status('Firebase 저장본을 불러왔습니다.','saved'); return;}
+    try{const raw=localStorage.getItem(key()); if(raw){apply(JSON.parse(raw)); if(showStatus)status('브라우저 저장본을 불러왔습니다.','saved');}
+      else{apply(null); if(showStatus)status('저장된 보고서가 없어 새 양식을 열었습니다.','');}}
+    catch(e){apply(null);status('저장본을 읽는 중 오류가 발생했습니다.','warn');}
+  }
+  function initSelectors(){
+    const y=$c('cmrYear'),m=$c('cmrMonth'); if(!y||!m)return; const now=new Date(); const currentYear=Math.max(2026,now.getFullYear());
+    y.innerHTML=''; for(let yy=2025;yy<=currentYear+2;yy++) y.insertAdjacentHTML('beforeend',`<option value="${yy}">${yy}년</option>`);
+    m.innerHTML=''; for(let mm=1;mm<=12;mm++) m.insertAdjacentHTML('beforeend',`<option value="${mm}">${mm}월</option>`);
+    y.value=String(currentYear); m.value=String(now.getMonth()+1); if(currentYear===2026)m.value='11';
+  }
+
+  function parseReportSheet(ws){
+    if(!ws) return {};
+    const rows=XLSX.utils.sheet_to_json(ws,{defval:'',raw:true}); const r=rows[0]||{};
+    return {year:val(r,['연도','year']),month:val(r,['월','month']),purpose:val(r,['목적']),owner:val(r,['담당','담당자']),conclusion:val(r,['결론']),seasonPattern:val(r,['시기패턴','시기 패턴'])};
+  }
+  function parseTableSheet(ws){
+    const result={watch:[],observe:[],single:[],exclude:[]}; if(!ws)return result;
+    const rows=XLSX.utils.sheet_to_json(ws,{defval:'',raw:true});
+    const watchGroups=new Map();
+    rows.forEach((r,i)=>{
+      const sec=norm(val(r,['구분번호','구분 번호','섹션','section'])).replace(/[^2-5]/g,''); const table=sectionToTable[sec]; if(!table)return;
+      const no=norm(val(r,['건번호','건 번호','No','NO','번호']))||String(i+1); const type=norm(val(r,['구분','유형'])); const issue=norm(val(r,['주요사항','주요 사항','사항']));
+      const item=norm(val(r,['항목'])); const content=norm(val(r,['내용','세부내용','세부 내용']));
+      if(table==='watch'){
+        const gkey=no; let g=watchGroups.get(gkey); if(!g){g={type,issue,repeatContent:'',reasonContent:''};watchGroups.set(gkey,g);}
+        if(type&&!g.type)g.type=type;if(issue&&!g.issue)g.issue=issue;
+        if(item.includes('주의')) g.reasonContent=[g.reasonContent,content].filter(Boolean).join('\n');
+        else g.repeatContent=[g.repeatContent,content].filter(Boolean).join('\n');
+      }else result[table].push({type,issue,item,content});
+    });
+    result.watch=[...watchGroups.values()]; return result;
+  }
+  async function importExcel(file){
+    if(!file)return;
+    try{
+      status('Excel을 읽는 중입니다…','');
+      const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:false,cellStyles:true});
+      const originalName=originalReportSheetName(wb);
+      if(originalName){
+        const ws=wb.Sheets[originalName]; const ym=reportYearMonth(ws,file.name);
+        const year=ym.year||Number($c('cmrYear').value), month=ym.month||Number($c('cmrMonth').value);
+        if(year>=2025){if(![...$c('cmrYear').options].some(o=>Number(o.value)===year))$c('cmrYear').insertAdjacentHTML('beforeend',`<option value="${year}">${year}년</option>`);$c('cmrYear').value=String(year);}
+        if(month>=1&&month<=12)$c('cmrMonth').value=String(month);
+        const model=serializeReportSheet(ws,file.name,originalName);
+        const data={year:String(year),month:String(month),excelPreview:model,updatedAt:new Date().toISOString(),source:'original-excel'};
+        apply(data); saveLocal(data);
+        if(window.communityReportCloud?.save){
+          try{await window.communityReportCloud.save(docId(),data);status(`${file.name} 원본 업로드 완료 · 웹 보고서 변환 + Firebase 저장 완료`,'saved');}
+          catch(e){status(`${file.name} 원본 업로드 완료 · 웹 보고서 변환 + 브라우저 저장됨 · Firebase 저장 실패: ${e.message||e}`,'warn');}
+        }else status(`${file.name} 원본 업로드 완료 · 웹 보고서로 변환해 브라우저에 저장했습니다.`,'saved');
+        return;
+      }
+      // 기존 샘플/정형 양식도 계속 지원
+      const reportName=wb.SheetNames.find(n=>/보고서|기본정보/.test(n))||wb.SheetNames[0];
+      const tableName=wb.SheetNames.find(n=>/표내용|상세|내용/.test(n))||wb.SheetNames[1];
+      const meta=parseReportSheet(wb.Sheets[reportName]); const tables=parseTableSheet(wb.Sheets[tableName]);
+      const year=Number(meta.year)||Number($c('cmrYear').value); const month=Number(meta.month)||Number($c('cmrMonth').value);
+      if(year>=2025){if(![...$c('cmrYear').options].some(o=>Number(o.value)===year))$c('cmrYear').insertAdjacentHTML('beforeend',`<option value="${year}">${year}년</option>`);$c('cmrYear').value=String(year);}
+      if(month>=1&&month<=12)$c('cmrMonth').value=String(month);
+      const data={year:String(year),month:String(month),purpose:norm(meta.purpose)||$c('cmrPurpose').value,owner:norm(meta.owner)||'학습지원팀',conclusion:String(meta.conclusion||''),seasonPattern:String(meta.seasonPattern||''),tables,updatedAt:new Date().toISOString(),source:'excel'};
+      apply(data); saveLocal(data);
+      if(window.communityReportCloud?.save){try{await window.communityReportCloud.save(docId(),data);status(`${file.name} 업로드 완료 · ${year}년 ${month}월 보고서를 Firebase에 저장했습니다.`,'saved');}catch(e){status(`${file.name} 업로드 완료 · 브라우저 저장됨 · Firebase 저장 실패: ${e.message||e}`,'warn');}}
+      else status(`${file.name} 업로드 완료 · 브라우저에 저장했습니다.`,'saved');
+    }catch(e){console.error(e);status(`Excel 업로드 실패: ${e.message||e}`,'warn');alert('Excel 파일을 읽지 못했습니다. 원본 월간보고 또는 샘플 양식을 확인해 주세요.');}
+    finally{$c('cmrExcelInput').value='';}
+  }
+  function sampleExcel(){
+    const wb=XLSX.utils.book_new();
+    const report=[{연도:2026,월:11,목적:'커뮤니티에서 반복 수집되는 내용 중 브랜드·강사·상품 관점에서 예의주시할 사항과 그 이유, 추가로 확인할 사항을 정리함.',담당:'학습지원팀',결론:'가. 11월 기준 예의주시 사항 요약\n나. 주요 직후 특이 동향 요약',시기패턴:'가. 수능 직후(11월): ...\n나. 모의평가 직후: ...'}];
+    const detail=[
+      {'구분번호':2,'건번호':1,'구분':'브랜드','주요사항':'비판 게시물 삭제·비공개, 이용 제재에 대한 불만','항목':'반복 근거','내용':'1~11월 매월 수집됨'},
+      {'구분번호':2,'건번호':1,'구분':'브랜드','주요사항':'비판 게시물 삭제·비공개, 이용 제재에 대한 불만','항목':'주의해야 할 이유','내용':'사이트 게시물·수강평 운영 방식에 대한 신뢰 문제로 해석될 수 있음'},
+      {'구분번호':3,'건번호':1,'구분':'브랜드','주요사항':'교재 배송 지연·파손·품절','항목':'반복 근거','내용':'2~4·9월 수집되었고 이후 미수집'},
+      {'구분번호':4,'건번호':1,'구분':'강사','주요사항':'수능 직후 SNS 발언·응원 여론 형성','항목':'수집 내용','내용':'특정 시기에 단발성으로 수집'},
+      {'구분번호':5,'건번호':1,'구분':'상품','주요사항':'가격·교재비 부담','항목':'제외 이유','내용':'상시 반응이며 일시적 가격·패키지 관련 일반 의견 수준'}
+    ];
+    const ws1=XLSX.utils.json_to_sheet(report,{header:['연도','월','목적','담당','결론','시기패턴']});
+    const ws2=XLSX.utils.json_to_sheet(detail,{header:['구분번호','건번호','구분','주요사항','항목','내용']});
+    ws1['!cols']=[{wch:10},{wch:8},{wch:45},{wch:16},{wch:55},{wch:55}]; ws2['!cols']=[{wch:10},{wch:10},{wch:12},{wch:42},{wch:22},{wch:70}];
+    XLSX.utils.book_append_sheet(wb,ws1,'보고서'); XLSX.utils.book_append_sheet(wb,ws2,'표내용');
+    XLSX.writeFile(wb,'커뮤니티_월간보고_업로드_샘플.xlsx');
+  }
+  function bind(){
+    document.querySelectorAll('.cmr-add-row').forEach(btn=>btn.addEventListener('click',()=>addRow(btn.dataset.table)));
+    $c('cmrSheet')?.addEventListener('click',e=>{const b=e.target.closest('[data-delete]'); if(!b)return; const table=b.dataset.delete,tr=b.closest('tr'),body=$c(tableMap[table]); if(!body||!tr)return;
+      if(table==='watch'){const second=tr.nextElementSibling;if(second?.classList.contains('cmr-watch-second'))second.remove();tr.remove();if(!body.querySelector('tr.cmr-watch-first'))addRow('watch');}
+      else{tr.remove();if(!body.children.length)addRow(table);} renumber(table);});
+    $c('cmrExcelBtn')?.addEventListener('click',()=> $c('cmrExcelInput')?.click());
+    $c('cmrExcelInput')?.addEventListener('change',e=>importExcel(e.target.files?.[0]));
+    $c('cmrViewExcelBtn')?.addEventListener('click',()=>{if(currentExcelPreview){syncExcelPreviewFromDom();excelEditMode=false;renderExcelPreview(currentExcelPreview);setCommunityMode('excel');}});
+    $c('cmrEditViewBtn')?.addEventListener('click',()=>{if(currentExcelPreview){syncExcelPreviewFromDom();setExcelEditMode(!excelEditMode);}});
+    $c('cmrSaveBtn')?.addEventListener('click',save); $c('cmrPrintBtn')?.addEventListener('click',()=>window.print());
+    $c('cmrClearBtn')?.addEventListener('click',async()=>{if(confirm('현재 연도·월의 작성 내용을 비울까요? 저장된 내용도 삭제됩니다.')){localStorage.removeItem(key()); try{await window.communityReportCloud?.remove?.(docId());}catch(e){} apply(null);status('현재 월 내용을 비웠습니다.','warn');}});
+    $c('cmrYear')?.addEventListener('change',()=>load(false)); $c('cmrMonth')?.addEventListener('change',()=>load(false));
+    let timer=null; $c('cmrSheet')?.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>{try{saveLocal();status('브라우저 자동 저장됨','saved');}catch(e){}},700);});
+    $c('cmrExcelWebsheet')?.addEventListener('input',()=>{if(!excelEditMode)return;clearTimeout(timer);timer=setTimeout(()=>{try{syncExcelPreviewFromDom();saveLocal();status('웹 편집 내용 브라우저 자동 저장됨','saved');}catch(e){}},700);});
+  }
+  function init(){if(!$c('cmrSheet'))return;initSelectors();bind();load(false);updateTitle();}
+  window.communityOpen=function(){if(!$c('cmrSheet'))return;updateTitle();};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
 
