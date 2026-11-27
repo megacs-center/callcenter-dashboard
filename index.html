@@ -13127,7 +13127,17 @@ setInterval(()=>{
     $c('cmrExcelWebsheet')?.addEventListener('input',()=>{if(!excelEditMode)return;clearTimeout(timer);timer=setTimeout(()=>{try{syncExcelPreviewFromDom();saveLocal();status('웹 편집 내용 브라우저 자동 저장됨','saved');}catch(e){}},700);});
   }
   function init(){if(!$c('cmrSheet'))return;initSelectors();bind();load(false);updateTitle();}
-  window.communityOpen=function(){if(!$c('cmrSheet'))return;updateTitle();};
+  window.communityOpen=async function(){
+    if(!$c('cmrSheet'))return;
+    updateTitle();
+    try{
+      status('Firebase에서 월간보고를 확인하는 중입니다…','');
+      await load(true);
+    }catch(e){
+      console.error('community open load failed',e);
+      status(`월간보고 조회 실패: ${e.message||e}`,'warn');
+    }
+  };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
