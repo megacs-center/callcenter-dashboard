@@ -4289,6 +4289,14 @@ tbody tr:hover{background:#fbfdff}
 
 
 
+
+<style id="cmr-empty-state-style">
+#cmrEmptyState{display:none;min-height:360px;align-items:center;justify-content:center;text-align:center;padding:48px 24px;}
+#cmrEmptyState .cmr-empty-icon{font-size:42px;margin-bottom:12px;}
+#cmrEmptyState .cmr-empty-title{font-size:20px;font-weight:900;color:#173b67;margin-bottom:8px;}
+#cmrEmptyState .cmr-empty-desc{font-size:13px;line-height:1.7;color:#718096;margin-bottom:18px;}
+#cmrEmptyState .cmr-empty-btn{padding:11px 20px;font-size:13px;}
+</style>
 <section id="community" class="section">
   <div class="cmr-page">
     <div class="cmr-toolbar card">
@@ -4311,6 +4319,15 @@ tbody tr:hover{background:#fbfdff}
 
     <div class="cmr-excel-preview card" id="cmrExcelPreview" style="display:none">
       <div class="cmr-excel-websheet" id="cmrExcelWebsheet"></div>
+    </div>
+
+    <div class="card" id="cmrEmptyState">
+      <div>
+        <div class="cmr-empty-icon">📄</div>
+        <div class="cmr-empty-title">등록된 커뮤니티 월간보고가 없습니다.</div>
+        <div class="cmr-empty-desc">선택한 연도·월의 원본 Excel 파일을 업로드하면<br>엑셀의 표·병합 구조를 유지한 웹 보고서로 저장됩니다.</div>
+        <button type="button" class="btn primary cmr-empty-btn" id="cmrEmptyUploadBtn">원본 Excel 업로드</button>
+      </div>
     </div>
 
     <div class="cmr-sheet card" id="cmrSheet">
@@ -12803,19 +12820,23 @@ setInterval(()=>{
     tables:Object.fromEntries(Object.keys(tableMap).map(t=>[t,rowsFor(t)])),excelPreview:currentExcelPreview,updatedAt:new Date().toISOString()
   };}
   function setCommunityMode(mode){
-    const preview=$c('cmrExcelPreview'), sheet=$c('cmrSheet');
+    const preview=$c('cmrExcelPreview'), sheet=$c('cmrSheet'), empty=$c('cmrEmptyState');
     if(currentExcelPreview){
       if(preview) preview.style.display='block';
       if(sheet) sheet.style.display='none';
+      if(empty) empty.style.display='none';
       $c('cmrViewExcelBtn')?.classList.add('primary');
       $c('cmrEditViewBtn')?.classList.toggle('primary',excelEditMode);
       $c('cmrEditViewBtn') && ($c('cmrEditViewBtn').textContent=excelEditMode?'편집 완료':'편집');
+      if($c('cmrSaveBtn')) $c('cmrSaveBtn').disabled=false;
     }else{
       if(preview) preview.style.display='none';
-      if(sheet) sheet.style.display='block';
+      if(sheet) sheet.style.display='none';
+      if(empty) empty.style.display='flex';
       $c('cmrViewExcelBtn')?.classList.remove('primary');
       $c('cmrEditViewBtn')?.classList.remove('primary');
       $c('cmrEditViewBtn') && ($c('cmrEditViewBtn').textContent='편집');
+      if($c('cmrSaveBtn')) $c('cmrSaveBtn').disabled=true;
     }
   }
   function setExcelEditMode(on){
@@ -12943,7 +12964,7 @@ setInterval(()=>{
   }
   async function load(showStatus=true){
     updateTitle(); let cloud=null;
-    if(window.communityReportCloud?.load){try{cloud=await window.communityReportCloud.load(docId());}catch(e){}}
+    if(window.communityReportCloud?.load){try{cloud=await window.communityReportCloud.load(docId());}catch(e){if(showStatus)status(`Firebase 조회 실패: ${e.message||e}`,'warn');}}
     if(cloud){apply(cloud); try{saveLocal(cloud);}catch(e){} if(showStatus)status('Firebase 저장본을 불러왔습니다.','saved'); return;}
     try{const raw=localStorage.getItem(key()); if(raw){apply(JSON.parse(raw)); if(showStatus)status('브라우저 저장본을 불러왔습니다.','saved');}
       else{apply(null); if(showStatus)status('저장된 보고서가 없어 새 양식을 열었습니다.','');}}
@@ -13034,6 +13055,7 @@ setInterval(()=>{
       if(table==='watch'){const second=tr.nextElementSibling;if(second?.classList.contains('cmr-watch-second'))second.remove();tr.remove();if(!body.querySelector('tr.cmr-watch-first'))addRow('watch');}
       else{tr.remove();if(!body.children.length)addRow(table);} renumber(table);});
     $c('cmrExcelBtn')?.addEventListener('click',()=> $c('cmrExcelInput')?.click());
+    $c('cmrEmptyUploadBtn')?.addEventListener('click',()=> $c('cmrExcelInput')?.click());
     $c('cmrExcelInput')?.addEventListener('change',e=>importExcel(e.target.files?.[0]));
     $c('cmrViewExcelBtn')?.addEventListener('click',()=>{if(currentExcelPreview){syncExcelPreviewFromDom();excelEditMode=false;renderExcelPreview(currentExcelPreview);setCommunityMode('excel');}});
     $c('cmrEditViewBtn')?.addEventListener('click',()=>{if(currentExcelPreview){syncExcelPreviewFromDom();setExcelEditMode(!excelEditMode);}});
