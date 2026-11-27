@@ -5186,17 +5186,43 @@ const firestore = getFirestore(app);
 const auth = getAuth(app);
 
 // 커뮤니티 월간보고: 브라우저 수기/Excel 입력을 Firestore에도 보관하기 위한 브리지
+// Firestore는 2차원 배열(배열 안의 배열)을 허용하지 않으므로 Excel values는 행 객체 배열로 변환하여 저장합니다.
+function communityReportEncodeForFirestore(data){
+  const payload=JSON.parse(JSON.stringify(data||{}));
+  const ep=payload.excelPreview;
+  if(ep && Array.isArray(ep.values)){
+    ep.valueRows=ep.values.map((row)=>{
+      const obj={};
+      (Array.isArray(row)?row:[]).forEach((v,c)=>{obj[`c${c}`]=v??'';});
+      return obj;
+    });
+    delete ep.values;
+    ep.valueColumnCount=5;
+  }
+  return payload;
+}
+function communityReportDecodeFromFirestore(data){
+  if(!data) return null;
+  const payload=JSON.parse(JSON.stringify(data));
+  const ep=payload.excelPreview;
+  if(ep && !Array.isArray(ep.values) && Array.isArray(ep.valueRows)){
+    const cols=Math.max(1,Number(ep.valueColumnCount)||5);
+    ep.values=ep.valueRows.map((row)=>Array.from({length:cols},(_,c)=>row?.[`c${c}`]??''));
+  }
+  return payload;
+}
 window.communityReportCloud = {
   async save(id, data){
     if(!auth.currentUser) throw new Error("로그인이 필요합니다.");
-    const payload={...data, updatedAt:new Date().toISOString(), updatedBy:auth.currentUser.email||""};
+    const encoded=communityReportEncodeForFirestore(data);
+    const payload={...encoded, updatedAt:new Date().toISOString(), updatedBy:auth.currentUser.email||""};
     await setDoc(doc(firestore,"communityMonthlyReports",id),payload,{merge:false});
-    return payload;
+    return communityReportDecodeFromFirestore(payload);
   },
   async load(id){
     if(!auth.currentUser) return null;
     const snap=await getDoc(doc(firestore,"communityMonthlyReports",id));
-    return snap.exists()?snap.data():null;
+    return snap.exists()?communityReportDecodeFromFirestore(snap.data()):null;
   },
   async remove(id){
     if(!auth.currentUser) throw new Error("로그인이 필요합니다.");
