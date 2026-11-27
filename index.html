@@ -11055,7 +11055,7 @@ function communityRender(){
   </tr>`).join(""):'<tr><td colspan="11" class="community-empty">선택기간에 데이터가 없습니다.</td></tr>';
   $("communityStatus").textContent=`${year}년 · ${item} · ${s}월~${e}월 · ${rows.length}개월`;
 }
-window.communityOpen=async function(){
+window.communityTrendOpen=async function(){
   try{
     await communityLoad();
     communityPopulateFilters();
@@ -12383,6 +12383,7 @@ onAuthStateChanged(auth, async user=>{
     }
     renderRaw();
     showDashboard();
+    window.dispatchEvent(new CustomEvent("community-auth-ready",{detail:{email:user.email||"",role:currentRole}}));
     if(currentRole==="admin"){
       await loadAccessList();
       startAiJobPolling();
@@ -13126,8 +13127,8 @@ setInterval(()=>{
     let timer=null; $c('cmrSheet')?.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>{try{saveLocal();status('브라우저 자동 저장됨','saved');}catch(e){}},700);});
     $c('cmrExcelWebsheet')?.addEventListener('input',()=>{if(!excelEditMode)return;clearTimeout(timer);timer=setTimeout(()=>{try{syncExcelPreviewFromDom();saveLocal();status('웹 편집 내용 브라우저 자동 저장됨','saved');}catch(e){}},700);});
   }
-  function init(){if(!$c('cmrSheet'))return;initSelectors();bind();load(false);updateTitle();}
-  window.communityOpen=async function(){
+  let cmrAuthReady=false;
+  async function openMonthlyReport(){
     if(!$c('cmrSheet'))return;
     updateTitle();
     try{
@@ -13137,7 +13138,20 @@ setInterval(()=>{
       console.error('community open load failed',e);
       status(`월간보고 조회 실패: ${e.message||e}`,'warn');
     }
-  };
+  }
+  function init(){
+    if(!$c('cmrSheet'))return;
+    initSelectors();
+    bind();
+    updateTitle();
+    // 로그인 전에는 localStorage만 표시하고, 로그인 완료 이벤트에서 Firebase를 반드시 다시 조회합니다.
+    load(false);
+  }
+  window.communityOpen=openMonthlyReport;
+  window.addEventListener('community-auth-ready',async()=>{
+    cmrAuthReady=true;
+    await openMonthlyReport();
+  });
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
