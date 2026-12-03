@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- v128 VOC 운영 이슈 분석 및 통계 UI -->
+<!-- v137 MEGA CS DATA CENTER · 운영 통합본 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -3361,6 +3361,16 @@ body:not(.dashboard-admin) #cmrSheet :is(input,textarea,select){background:trans
   .side .menu button:focus-visible {outline:2px solid #fff;outline-offset:-3px;}
 }
 </style>
+<style id="cmr-v130-5">
+#community .cmr-status{padding:9px 14px;margin:0 0 12px;border:1px solid #e1e7ee;border-radius:7px;background:#fff;font-size:12px;color:#52657e;white-space:pre-wrap;overflow-wrap:anywhere}
+#community .cmr-status.saved{color:#18734b;font-weight:700}#community .cmr-status.warn{color:#b45309;font-weight:700}
+#community .cmr-table-wrap{max-height:none!important;overflow-x:auto;overflow-y:visible}
+#community .cmr-large-input{min-height:90px;line-height:1.65}#community #cmrConclusion{height:110px}#community #cmrSeasonPattern{height:100px}
+#community .cmr-table textarea,#community .cmr-table input,#community .cmr-table select,#community .cmr-table .cmr-no{min-height:48px}
+#community .cmr-table td[rowspan] textarea,#community .cmr-table td[rowspan] select,#community .cmr-table td[rowspan] .cmr-no{min-height:96px}
+@media print{#community .cmr-status{display:none!important}}
+</style>
+<style>.v163-target{width:100%;min-width:1140px;border-collapse:collapse;table-layout:auto;background:white;font-size:12px;color:#15243b}.v163-target th,.v163-target td{border:1px solid #aaa!important;padding:6px 5px!important;white-space:nowrap}.v163-target th{background:#f6f7f9!important;text-align:center!important;font-weight:700}.v163-target td{text-align:right!important;font-variant-numeric:tabular-nums}.v163-target .v163-category,.v163-target .v163-label{text-align:center!important;white-space:normal;min-width:85px;vertical-align:middle}.v163-target .v163-label{min-width:120px}.v163-target .v163-group td{border-top:1px solid #777!important}.v163-target .v163-total{font-weight:600}.v163-target td[title]{color:#64748b}</style>
 </head>
 <body class="auth-pending">
 <div id="authGate" class="auth-gate">
@@ -3398,6 +3408,7 @@ body:not(.dashboard-admin) #cmrSheet :is(input,textarea,select){background:trans
     <button data-target="community">💬　<span>커뮤니티</span></button>
     <div class="sep"></div>
     <button data-target="performanceDaily" data-role="admin" style="display:none">▣　<span>일일현황</span></button>
+    <button data-target="stats133" data-role="admin" style="display:none">▥　<span>통계·예측 분석</span></button>
     <button data-target="goalManagement" data-role="admin" style="display:none">◎　<span>목표관리</span></button>
     <button data-target="admin" data-role="admin" style="display:none">🔒　<span>관리자</span></button>
   </div>
@@ -4255,11 +4266,11 @@ body:not(.dashboard-admin) #cmrSheet :is(input,textarea,select){background:trans
 <details class="voc-panel" open><summary>API 사용량 및 비용 관리</summary><div class="voc-toolbar" style="flex-wrap:wrap"><label>입력 단가 ($/100만 토큰) <input id="vocInputRate" type="number" min="0" step="any" placeholder="미설정" style="width:100px"></label><label>출력 단가 ($/100만 토큰) <input id="vocOutputRate" type="number" min="0" step="any" placeholder="미설정" style="width:100px"></label><button id="vocRateSave" type="button" class="btn secondary">단가 저장</button></div><div id="vocUsageText" class="sub" style="white-space:pre-line;line-height:1.8">사용량 조회를 실행하세요.</div><p class="sub">이 대시보드에서 기록한 VOC 요청만 집계합니다. 단가는 관리자가 실제 모델 기준으로 입력하며 캐시 할인 미반영 추정 비용입니다. 이전 버전·실패·응답 유실의 토큰 및 비용은 확인되지 않을 수 있습니다. OpenAI 청구 금액과 다를 수 있습니다.</p></details>
 <div class="voc-toolbar"><select id="vocEngine"><option value="fast">빠른 답변 분석 (전처리 Excel 대표 사례 / 일반 Excel 전체)</option><option value="precise">전체 정밀분석</option></select><button id="vocRun" class="btn primary" disabled>AI 심층분석 실행</button><button id="vocStop" class="btn danger" disabled>분석 중단</button></div><div class="voc-toolbar"><progress id="vocProgress" value="0" max="1" style="width:260px"></progress><span id="vocProgressText">분석 대기</span></div><p class="sub">중단 시 진행 중인 요청이 끝난 후 멈춥니다. 검증된 AI 요약 또는 정밀 분류 결과는 자동 체크포인트 저장됩니다. 같은 가림 파일을 다시 등록하면 동일 묶음 결과를 재사용합니다. 일별 누적 저장은 해당 날짜의 전체 상담 파일일 때만 사용하세요.</p>
 </div>
-<div class="card voc-panel"><h3>02. 분석 이력 및 통합현황</h3><div class="voc-toolbar"><input id="vocEndpoint" type="url" placeholder="기존 AI 분석 Apps Script /exec URL" style="width:420px"><button id="vocSummaryRefresh" class="btn secondary" type="button">종합의견만 다시 분석</button><span style="font-size:12px;color:#64748b">기존 답변 요약 재사용 · 신규 종합 요청만 발생 가능</span><button id="vocSave" class="btn secondary" disabled>검토 후 일별 누적·보고서 저장</button></div><div class="voc-toolbar"><select id="vocHistory"><option value="">저장된 분석 선택</option></select><button id="vocRefresh" class="btn secondary">이력 새로고침</button><button id="vocExport" class="btn secondary" disabled>Excel 저장</button><span id="vocHistoryStatus"></span></div><p id="vocStatus" role="status"></p><p id="vocPeriod"></p><p id="vocBasis" class="sub" style="white-space:pre-line;line-height:1.7"></p><div class="voc-toolbar voc-results-nav" id="vocResultsNav"><button type="button" class="btn secondary" data-voc-view="all">전체 보기</button><button type="button" class="btn secondary" data-voc-view="0">종합현황</button><button type="button" class="btn secondary" data-voc-view="1">TOP 10 상세분석</button><button type="button" class="btn secondary" data-voc-view="2">증감·영향 분석</button><button type="button" class="btn secondary" data-voc-view="3">주요 이슈</button><button type="button" class="btn secondary" data-voc-view="4">종합의견</button></div><div data-voc-pane="0"><div id="vocKpi" class="sub">분석 데이터 없음</div><div class="voc-kpis" id="vocKpiCards"></div><p id="vocCoverage" class="sub"></p><div class="voc-grid"><div class="voc-table" id="vocMajor"></div><div class="voc-visual" id="vocMajorVisual"><canvas id="vocChart" hidden></canvas><div id="vocMajorBars"></div></div></div><h3>인입 구분</h3><div class="voc-table" id="vocDirection"></div><h3>다빈도 상담코드 TOP 10</h3><div class="voc-grid"><div class="voc-table" id="vocTop"></div><div class="voc-visual" id="vocTopVisual"><canvas id="vocTopChart" hidden></canvas><div id="vocTopBars"></div></div></div></div><div data-voc-pane="2" hidden><h3>문의량 급증·급감</h3><div class="voc-toolbar"><label>증감률 기준 <input type="number" id="vocRate" min="1" max="1000" value="30" style="width:85px"> %</label><label>최소 증감 <input type="number" id="vocDelta" min="1" value="20" style="width:85px"> 건</label></div><p id="vocChangeNote" class="sub"></p><div class="voc-table" id="vocChanges"></div><div id="vocChangePlot" class="voc-visual" hidden><canvas id="vocChangeChart" hidden></canvas><div id="vocChangeBars"></div></div><div id="vocImpact"></div></div></div>
+<div class="card voc-panel"><h3>02. 분석 이력 및 통합현황</h3><div class="card" data-role="admin" style="margin:8px 0"><h3>공통 AI 참고자료</h3><p class="sub">선택 기간의 승인된 운영자료만 사용합니다. 커뮤니티 원본 Excel 및 상담 원문은 이 기능으로 전송하지 않습니다. 저장된 기존 보고서는 자동 재분석하지 않습니다. VOC 기존 결과에는 종합의견만 다시 분석을 이용하세요. 운영 AI에서 저장 VOC를 참고하려면 VOC 메뉴에서 동일 기간 보고서를 먼저 선택하세요.</p><label><input type="checkbox" id="megaVocCtxApprove"> 공통 참고자료 외부 AI 사용 승인 및 개인정보 검토 확인</label> <button type="button" class="btn secondary" id="megaVocCtxPreview">참고자료 미리보기 (API 0회)</button><details><summary>참고자료 및 포함 범위</summary><pre id="megaVocCtxText" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto">미리보기를 실행하세요.</pre></details></div><div class="voc-toolbar"><input id="vocEndpoint" type="url" placeholder="기존 AI 분석 Apps Script /exec URL" style="width:420px"><button id="vocSummaryRefresh" class="btn secondary" type="button">종합의견만 다시 분석</button><span style="font-size:12px;color:#64748b">기존 답변 요약 재사용 · 신규 종합 요청만 발생 가능</span><button id="vocSave" class="btn secondary" disabled>검토 후 일별 누적·보고서 저장</button></div><div class="voc-toolbar"><select id="vocHistory"><option value="">저장된 분석 선택</option></select><button id="vocRefresh" class="btn secondary">이력 새로고침</button><button id="vocExport" class="btn secondary" disabled>Excel 저장</button><span id="vocHistoryStatus"></span></div><p id="vocStatus" role="status"></p><p id="vocPeriod"></p><p id="vocBasis" class="sub" style="white-space:pre-line;line-height:1.7"></p><div class="voc-toolbar voc-results-nav" id="vocResultsNav"><button type="button" class="btn secondary" data-voc-view="all">전체 보기</button><button type="button" class="btn secondary" data-voc-view="0">종합현황</button><button type="button" class="btn secondary" data-voc-view="1">TOP 10 상세분석</button><button type="button" class="btn secondary" data-voc-view="2">증감·영향 분석</button><button type="button" class="btn secondary" data-voc-view="3">주요 이슈</button><button type="button" class="btn secondary" data-voc-view="4">종합의견</button></div><div data-voc-pane="0"><div id="vocKpi" class="sub">분석 데이터 없음</div><div class="voc-kpis" id="vocKpiCards"></div><p id="vocCoverage" class="sub"></p><div class="voc-grid"><div class="voc-table" id="vocMajor"></div><div class="voc-visual" id="vocMajorVisual"><canvas id="vocChart" hidden></canvas><div id="vocMajorBars"></div></div></div><h3>인입 구분</h3><div class="voc-table" id="vocDirection"></div><h3>다빈도 상담코드 TOP 10</h3><div class="voc-grid"><div class="voc-table" id="vocTop"></div><div class="voc-visual" id="vocTopVisual"><canvas id="vocTopChart" hidden></canvas><div id="vocTopBars"></div></div></div></div><div data-voc-pane="2" hidden><h3>문의량 급증·급감</h3><div class="voc-toolbar"><label>증감률 기준 <input type="number" id="vocRate" min="1" max="1000" value="30" style="width:85px"> %</label><label>최소 증감 <input type="number" id="vocDelta" min="1" value="20" style="width:85px"> 건</label></div><p id="vocChangeNote" class="sub"></p><div class="voc-table" id="vocChanges"></div><div id="vocChangePlot" class="voc-visual" hidden><canvas id="vocChangeChart" hidden></canvas><div id="vocChangeBars"></div></div><div id="vocImpact"></div></div></div>
 <div class="card voc-panel" data-voc-pane="3" hidden><h3>주요 이슈 및 특이사항</h3><div id="vocIssuesText"></div></div><div class="card voc-panel" data-voc-pane="4" hidden><h3>핵심 문제점 및 종합의견</h3><div id="vocSummary">분석 대기</div></div><div class="card voc-panel" data-voc-pane="1" hidden><h3>다빈도 TOP 10 질문·답변 상세분석</h3><p class="sub">코드별 건수 기준 · 빠른 분석의 세부 문의별 건수는 미산출 · 실제 해결 여부 단정 금지</p><div id="vocResult"></div></div>
 </section>
 
-<section id="ai" class="section">
+<section id="ai" class="section"><div class="card" data-role="admin" style="margin:8px 0"><h3>공통 AI 참고자료</h3><p class="sub">선택 기간의 승인된 운영자료만 사용합니다. 커뮤니티 원본 Excel 및 상담 원문은 이 기능으로 전송하지 않습니다. 저장된 기존 보고서는 자동 재분석하지 않습니다. VOC 기존 결과에는 종합의견만 다시 분석을 이용하세요. 운영 AI에서 저장 VOC를 참고하려면 VOC 메뉴에서 동일 기간 보고서를 먼저 선택하세요.</p><label><input type="checkbox" id="megaAiCtxApprove"> 공통 참고자료 외부 AI 사용 승인 및 개인정보 검토 확인</label> <button type="button" class="btn secondary" id="megaAiCtxPreview">참고자료 미리보기 (API 0회)</button><details><summary>참고자료 및 포함 범위</summary><pre id="megaAiCtxText" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto">미리보기를 실행하세요.</pre></details></div>
   <div class="ai-head">
     <div class="ai-head-left">
       <div class="detail-title-wrap"><div class="detail-title">AI 운영 분석</div><button type="button" class="data-info-btn" data-info-page="ai">ⓘ 데이터 기준</button></div>
@@ -4351,6 +4362,7 @@ body:not(.dashboard-admin) #cmrSheet :is(input,textarea,select){background:trans
       </div>
     </div>
 
+    <div id="cmrSaveStatus" role="status" aria-live="polite" class="cmr-status">보고서를 불러오는 중입니다.</div>
     <div class="cmr-excel-preview card" id="cmrExcelPreview" style="display:none">
       <div class="cmr-excel-websheet" id="cmrExcelWebsheet"></div>
     </div>
@@ -4359,7 +4371,7 @@ body:not(.dashboard-admin) #cmrSheet :is(input,textarea,select){background:trans
       <div class="cmr-report-title" id="cmrReportTitle">(2026년 11월) 커뮤니티 모니터링 월간 보고</div>
 
       <div class="cmr-meta">
-        <div><b>· 목적 :</b> <input id="cmrPurpose" value="커뮤니티에서 반복 수집되는 내용 중 브랜드·강사·상품 관점에서 예외주시할 사항과 그 이유, 추가로 확인할 사항을 정리함."></div>
+        <div><b>· 목적 :</b> <input id="cmrPurpose" value="커뮤니티에서 반복 수집되는 내용 중 브랜드·강사·상품 관점에서 예의주시할 사항과 그 이유, 추가로 확인할 사항을 정리함."></div>
         <div><b>· 담당 :</b> <input id="cmrOwner" value="학습지원팀"></div>
       </div>
 
@@ -4433,13 +4445,14 @@ body:not(.dashboard-admin) #cmrSheet :is(input,textarea,select){background:trans
       </section>
 
       <div class="cmr-footer">
-        <span id="cmrSaveStatus">자동 저장은 브라우저에 보관되며, 저장 버튼은 Firebase에도 저장을 시도합니다.</span>
+        <span>작성 중인 내용은 브라우저에 임시 보관됩니다. 저장 버튼을 눌러 게시하세요.</span>
         <button type="button" class="btn secondary" id="cmrClearBtn">현재 월 내용 비우기</button>
       </div>
     </div>
   </div>
 </section>
 
+<section id="stats133" class="section"><div class="card"><h3>통계·예측 분석</h3><p class="sub">원본 Excel을 브라우저에서 직접 분석합니다.</p><div id="stat136Connect"></div><p id="stats133Status" role="status">분석 결과 미등록</p><p id="stats133Meta" class="sub"></p><div style="display:flex;gap:10px;flex-wrap:wrap" id="stats133Tabs"></div><div id="stats133Chart" style="max-width:950px;margin:16px 0"></div><div id="stats133Table" style="max-height:600px;overflow:auto"></div></div></section>
 <section id="goalManagement" class="section">
   <div class="goal-page">
     <div class="goal-head">
@@ -4692,6 +4705,7 @@ body:not(.dashboard-admin) #cmrSheet :is(input,textarea,select){background:trans
   </div>
 
   <div id="adminPanel" class="hidden">
+<div class="card adminbox"><h3>MEGA CS DATA CENTER · 통합실적 등록</h3><p class="sub">주간지표 폴더의 8개 Excel 자동 인식 · 변경 파일만 등록 · 기존 일일실적 보존 · 오류 날짜 제외. 실제 저장 전 확인합니다.</p><button type="button" class="btn secondary" id="megaFolderPick">원본 폴더 지정</button> <button type="button" class="btn primary" id="megaFolderLoad">전체 불러오기</button> <button type="button" class="btn secondary" id="mega137Force">강제 전체 불러오기</button> <span id="megaFolderStatus" class="sub">폴더 최초 지정 필요 (PC·브라우저별)</span><div id="mega137Results" role="status" aria-live="polite"></div><details><summary>기간 지정 (선택) / 파일 직접 선택</summary><p><label><input type="checkbox" id="megaRangeManual"> 기간 직접 지정</label> <label>시작일 <input type="date" id="megaRawStart" min="2025-01-01" max="2026-12-31" disabled></label> <label>종료일 <input type="date" id="megaRawEnd" min="2025-01-01" max="2026-12-31" disabled></label></p><input type="file" id="megaDailyFile" accept=".xlsx"><button type="button" class="btn secondary" id="megaDailyPreview">검증 및 변경 확인</button></details> <button type="button" class="btn primary" id="megaDailySave" disabled>검토 후 등록</button><p id="megaDailyStatus" role="status">파일을 선택하세요.</p><details><summary>일일실적 변경 지표 상세 (선택)</summary><div class="tableWrap"><table><thead><tr><th>일자</th><th>구분</th><th>총문의량 (기존→신규)</th><th>전화인입 (기존→신규)</th><th>변경 항목 수</th></tr></thead><tbody id="megaDailyRows"></tbody></table></div><pre id="megaDailyDetails" style="white-space:pre-wrap;max-height:280px;overflow:auto"></pre></details><details id="megaDailyIssueBox" hidden open><summary style="color:#b45309;font-weight:600">제외된 날짜 및 검증 오류 (저장하지 않음)</summary><pre id="megaDailyIssues" style="white-space:pre-wrap;max-height:280px;overflow:auto;color:#b45309"></pre></details></div>
     <div class="card adminbox access-manager">
       <div class="access-manager-head">
         <div>
@@ -4904,7 +4918,7 @@ body:not(.dashboard-admin) #cmrSheet :is(input,textarea,select){background:trans
       const btn=e.target.closest('button[data-target]');
       if(!btn || !menu.contains(btn)) return;
       const targetId=btn.getAttribute('data-target');
-      if((targetId==='admin'||targetId==='performanceDaily'||targetId==='goalManagement'||targetId==='voc') && window.__dashboardRole!=='admin') return;
+      if((targetId==='admin'||targetId==='performanceDaily'||targetId==='goalManagement'||targetId==='voc'||targetId==='stats133') && window.__dashboardRole!=='admin') return;
       const target=document.getElementById(targetId);
       if(!target) return;
 
@@ -4914,7 +4928,7 @@ body:not(.dashboard-admin) #cmrSheet :is(input,textarea,select){background:trans
       target.classList.add('active');
 
       const topFilters=document.querySelector('.top .filters');
-      if(topFilters) topFilters.style.display=(targetId==='consulttype'||targetId==='consultgrade'||targetId==='ai'||targetId==='voc'||targetId==='report'||targetId==='performanceDaily'||targetId==='community'||targetId==='goalManagement')?'none':'flex';
+      if(topFilters) topFilters.style.display=(targetId==='consulttype'||targetId==='consultgrade'||targetId==='ai'||targetId==='voc'||targetId==='report'||targetId==='performanceDaily'||targetId==='community'||targetId==='goalManagement'||targetId==='stats133')?'none':'flex';
 
       const pop=document.getElementById('dataInfoPopover');
       if(pop){ pop.classList.remove('open'); pop.setAttribute('aria-hidden','true'); }
@@ -4935,7 +4949,7 @@ body:not(.dashboard-admin) #cmrSheet :is(input,textarea,select){background:trans
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
 import {
-  getFirestore, collection, getDocs, doc, getDoc, setDoc, writeBatch, deleteDoc, query, where, documentId, runTransaction
+  getFirestore, collection, getDocs, getDocsFromServer, doc, getDoc, getDocFromServer, setDoc, writeBatch, deleteDoc, query, where, documentId, runTransaction
 } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
 import {
   getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged,
@@ -5215,14 +5229,28 @@ const auth = getAuth(app);
 window.communityReportCloud = {
   async save(id, data){
     if(!auth.currentUser||currentRole!=="admin") throw new Error("관리자 권한이 필요합니다.");
-    const payload={...data, updatedAt:new Date().toISOString(), updatedBy:auth.currentUser.email||""};
+    const payload={...data, updatedAt:data.updatedAt||new Date().toISOString(), updatedBy:auth.currentUser.email||""};
+    // Firestore does not accept arrays directly nested in arrays.
+    if(Array.isArray(payload.excelPreview?.values)){
+      const {values,...meta}=payload.excelPreview;
+      payload.excelPreview={...meta,valuesJson:JSON.stringify(values)};
+    }
+    if(new TextEncoder().encode(JSON.stringify(payload)).length>850000)throw new Error("보고서 용량이 너무 큽니다. Excel의 불필요한 행을 정리해 주세요.");
     await setDoc(doc(firestore,"communityMonthlyReports",id),payload,{merge:false});
     return payload;
   },
   async load(id){
     if(!auth.currentUser) return null;
     const snap=await getDoc(doc(firestore,"communityMonthlyReports",id));
-    return snap.exists()?snap.data():null;
+    if(!snap.exists())return null;
+    const data=snap.data();
+    if(typeof data.excelPreview?.valuesJson==='string'){
+      const {valuesJson,...meta}=data.excelPreview;
+      const values=JSON.parse(valuesJson);
+      if(!Array.isArray(values)||!values.every(Array.isArray))throw new Error('원본 표 저장 형식 오류');
+      data.excelPreview={...meta,values};
+    }
+    return data;
   },
   async remove(id){
     if(!auth.currentUser||currentRole!=="admin") throw new Error("관리자 권한이 필요합니다.");
@@ -5243,8 +5271,8 @@ Chart.defaults.borderColor = "#e6ebf2";
 const $ = id => document.getElementById(id);
 
 const pageVersionParam = window.__pageVersion || (()=>{ try { return sessionStorage.getItem("callcenterPageVersion") || ""; } catch (_) { return ""; } })();
-if (document.getElementById("pageVersion") && pageVersionParam) {
-  document.getElementById("pageVersion").textContent = "v" + pageVersionParam;
+if (document.getElementById("pageVersion")) {
+  document.getElementById("pageVersion").textContent = "v137" + (pageVersionParam ? " · " + pageVersionParam : "");
 }
 const count = v => Math.round(Number(v) || 0);
 const fmt = v => Math.round(Number(v)||0).toLocaleString("ko-KR");
@@ -6583,18 +6611,10 @@ async function dashboardReadRemoteMeta(){
   }
 }
 async function dashboardWriteVersions(patch){
-  if(currentRole!=="admin" || !patch || !Object.keys(patch).length) return null;
-  const ref=dashboardMetaRef();
-  // 로그인 시 이미 읽은 메타 버전을 우선 사용합니다. 업로드마다 메타문서를 다시 읽지 않습니다.
-  let current=(DASH_REMOTE_META?.versions && typeof DASH_REMOTE_META.versions==="object") ? {...DASH_REMOTE_META.versions} : {};
-  if(!Object.keys(current).length){
-    try{const snap=await getDoc(ref); if(snap.exists()) current=snap.data()?.versions||{};}catch(_){current={};}
-  }
-  const versions={...current,...patch};
-  const payload={kind:"dashboardCacheMeta",versions,updatedAt:new Date().toISOString(),updatedBy:currentUser?.email||""};
-  await setDoc(ref,payload,{merge:true});
-  DASH_REMOTE_META={...(DASH_REMOTE_META||{}),...payload};
-  return versions;
+ if(currentRole!=="admin"||!patch||!Object.keys(patch).length)return null;
+ const uid=auth.currentUser?.uid,ref=dashboardMetaRef();if(!uid)throw Error('관리자 로그인 필요');let payload;
+ await runTransaction(firestore,async tx=>{if(currentRole!=="admin"||auth.currentUser?.uid!==uid)throw Error('로그인 변경');const snap=await tx.get(ref);payload={kind:'dashboardCacheMeta',versions:{...(snap.data()?.versions||{}),...patch},updatedAt:new Date().toISOString(),updatedBy:currentUser?.email||''};tx.set(ref,payload,{merge:true});});
+ DASH_REMOTE_META={...(DASH_REMOTE_META||{}),...payload};return payload.versions;
 }
 async function dashboardCacheCommit(name,rows,version=""){
   if(!dashboardCacheable(name)) return "";
@@ -6602,7 +6622,7 @@ async function dashboardCacheCommit(name,rows,version=""){
   await dashboardCachePut(name,rows,v);
   if(currentRole==="admin"){
     try{await dashboardWriteVersions({[name]:v});}
-    catch(e){console.warn(`버전정보 갱신 실패(${name})`,e);}
+    catch(e){console.warn(`버전정보 갱신 실패(${name})`,e);if(mega137BulkMode)throw e;}
   }
   return v;
 }
@@ -7362,6 +7382,9 @@ async function runAiFromDashboard(){
     const aiStart=option.dataset.start||"";
     const aiEnd=option.dataset.end||"";
     const aiContext=buildAiOperationIssueContext(aiStart,aiEnd);
+    let megaShared=null;
+    if($("megaAiCtxApprove").checked){megaShared=await megaContext(aiStart,aiEnd,true);megaShow('megaAi',megaShared);if(!confirm('공통 참고자료를 이번 운영 AI 분석에 사용합니다. 미리보기 및 외부 AI 사용 승인 범위를 확인했습니까?'))throw Error('공통 참고자료 전송 취소');}
+
     aiSubmitHiddenForm(url,{
       action:"runAiAnalysis",
       firebaseIdToken:idToken,
@@ -7377,7 +7400,8 @@ async function runAiFromDashboard(){
       refundSummaryJson:JSON.stringify(aiRefundSummary(aiStart,aiEnd)),
       academicScheduleJson:JSON.stringify(academicAiContext(aiStart,aiEnd)),
       passProductScheduleJson:JSON.stringify(passProductAiContext(aiStart,aiEnd)),
-      contextSources:"academicSchedules,passProductSchedules,operationIssues"
+      contextSources:"academicSchedules,passProductSchedules,operationIssues",
+      sharedContextJson:JSON.stringify(megaShared||{})
     });
     aiJobData.push({__id:requestId,requestId,status:"running",startDate:option.dataset.start||"",endDate:option.dataset.end||"",channel:option.dataset.channel||"",startedAt:new Date().toISOString(),updatedAt:new Date().toISOString()});
     aiSetRunBusy(true,`🟡 AI 분석 요청 접수 · ${option.dataset.start} ~ ${option.dataset.end}${option.dataset.channel?` · ${option.dataset.channel}`:""} · 응답이 완료되면 자동 반영됩니다.`);
@@ -7552,6 +7576,7 @@ function syncStableDocId(prefix,key){ return `${prefix}_${syncHash32(key)}`; }
 function syncSummaryText(r){
   return `총 ${r.total.toLocaleString()} · 신규 ${r.added.toLocaleString()} · 변경 ${r.changed.toLocaleString()} · 동일 ${r.same.toLocaleString()} · 삭제 ${r.removed.toLocaleString()} · 실제 쓰기 ${r.written.toLocaleString()}`;
 }
+let mega137BulkMode=false;
 async function syncCollectionIncremental(name,incomingRows,{existingRows=[],keyFn,idFn,label=name,hydrateIdsIfMissing=false}={}){
   if(currentRole!=="admin") throw new Error("관리자 권한이 필요합니다.");
   const activeType=ACTIVE_DATA_STATUS_TYPE;
@@ -7580,6 +7605,7 @@ async function syncCollectionIncremental(name,incomingRows,{existingRows=[],keyF
     else existingMap.set(key,r);
   }
 
+  if(mega137BulkMode&&name!=="consultPeriods"){if(duplicateExisting.length)throw Error(label+" 기존 중복 키 확인 필요");for(const [k,r] of existingMap)if(!incomingMap.has(k))incomingMap.set(k,r);}
   const added=[], changed=[], same=[], removed=[];
   incomingMap.forEach((row,key)=>{
     const prev=existingMap.get(key);
@@ -8901,8 +8927,8 @@ function passProductAiContext(startDate,endDate){
 
 // 업로드 상태 추적 래퍼. 실제 업로드 함수는 uploadCore에서 처리합니다.
 async function uploadCore(file,type){
-  if(currentRole!=="admin") return alert("관리자 권한이 필요합니다.");
-  if(!currentUser) return alert("관리자 로그인이 필요합니다.");
+  if(currentRole!=="admin") return mega137Notify("관리자 권한이 필요합니다.");
+  if(!currentUser) return mega137Notify("관리자 로그인이 필요합니다.");
   if(!file) return;
 
   try{
@@ -9002,7 +9028,7 @@ async function uploadCore(file,type){
       if(!rows.length) throw new Error("학사·입시 일정 컬럼을 인식하지 못했습니다. 샘플 Excel 형식을 확인해 주세요.");
       const sync=await syncCollectionIncremental("academicSchedules",rows,{existingRows:academicScheduleData,keyFn:academicScheduleKey,idFn:(r,key)=>syncStableDocId("acad",key),label:"학사·입시 일정",hydrateIdsIfMissing:true});
       academicScheduleData=sync.rows; dashboardSortLoadedData(); renderRaw();
-      alert(`학사·입시 일정 ${rows.length.toLocaleString()}건을 반영했습니다.\n${syncSummaryText(sync)}`);
+      mega137Notify(`학사·입시 일정 ${rows.length.toLocaleString()}건을 반영했습니다.\n${syncSummaryText(sync)}`);
     }else if(type==="passproduct"){
       let lastSaleStart="",lastSaleEnd="",lastSalePeriod="",lastGrade="",lastBenefits="";
       const rows=raw.map((o,i)=>{
@@ -9024,7 +9050,7 @@ async function uploadCore(file,type){
       if(!rows.length) throw new Error("패스상품 일정 컬럼을 인식하지 못했습니다. 샘플 Excel 형식을 확인해 주세요.");
       const sync=await syncCollectionIncremental("passProductSchedules",rows,{existingRows:passProductScheduleData,keyFn:passProductScheduleKey,idFn:(r,key)=>syncStableDocId("pass",key),label:"패스상품 일정",hydrateIdsIfMissing:true});
       passProductScheduleData=sync.rows; dashboardSortLoadedData(); renderRaw();
-      alert(`패스상품 일정 ${rows.length.toLocaleString()}건을 반영했습니다.\n${syncSummaryText(sync)}`);
+      mega137Notify(`패스상품 일정 ${rows.length.toLocaleString()}건을 반영했습니다.\n${syncSummaryText(sync)}`);
     }else if(type==="daily"){
       const rows=raw.map(o=>{
         const phoneAns=num(pick(o,["총응답호","총응답호 (a+b+c)"]));
@@ -9081,7 +9107,7 @@ async function uploadCore(file,type){
       dashboardSortLoadedData();
       setDefaultRecent7Days();
       await applyFilter();
-      alert(`일일 운영실적 업로드 완료\n${syncSummaryText(dailySync)}\n날짜 확인: ${firstDate} ~ ${lastDate}\n※ 동일 데이터는 Firestore 쓰기 없이 건너뜁니다.`);
+      mega137Notify(`일일 운영실적 업로드 완료\n${syncSummaryText(dailySync)}\n날짜 확인: ${firstDate} ~ ${lastDate}\n※ 동일 데이터는 Firestore 쓰기 없이 건너뜁니다.`);
     }else if(type==="refundstatus"){
       const rows=raw.map(o=>({
         date:asDate(pick(o,["일자","날짜"])), kind:refundNormalizeKind(pick(o,["구분"])), item:refundNormalizeItem(pick(o,["항목"])) ,
@@ -9179,7 +9205,7 @@ async function uploadCore(file,type){
         progressMessage:`업로드 완료 · 신규 ${delta.added.length.toLocaleString()} · 변경 ${delta.changed.length.toLocaleString()} · 동일 ${delta.same.length.toLocaleString()} · 실제 저장 ${fastResult.written.toLocaleString()}행`,
         heartbeatAt:dataStatusNow()
       }).catch(()=>{});
-      alert(`환불 현황 업로드 완료\n\n${deltaSummary}\n등록 연도: ${fastResult.years.join(", ")}\n\n※ 동일 행은 Firestore 쓰기 없이 자동 건너뜁니다.`);
+      mega137Notify(`환불 현황 업로드 완료\n\n${deltaSummary}\n등록 연도: ${fastResult.years.join(", ")}\n\n※ 동일 행은 Firestore 쓰기 없이 자동 건너뜁니다.`);
 
       // 전체 reload 대신 현재 화면만 다시 계산하여 업로드 후 대기시간을 줄입니다.
       try{
@@ -9229,7 +9255,7 @@ async function uploadCore(file,type){
       refundDaily=summaries.slice();
       dashboardSortLoadedData();
       await applyFilter();
-      alert(`${rows.length}건 환불 데이터를 Firestore에 교체 등록했습니다.`);
+      mega137Notify(`${rows.length}건 환불 데이터를 Firestore에 교체 등록했습니다.`);
     }else if(type==="mdm"){
       const rows=raw.map(o=>{
         const releaseCount=num(pick(o,["해제 건 수","해제건수","해제"]));
@@ -9258,7 +9284,7 @@ async function uploadCore(file,type){
       mdmData=mdmSync.rows;
       dashboardSortLoadedData();
       await applyFilter();
-      alert(`MDM 원격 업로드 완료\n${syncSummaryText(mdmSync)}\n※ 동일 데이터는 Firestore 쓰기 없이 건너뜁니다.`);
+      mega137Notify(`MDM 원격 업로드 완료\n${syncSummaryText(mdmSync)}\n※ 동일 데이터는 Firestore 쓰기 없이 건너뜁니다.`);
     }else if(type==="newsstart"){
       const rows=raw.map(o=>({
         date:asDate(pick(o,["일자","날짜"])),
@@ -9282,7 +9308,7 @@ async function uploadCore(file,type){
       newsStartData=newsSync.rows;
       dashboardSortLoadedData();
       await applyFilter();
-      alert(`뉴스타트 인증 업로드 완료\n${syncSummaryText(newsSync)}\n※ 동일 데이터는 Firestore 쓰기 없이 건너뜁니다.`);
+      mega137Notify(`뉴스타트 인증 업로드 완료\n${syncSummaryText(newsSync)}\n※ 동일 데이터는 Firestore 쓰기 없이 건너뜁니다.`);
     }else if(type==="consulttype"){
       const rows=raw.map((o,i)=>({
         year:Number(o.__year)||new Date().getFullYear(),
@@ -9394,7 +9420,7 @@ async function uploadCore(file,type){
       populateAiPeriodSelect(true);
       renderAiAnalysis();
       renderRaw();
-      alert(`상담유형 데이터를 등록했습니다.\n${messages.join("\n")}\n\nAI 분석기간도 최신 등록기간으로 자동 적용되었습니다.`);
+      mega137Notify(`상담유형 데이터를 등록했습니다.\n${messages.join("\n")}\n\nAI 분석기간도 최신 등록기간으로 자동 적용되었습니다.`);
     }
   }catch(e){
     console.error(e);
@@ -9403,6 +9429,7 @@ async function uploadCore(file,type){
 }
 
 async function upload(file,type){
+  if(megaImportBusy||ACTIVE_DATA_STATUS_TYPE){alert("다른 데이터 등록 작업이 진행 중입니다.");return;}
   if(!file) return;
   ACTIVE_DATA_STATUS_TYPE=type;
   DATA_OP_CANCEL_FLAGS[type]=false;
@@ -11065,7 +11092,8 @@ window.communityOpen=async function(){
   }
 };
 
-async function communityUpload(file){
+async function communityUpload(file,bulk=false){
+  if(megaImportBusy&&!bulk){alert("다른 데이터 등록 작업이 진행 중입니다.");return;}
   if(currentRole!=="admin") return alert("관리자 권한이 필요합니다.");
   if(!file) return;
   const status=$("communityUploadStatus");
@@ -11099,8 +11127,9 @@ async function communityUpload(file){
         const id=`${r.year}_${r.item}_${r.period}`.replace(/[\/\\.#$\[\]]/g,"_");
         batch.set(doc(firestore,COMMUNITY_COLLECTION,id),{...r,updatedAt:new Date().toISOString(),uploadedBy:currentUser?.email||""},{merge:true});
       });
-      await batch.commit();
+      if(bulk){megaAuth();await commitBatchSafely(batch,{quotaKey:'write',delta:Math.min(400,rows.length-i),label:'통합실적 배치'});}else await batch.commit();
     }
+    await dashboardWriteVersions({communityTrends:dashboardNewVersion()});
     communityLoaded=false;
     await communityLoad(true);
     communityPopulateFilters();
@@ -11641,7 +11670,8 @@ window.performanceDailyOpen=async function(){
   }
 };
 
-async function performanceDailyUpload(file){
+async function performanceDailyUpload(file,bulk=false){
+  if(megaImportBusy&&!bulk){alert("다른 데이터 등록 작업이 진행 중입니다.");return;}
   if(currentRole!=="admin") return alert("관리자 권한이 필요합니다.");
   if(!file) return;
   const status=$("performanceDailyStatus");
@@ -11696,8 +11726,9 @@ async function performanceDailyUpload(file){
         delete payload.date;
         batch.set(doc(firestore,PERFORMANCE_DAILY_COLLECTION,r.date),payload,{merge:true});
       });
-      await batch.commit();
+      if(bulk){megaAuth();await commitBatchSafely(batch,{quotaKey:'write',delta:Math.min(400,changed.length-i),label:'통합실적 배치'});}else await batch.commit();
     }
+    if(changed.length||!DASH_REMOTE_META?.versions?.performanceDaily)await dashboardWriteVersions({performanceDaily:dashboardNewVersion()});
     performanceDailyLoaded=false;
     await performanceDailyLoad(true);
     perfSetLast7Range();
@@ -12280,7 +12311,7 @@ function applyRoleUI(){
   }
   if($("sessionEmail")) $("sessionEmail").textContent=currentUser?.email||"-";
   if($("adminUserText") && currentUser) $("adminUserText").textContent=`로그인: ${currentUser.email} · ${isAdmin?"관리자":"일반"}`;
-  if(!isAdmin && (document.getElementById("admin")?.classList.contains("active") || document.getElementById("performanceDaily")?.classList.contains("active") || document.getElementById("goalManagement")?.classList.contains("active") || document.getElementById("voc")?.classList.contains("active"))){
+  if(!isAdmin && (document.getElementById("admin")?.classList.contains("active") || document.getElementById("performanceDaily")?.classList.contains("active") || document.getElementById("goalManagement")?.classList.contains("active") || document.getElementById("voc")?.classList.contains("active") || document.getElementById("stats133")?.classList.contains("active"))){
     document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
     document.getElementById("overview")?.classList.add("active");
     document.querySelectorAll('.menu button[data-target]').forEach(x=>x.classList.toggle('active',x.dataset.target==='overview'));
@@ -12567,6 +12598,7 @@ function setDefaultRecent7Days(){
 }
 
 $("clearBtn").addEventListener("click",async()=>{
+  if(megaImportBusy||ACTIVE_DATA_STATUS_TYPE)return alert("다른 데이터 등록 작업이 진행 중입니다.");
   if(currentRole!=="admin") return alert("관리자 권한이 필요합니다.");
   if(!currentUser) return alert("관리자 로그인이 필요합니다.");
 
@@ -12818,6 +12850,273 @@ function v140ShowBasis(b){vt('vocBasis',b?`분석 기준: 전체 ${b.total.toLoc
 vocRenderStats=function(s){v140OldRenderStats(s);v140ShowBasis(s.prepared);};
 vocRenderResult=function(r){v140OldRenderResult(r);v140ShowBasis(r.analysisBasis||voc.stats?.prepared);};
 const v140OldInvalidate=vocInvalidate;vocInvalidate=function(){v140OldInvalidate();v140ShowBasis(null);};
+
+// MEGA CS v131 — append-only daily import and opt-in analysis context.
+const megaFields={"totalQ": "총문의량", "totalA": "총답변량", "phoneIn": "전화인입호", "phoneAns": "총응답호", "outbound": "아웃콜", "workHours": "총근무시간", "hq": "응답호 (주간/본사)a", "sourcing": "응답호 (주간/소싱)b", "night": "응답호 (야간)c", "ermsCount": "ERMS 건수", "infoChange": "정보변경", "bookApply": "교재신청", "refundInquiry": "환급문의", "unblockDelete": "차단해제/삭제", "smart": "스마트러닝앱", "chatAccess": "챗봇접속", "bookBuy": "교재구매건수", "bookReturn": "반품(환불)", "bookExchange": "교환", "chatUse": "챗봇이용건", "cancel": "바로취소", "cphWeek": "CPH (주간누적)", "cphMonth": "CPH (월간누적)", "cphYear": "CPH (연간누적)"},megaFloats=new Set(["cphMonth", "cphWeek", "cphYear", "workHours"]);
+let megaPending=null,megaImportBusy=false;
+function megaAuth(){if(currentRole!=='admin'||!auth.currentUser)throw Error('관리자 권한 필요');return auth.currentUser.uid;}
+function megaDate(d){if(typeof d!=='string'||!/^20\d\d-\d\d-\d\d$/.test(d)||!Number.isFinite(Date.parse(d))||new Date(d).toISOString().slice(0,10)!==d)throw Error('일자 형식 오류');return d;}
+function megaReadDaily(wb){
+ const names=['분석정보','일일실적'];if(!names.every(n=>wb.Sheets[n]))throw Error('MEGA 일일실적 검토완료 Excel이 아닙니다.');
+ const meta=XLSX.utils.sheet_to_json(wb.Sheets['분석정보'],{header:1,defval:''});const m=Object.fromEntries(meta.slice(1));if(m.format!=='mega-daily-v1')throw Error('지원하지 않는 집계 파일');
+ const ws=wb.Sheets['일일실적'];if(Object.keys(ws).some(k=>ws[k]?.f))throw Error('수식이 포함된 집계 파일은 등록할 수 없습니다.');
+ const raw=XLSX.utils.sheet_to_json(ws,{defval:null,raw:true});if(!raw.length||raw.length!==Number(m.rows)||raw.length>200)throw Error('행 수 불일치 또는 최대 200일 초과');
+ const seen=new Set();return raw.map(x=>{const date=megaDate(x.date);if(seen.has(date))throw Error(date+' 중복');seen.add(date);const r={date,day:'일월화수목금토'[new Date(date).getUTCDay()]};for(const k of Object.keys(megaFields)){const v=x[k];if(typeof v!=='number'||!Number.isFinite(v)||v<0||v>1e12||(!megaFloats.has(k)&&!Number.isSafeInteger(v)))throw Error(date+' '+megaFields[k]+' 누락/형식 오류');r[k]=v;}
+ if(r.phoneAns>r.phoneIn||r.phoneAns!==r.hq+r.sourcing+r.night||(!r.workHours&&r.phoneAns+r.outbound))throw Error(date+' 집계 검증 실패');r.answerPct=r.totalQ?(r.totalA<=r.totalQ?r.totalA/r.totalQ:100*r.totalA/r.totalQ):0;r.phoneRateExcel=r.phoneIn?r.phoneAns/r.phoneIn:0;r.cphDay=r.workHours?(r.phoneAns+r.outbound)/r.workHours:0;return r;});}
+const megaPreparedRead=megaReadDaily;
+function raw132Norm(v){return String(v??'').replace(/[\s\u00a0\u3000]/g,'');}
+function raw132Hours(v,cell,handled,cph,date){
+ const parseTime=t=>{const m=String(t??'').trim().match(/^(\d+):([0-5]?\d)(?::([0-5]?\d)(?:\.(\d+))?)?$/);return m?+m[1]+ +m[2]/60+(+(m[3]||0)+Number('0.'+(m[4]||'0')))/3600:null;};
+ const fmt=String(cell?.z||'').replace(/"[^"]*"/g,'');
+ const t=parseTime(v),shown=parseTime(cell?.w);
+ const numeric=typeof v==='number'?v:/^\d+(?:\.\d+)?$/.test(String(v).trim())?Number(v):NaN;
+ const candidates=t!==null?[t]:Number.isFinite(numeric)&&numeric>=0?(/\[(?:h+|m+|s+)\]|h+\s*:\s*m/i.test(fmt)?[numeric*24]:[numeric,numeric*24]):shown!==null?[shown]:[];
+ const valid=[...new Set(candidates)].filter(h=>Number.isFinite(h)&&h>=0&&h<=1e12);
+ const matches=valid.filter(h=>h===0?handled===0&&cph===0:Math.abs(handled/h-cph)<=0.005001);
+ if(matches.length===1)return matches[0];
+ if(valid.length===1&&handled===0&&cph===0)return valid[0];
+ throw Error(date+' 총근무시간/일별 CPH 검증 실패 (AH: '+String(v).slice(0,50)+', 표시형식: '+String(cell?.z||'없음').slice(0,60)+', AB CPH: '+cph+', 응답+아웃: '+handled+'). 원본 단위 확인 필요');
+}
+function raw132Read(wb,start,end){
+ const auto=!start&&!end,y=Number(megaKoreaToday().slice(0,4)),min=(y-1)+'-01-01',max=y+'-12-31';if(auto){start=min;end=max;}else{megaDate(start);megaDate(end);if(start<min||end>max)throw Error('원본 등록 기간은 '+(y-1)+'~'+y+'년도만 가능합니다.');if(start>end||Date.parse(end)-Date.parse(start)>199*86400000)throw Error('직접 지정 기간은 최대 200일입니다.');}const cutoff=megaKoreaToday();
+ const map={totalQ:2,totalA:3,phoneIn:5,phoneAns:7,hq:8,sourcing:9,night:10,ermsCount:11,infoChange:12,bookApply:13,refundInquiry:14,unblockDelete:15,smart:18,chatAccess:19,bookBuy:20,bookReturn:21,bookExchange:22,chatUse:24,cancel:25,cphWeek:28,cphMonth:29,cphYear:30,outbound:32,workHours:33};
+ const heads={0:['일자'],1:['요일'],2:['총문의량'],3:['총답변량'],4:['총답변률'],5:['전화인입호'],6:['전화응답률'],7:['총응답호(a+b+c)','총응답호'],8:['응답호(주간/본사)a'],9:['응답호(주간/소싱)b'],10:['응답호(야간)c'],11:['ERMS(게시판)','ERMS건수','ERMS'],18:['스마트러닝앱'],19:['챗봇접속'],20:['교재구매건수'],21:['반품(환불)','반품'],22:['교환'],24:['챗봇이용건'],25:['바로취소'],27:['CPH(일별)'],28:['CPH(주간누적)'],29:['CPH(월간누적)'],30:['CPH(연간누적)'],32:['아웃','아웃콜'],33:['총근무시간']};
+ const sub={12:['정보변경'],13:['교재신청'],14:['환급문의'],15:['차단해제/삭제'],16:['합계']};
+ const rows=[],seen=new Set(),issues=[];let yearCount=0;
+ for(const name of [y-1,y].map(n=>String(n).slice(-2)+'년도')){const year='20'+name.slice(0,2);if(year<start.slice(0,4)||year>end.slice(0,4))continue;const ws=wb.Sheets[name];if(!ws)throw Error(name+' 시트 없음');yearCount++;
+ const a=XLSX.utils.sheet_to_json(ws,{header:1,defval:null,raw:true,blankrows:true,range:0});const h=a.findIndex(r=>r.some((v,i)=>raw132Norm(v)==='일자'&&raw132Norm(r[i+2])==='총문의량'));if(h<0)throw Error(name+' 헤더 인식 실패');const shift=a[h].findIndex((v,i)=>raw132Norm(v)==='일자'&&raw132Norm(a[h][i+2])==='총문의량');
+ for(const [i,labels] of Object.entries(heads)){if(!labels.includes(raw132Norm(a[h][Number(i)+shift])))throw Error(name+' '+XLSX.utils.encode_col(+i)+'열 헤더 확인 필요: '+labels[0]);}
+ for(const [i,labels] of Object.entries(sub)){if(![a[h]?.[Number(i)+shift],a[h+1]?.[Number(i)+shift]].some(v=>labels.includes(raw132Norm(v))))throw Error(name+' '+XLSX.utils.encode_col(+i)+'열 하위 헤더 확인 필요: '+labels[0]);}
+ for(let j=h+1;j<a.length;j++){const x=a[j];const rv=x[shift],d=asDate(typeof rv==='number'&&wb.Workbook?.WBProps?.date1904?rv+1462:rv);if(!d)continue;if(d<start||d>end)continue;if(d>cutoff||(auto&&d===cutoff))continue;megaDate(d);if(!d.startsWith(year+'-'))throw Error(name+' 날짜 연도 불일치 '+d);if(seen.has(d))throw Error(d+' 중복');seen.add(d);
+ try{const r={date:d,day:'일월화수목금토'[new Date(d).getUTCDay()]};
+ function value(i,k){const v=x[i+shift],cell=ws[XLSX.utils.encode_cell({r:j,c:i+shift})];if(v===null||v===undefined||String(v).trim()===''||cell?.t==='e')throw Error(d+' '+(megaFields[k]||k)+' 누락/수식 오류'+(d===cutoff?' (당일 미마감 가능: 자동 모드에서는 제외)':' (과거 실적 확인 필요)'));let n;if(k==='workHours'){n=raw132Hours(v,cell,r.phoneAns+r.outbound,value(27,'일별 CPH'),d);}else{const t=String(v).replace(/,/g,'').trim();if(!/^\d+(?:\.\d+)?$/.test(t))throw Error(d+' '+(megaFields[k]||k)+' 숫자 형식 오류');n=Number(t);}if(!Number.isFinite(n)||n<0||n>1e12||(!megaFloats.has(k)&&k!=='일별 CPH'&&!Number.isSafeInteger(n)))throw Error(d+' '+k+' 범위 오류');return n;}
+ for(const [k,i] of Object.entries(map))r[k]=value(i,k);
+ if(r.phoneAns>r.phoneIn||r.phoneAns!==r.hq+r.sourcing+r.night||(!r.workHours&&r.phoneAns+r.outbound))throw Error(d+' 응답호/근무시간 검증 실패');
+ if(value(16,'게시판전용합계')!==r.infoChange+r.bookApply+r.refundInquiry+r.unblockDelete)throw Error(d+' 게시판 전용 합계 불일치');
+ r.answerPct=r.totalQ?(r.totalA<=r.totalQ?r.totalA/r.totalQ:100*r.totalA/r.totalQ):0;r.phoneRateExcel=r.phoneIn?r.phoneAns/r.phoneIn:0;r.cphDay=r.workHours?(r.phoneAns+r.outbound)/r.workHours:0;rows.push(r);
+ }catch(e){if(!auto)throw e;issues.push({date:d,message:String(e.message||e)});}
+ }}if(!yearCount||(!rows.length&&!issues.length))throw Error('선택 기간 데이터 없음');rows.sort((a,b)=>a.date.localeCompare(b.date));rows.rawIssues=issues;return rows;
+}
+function megaKoreaToday(){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());return ['year','month','day'].map(k=>p.find(x=>x.type===k).value).join('-');}
+function megaRangeKey(){return $('megaRangeManual').checked?$('megaRawStart').value+'|'+$('megaRawEnd').value:'auto';}
+megaReadDaily=function(wb){if(wb.Sheets['분석정보']&&wb.Sheets['일일실적'])return megaPreparedRead(wb);if($('megaRangeManual').checked){const a=$('megaRawStart').value,b=$('megaRawEnd').value;if(!a||!b)throw Error('시작일과 종료일을 지정하세요.');return raw132Read(wb,a,b);}return raw132Read(wb,'','');};
+let megaGeneration=0,megaFolder=null,megaFolderUid=null;
+function megaInvalidate(){megaGeneration++;megaPending=null;$('megaDailySave').disabled=true;$('megaDailyRows').replaceChildren();$('megaDailyDetails').textContent='';$('megaDailyIssues').textContent='';$('megaDailyIssueBox').hidden=true;}
+function megaRangeUI(){const on=$('megaRangeManual').checked;$('megaRawStart').disabled=!on;$('megaRawEnd').disabled=!on;megaInvalidate();$('megaDailyStatus').textContent='조건 변경: 다시 불러오거나 검증하세요.';}
+for(const id of ['megaRangeManual','megaRawStart','megaRawEnd'])$(id).onchange=megaRangeUI;
+function megaDiff(old,r){return Object.keys(r).filter(k=>old?.[k]!==r[k]);}
+$('megaDailyFile').onchange=()=>{megaInvalidate();$('megaDailyStatus').textContent='직접 선택 파일: 검증 및 변경 확인을 실행하세요.';};
+const megaRawBase='문의건수현황(문의유입채널별)(게시판전용)_주간지표_raw_보고_수정';
+function megaFolderDB(){return new Promise((resolve,reject)=>{const q=indexedDB.open('mega-cs-raw-folder-v1',1);q.onupgradeneeded=()=>q.result.createObjectStore('folders');q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);});}
+async function megaFolderStore(uid,handle){const db=await megaFolderDB();try{return await new Promise((resolve,reject)=>{const tx=db.transaction('folders',handle?'readwrite':'readonly');const store=tx.objectStore('folders');const req=handle?store.put(handle,uid):store.get(uid);tx.oncomplete=()=>resolve(req.result);tx.onabort=tx.onerror=()=>reject(tx.error);});}finally{db.close();}}
+function megaMatchRawName(name){const n=name.normalize('NFC');return !n.startsWith('~$')&&n.toLowerCase().endsWith('.xlsx')&&(n.slice(0,-5)===megaRawBase||n.slice(0,-5).startsWith(megaRawBase+' ')||n.slice(0,-5).startsWith(megaRawBase+'(')||n.slice(0,-5).startsWith(megaRawBase+'_'));}
+async function megaFindRaw(handle){const found=[];for await(const entry of handle.values()){if(entry.kind==='file'&&megaMatchRawName(entry.name))found.push(await entry.getFile());}if(!found.length)throw Error('지정 폴더에 원본 파일명이 없습니다. 하위 폴더는 검색하지 않습니다.');found.sort((a,b)=>b.lastModified-a.lastModified||a.name.localeCompare(b.name));if(found.length>1&&!confirm('일치 파일 '+found.length+'개 중 최근 수정 파일을 사용합니다.\n'+found[0].name+'\n계속할까요?'))throw Error('파일 선택 취소');return found[0];}
+$('megaFolderPick').onclick=async()=>{if(megaImportBusy)return;megaInvalidate();try{const uid=megaAuth();if(!window.showDirectoryPicker)throw Error('이 브라우저는 폴더 연결을 지원하지 않습니다. 파일 직접 선택을 이용하세요.');const h=await window.showDirectoryPicker({mode:'read',id:'mega-raw-source'});if(megaAuth()!==uid)throw Error('로그인 변경');megaFolder=h;megaFolderUid=uid;let persisted=true;try{await megaFolderStore(uid,h);}catch(_){persisted=false;}$('megaFolderStatus').textContent='지정 폴더: '+h.name+(persisted?'':' (이번 접속만 기억)');$('megaDailyStatus').textContent='원데이터 자동 불러오기를 클릭하세요.';}catch(e){$('megaDailyStatus').textContent='폴더 지정: '+e.message;}};
+$('megaFolderLoad').onclick=async()=>{if(megaImportBusy)return;megaInvalidate();megaImportBusy=true;try{const uid=megaAuth();const gen=megaGeneration;if(!window.showDirectoryPicker)throw Error('폴더 연결 미지원: 파일 직접 선택을 이용하세요.');const h=megaFolderUid===uid&&megaFolder?megaFolder:await megaFolderStore(uid);if(!h)throw Error('최초 1회 원본 폴더를 지정하세요.');if(await h.queryPermission({mode:'read'})!=='granted'&&await h.requestPermission({mode:'read'})!=='granted')throw Error('폴더 읽기 권한 없음: 원본 폴더를 다시 지정하세요.');if(megaAuth()!==uid||gen!==megaGeneration)throw Error('선택 변경: 다시 실행하세요.');megaFolder=h;megaFolderUid=uid;const f=await megaFindRaw(h);if(megaAuth()!==uid||gen!==megaGeneration)throw Error('선택 변경: 다시 실행하세요.');$('megaFolderStatus').textContent='지정 폴더: '+h.name+' · '+f.name;await megaPreviewFile(f,uid,gen);}catch(e){$('megaDailyStatus').textContent='자동 불러오기: '+e.message;}finally{megaImportBusy=false;}};
+async function megaPreviewFile(f,uid,gen){const rangeKey=megaRangeKey();$('megaDailyStatus').textContent='원본 검증 및 기존 실적 비교 중…';const rows=megaReadDaily(XLSX.read(await f.arrayBuffer(),{type:'array',cellFormula:true,cellNF:true}));if(megaAuth()!==uid||gen!==megaGeneration||rangeKey!==megaRangeKey())throw Error('선택 변경: 다시 검증하세요.');const snap=await getDocsFromServer(collection(firestore,'daily'));const oldMap=new Map();for(const d of snap.docs){if(d.id===DASH_META_DOC_ID)continue;const old=d.data();if(!old.date)continue;if(!oldMap.has(old.date))oldMap.set(old.date,[]);oldMap.get(old.date).push({id:d.id,old});}const issues=rows.rawIssues||[];const items=[];let same=0;for(const r of rows){const previous=oldMap.get(r.date)||[];if(previous.length>1)throw Error(r.date+' 기존 데이터 중복 확인 필요');const old=previous[0]?.old||null,id=previous[0]?.id||r.date;const diff=megaDiff(old,r);if(!diff.length){same++;continue;}items.push({id,r,old,diff});}if(megaAuth()!==uid||gen!==megaGeneration||rangeKey!==megaRangeKey())throw Error('선택 변경: 다시 검증하세요.');const tbody=$('megaDailyRows');tbody.replaceChildren();for(const x of items){const tr=document.createElement('tr');for(const v of [x.r.date,!x.old?'신규':'변경',`${x.old?.totalQ??'—'} → ${x.r.totalQ}`,`${x.old?.phoneIn??'—'} → ${x.r.phoneIn}`,x.diff.length]){const td=document.createElement('td');td.textContent=v;tr.append(td);}tbody.append(tr);}$('megaDailyDetails').textContent=items.map(x=>x.r.date+'\n'+x.diff.map(k=>(megaFields[k]||k)+': '+(x.old?.[k]??'—')+' → '+x.r[k]).join('\n')).join('\n\n');$('megaDailyIssueBox').hidden=!issues.length;$('megaDailyIssues').textContent=issues.map(x=>x.message+' · '+(oldMap.has(x.date)?'기존 저장값 유지':'미등록 유지')).join('\n');const over=items.length>200;megaPending=over?null:{uid,items,issues};$('megaDailyStatus').textContent=`${f.name} · ${rows.length}일 검증 · 신규 ${items.filter(x=>!x.old).length} · 변경 ${items.filter(x=>x.old).length} · 동일 ${same} · 삭제 0 · 오류 제외 ${issues.length}일${rangeKey==='auto'?' · 원본 당일/미래 제외':''}${over?' · 변경 200일 초과: 기간 직접 지정 후 나누어 등록':''}`;$('megaDailySave').disabled=over||!items.length;}
+$('megaDailyPreview').onclick=async()=>{if(megaImportBusy)return;megaInvalidate();megaImportBusy=true;try{const uid=megaAuth(),f=$('megaDailyFile').files[0];if(!f)throw Error('파일을 선택하세요.');await megaPreviewFile(f,uid,megaGeneration);}catch(e){$('megaDailyStatus').textContent=e.message;}finally{megaImportBusy=false;}};
+$('megaDailySave').onclick=async()=>{if(megaImportBusy||!megaPending)return;const plan=megaPending;let committed=false;try{if(megaAuth()!==plan.uid)throw Error('로그인 변경');if(!confirm('검토 완료한 신규/변경 날짜만 반영합니다. 기존 다른 날짜는 삭제하지 않습니다.'+(plan.issues?.length?'\n검증 오류 '+plan.issues.length+'일은 저장하지 않습니다. 제외 목록을 확인했습니까?':'')+'\n계속할까요?'))return;megaImportBusy=true;$('megaDailySave').disabled=true;const changes=plan.items.filter(x=>x.diff.length);if(!changes.length)return;const version=dashboardNewVersion();let newVersions;await runTransaction(firestore,async tx=>{if(megaAuth()!==plan.uid)throw Error('로그인 변경');const metaRef=dashboardMetaRef(),meta=await tx.get(metaRef);const current=await Promise.all(changes.map(x=>tx.get(doc(firestore,'daily',x.id))));current.forEach((snap,i)=>{const x=changes[i],v=snap.exists()?snap.data():null;if((!!v)!==!!x.old||(v&&!syncRowsEqual(v,x.old)))throw Error(x.r.date+' 다른 사용자 변경 감지: 다시 검증하세요.');});newVersions={...(meta.data()?.versions||{}),daily:version};changes.forEach(x=>tx.set(doc(firestore,'daily',x.id),x.r,{merge:true}));tx.set(metaRef,{kind:'dashboardCacheMeta',versions:newVersions,updatedAt:new Date().toISOString(),updatedBy:currentUser?.email||''},{merge:true});});committed=true;megaPending=null;$('megaDailyStatus').textContent=`${changes.length}일 저장 완료 · 기존 날짜 삭제 없음 · 오류 제외 ${plan.issues?.length||0}일`;await dashboardCacheDelete('daily');await reload({force:true});}catch(e){$('megaDailyStatus').textContent=committed?'저장 완료 · 화면 새로고침 필요: '+e.message:'저장 실패: '+e.message;megaPending=null;}finally{megaImportBusy=false;$('megaDailySave').disabled=true;}};
+function megaClip(v,n=240){return vocMask(String(v??'')).slice(0,n);}
+function megaCompact(v){if(typeof v==='string')return megaClip(v,400);if(Array.isArray(v))return v.slice(0,30).map(megaCompact);if(v&&typeof v==='object')return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,megaCompact(x)]));return v;}
+function megaMonths(s,e){megaDate(s);megaDate(e);if(s>e)throw Error('기간 오류');let d=new Date(s.slice(0,7)+'-01T00:00:00Z'),end=e.slice(0,7),out=[];while(d.toISOString().slice(0,7)<=end){out.push(d.toISOString().slice(0,7));d.setUTCMonth(d.getUTCMonth()+1);if(out.length>13)throw Error('공통 참고자료는 최대 13개월 단위로 조회하세요.');}return out;}
+function megaOps(s,e){const rows=daily.filter(r=>r.date>=s&&r.date<=e),keys=['totalQ','totalA','phoneIn','phoneAns','ermsCount','chatUse','refundInquiry','bookReturn','bookExchange','outbound','workHours'];return {start:s,end:e,registeredDays:rows.length,totals:Object.fromEntries(keys.map(k=>[k,rows.filter(r=>typeof r[k]==='number').length===rows.length&&rows.length?rows.reduce((a,r)=>a+r[k],0):null]))};}
+async function megaContext(s,e,includeVoc=false){const uid=megaAuth(),months=megaMonths(s,e),community=[],unavailable=[];for(const month of months){try{const snap=await getDoc(doc(firestore,'communityMonthlyReports',month));if(!snap.exists()){unavailable.push(month+' 커뮤니티 미등록');continue;}const r=snap.data();const c={month,conclusion:megaClip(r.conclusion,700),seasonPattern:megaClip(r.seasonPattern,400),tables:{}};for(const k of ['watch','observe','single','exclude'])c.tables[k]=(Array.isArray(r.tables?.[k])?r.tables[k]:[]).filter(x=>x&&typeof x==='object').slice(0,5).map(x=>({type:megaClip(x.type,80),issue:megaClip(x.issue,140),item:megaClip(x.item,100),content:megaClip(k==='watch'?[x.repeatContent,x.reasonContent].filter(Boolean).join(' / '):x.content,300)})).filter(x=>x.issue||x.content);if(!c.conclusion&&!c.seasonPattern&&!Object.values(c.tables).some(x=>x.length)){unavailable.push(month+' 구조화된 커뮤니티 내용 없음 (원본 표 제외)');continue;}community.push(c);}catch(_){unavailable.push(month+' 커뮤니티 조회 실패');}}
+ const c={period:{start:s,end:e},operations:megaOps(s,e),operationIssues:megaCompact(buildAiOperationIssueContext(s,e).actual.slice(0,20)),academicSchedules:megaCompact(academicAiContext(s,e)),passProductSchedules:megaCompact(passProductAiContext(s,e)),refund:megaCompact(aiRefundSummary(s,e)),calendar:megaCompact(buildAiCalendarContext(s,e)),community,unavailable,scope:'월간 커뮤니티는 선택 기간과 겹치는 월 전체의 참고 자료이며 해당 일자 발생을 의미하지 않음. 등록 실적만 합산. 인과관계 단정 금지.'};
+ // Only the exact-period, explicitly selected saved VOC report, not current raw data or other periods.
+ if(includeVoc){const id=ve('vocHistory')?.value;if(id){try{const snap=await getDoc(doc(firestore,'vocReports',id)),r=snap.data(),st=v126Unpack(r?.stats),rs=v126Unpack(r?.result);if(st?.s===s&&st?.e===e&&rs?.summary)c.savedVoc={start:s,end:e,summary:megaClip(rs.summary,2800),basis:rs.analysisBasis?'대표 사례 기반':'저장된 분석'};else unavailable.push('선택 VOC 보고서 기간 불일치 또는 없음');}catch(_){unavailable.push('선택 VOC 조회 실패');}}else unavailable.push('저장 VOC 보고서 미선택');}
+ if(megaAuth()!==uid)throw Error('로그인 변경');
+ // Deterministic size budget; never send raw Excel or unbounded text. Explicitly record omitted categories.
+ const budget=18000;while(v126Bytes(c)>budget){if(c.community.length){const x=c.community.pop();unavailable.push(x.month+' 커뮤니티 용량 제한 제외');}else if(c.operationIssues.length){c.operationIssues.pop();c.contextLimited=true;}else if(Array.isArray(c.passProductSchedules)&&c.passProductSchedules.length){c.passProductSchedules.pop();c.contextLimited=true;}else if(Array.isArray(c.academicSchedules)&&c.academicSchedules.length){c.academicSchedules.pop();c.contextLimited=true;}else throw Error('공통 참고자료 용량 초과');}return c;}
+function megaShow(prefix,c){const el=$(prefix+'CtxText');el.textContent=JSON.stringify(c,null,2);el.closest('details').open=true;}
+$('megaAiCtxPreview').onclick=async()=>{try{const p=aiSelectedPeriodInfo();if(!p)throw Error('분석기간을 선택하세요.');megaShow('megaAi',await megaContext(p.startDate,p.endDate,true));}catch(e){$('megaAiCtxText').textContent=e.message;}};
+$('megaVocCtxPreview').onclick=async()=>{try{if(!voc.stats)throw Error('분석 기간 또는 저장 결과를 먼저 선택하세요.');megaShow('megaVoc',await megaContext(voc.stats.s,voc.stats.e));}catch(e){$('megaVocCtxText').textContent=e.message;}};
+onAuthStateChanged(auth,()=>{for(const id of ['megaAiCtxApprove','megaVocCtxApprove'])$(id).checked=false;megaPending=null;$('megaDailySave').disabled=true;for(const id of ['megaAiCtxText','megaVocCtxText','megaDailyDetails','megaDailyIssues'])$(id).textContent='';$('megaDailyRows').replaceChildren();$('megaDailyIssueBox').hidden=true;});
+const megaBaseRequest=vocRequest;
+vocRequest=async function(action,payload){if(action==='vocSummary'&&$('megaVocCtxApprove').checked){const generation=voc.generation,c=await megaContext(payload.stats.s,payload.stats.e);if(payload.stats.ps&&payload.stats.pe){c.previousOperations=megaOps(payload.stats.ps,payload.stats.pe);c.previousIssues=megaCompact(buildAiOperationIssueContext(payload.stats.ps,payload.stats.pe).actual.slice(0,8));if(v126Bytes(c)>20000){delete c.previousIssues;c.unavailable.push('전년 운영이슈 용량 제한 제외');}}megaShow('megaVoc',c);if(generation!==voc.generation)throw Error('분석 세션 종료');if(!confirm('공통 운영 참고자료를 이번 VOC 종합분석에 사용합니다. 미리보기 및 외부 AI 사용 승인 범위를 확인했습니까?'))throw Error('공통 참고자료 전송 취소');payload={...payload,sharedContext:c};while(v126Bytes(payload)>150000){const g=[...(payload.groups||[])].sort((a,b)=>b.items.length-a.items.length)[0];if(!g||g.items.length<=1)throw Error('종합분석 자료 용량 초과');g.items.pop();payload.omittedItems=(payload.omittedItems||0)+1;}}return megaBaseRequest(action,payload);};
+
+const stats133Names=['이상징후','문의량예측','예측검증','인력분석','월간요약','검증오류','모델비교','목표산정','운영보고','예측 정확도','차년도 월별목표'];
+let stats133Data=null,stats133Sig='',stats133Tab='이상징후',stats133Raw=null;
+// Browser statistical engine: independently mapped annual headers; no network or persistence.
+const stat136Metrics=['총문의량','전화인입호','ERMS','스마트러닝','챗봇이용'];
+const stat136Aliases={date:['일자','날짜'],'총문의량':['총문의량'],'전화인입호':['전화인입호'],ERMS:['ERMS(게시판)','ERMS건수','ERMS'],'스마트러닝':['스마트러닝앱','스마트러닝'],'챗봇이용':['챗봇이용건','챗봇이용'],ans:['총응답호(a+b+c)','총응답호'],hq:['응답호(주간/본사)a'],sourcing:['응답호(주간/소싱)b'],night:['응답호(야간)c'],out:['아웃','아웃콜'],hours:['총근무시간'],cph:['CPH(일별)'],'정보변경':['정보변경'],'교재신청':['교재신청'],'환급문의':['환급문의'],'차단해제/삭제':['차단해제/삭제']};
+Object.assign(stat136Aliases,{chatAccess:['챗봇접속','채팅연결건수'],bookBuy:['교재구매건수'],bookReturn:['반품(환불)','반품(환불)건수','반품'],bookExchange:['교환','교환건수'],mailAnswer:['메일답변건수','ERMS답변건수','게시판답변건수','메일답변량','ERMS답변량']});
+const stat136Subs=['정보변경','교재신청','환급문의','차단해제/삭제'];
+const stat136Norm=x=>String(x??'').normalize('NFKC').replace(/[\s\u200b-\u200f\u2060\ufeff]/g,'');
+const stat136Day=s=>Date.parse(s+'T00:00:00Z')/86400000;
+const stat136ISO=d=>new Date(d*86400000).toISOString().slice(0,10);
+const stat136Sum=a=>a.reduce((s,x)=>s+x,0);
+const stat136Median=a=>{let b=a.slice().sort((x,y)=>x-y),i=Math.floor(b.length/2);return b.length%2?b[i]:(b[i-1]+b[i])/2;};
+// Python round: ties to even. Used for forecast counts; decimals rounded for display.
+function stat136Round(x,p=0){const m=10**p,n=x*m,f=Math.floor(n);return (n-f===.5?(f%2===0?f:f+1):Math.round(n))/m;}
+function stat136Read(wb,cutoff){const data=[],issues=[],seen=new Set();for(const name of [Number(cutoff.slice(0,4))-1,Number(cutoff.slice(0,4))].map(y=>String(y).slice(-2)+'년도')){const ws=wb.Sheets[name];if(!ws)throw Error(name+' 시트 없음');const a=XLSX.utils.sheet_to_json(ws,{header:1,defval:null,raw:true,blankrows:true,range:0});const locate=(r,labels)=>{const hits=[];(r||[]).forEach((v,i)=>{if(labels.includes(stat136Norm(v)))hits.push(i);});return hits.length===1?hits[0]:-1;};const h=a.findIndex(r=>['date','총문의량','전화인입호'].every(k=>locate(r,stat136Aliases[k])>=0));if(h<0)throw Error(name+' 일자·총문의량·전화인입호 헤더 인식 실패');const cols=Object.fromEntries(Object.entries(stat136Aliases).map(([k,l])=>[k,locate(a[h],l)]));for(const k of stat136Subs)if(cols[k]<0)cols[k]=locate(a[h+1],stat136Aliases[k]);for(let j=h+1;j<a.length;j++){const r=a[j],raw=r[cols.date];let d=typeof raw==='number'&&wb.Workbook?.WBProps?.date1904?asDate(raw+1462):asDate(raw);if(!d)continue;try{megaDate(d);}catch(_){continue;}if(d>=cutoff)continue;if(d.slice(0,4)!=='20'+name.slice(0,2)||seen.has(d))throw Error(name+' 날짜 중복/연도 불일치: '+d);seen.add(d);const get=k=>{const c=cols[k];if(c<0)throw Error('헤더 없음/중복: '+stat136Aliases[k][0]);const v=r[c],cell=ws[XLSX.utils.encode_cell({r:j,c})];if(v==null||String(v).trim()===''||cell?.t==='e'||typeof v==='boolean')throw Error('누락 또는 수식 캐시 없음');return v;};const count=k=>{const x=Number(String(get(k)).replace(/,/g,''));if(!Number.isSafeInteger(x)||x<0)throw Error('건수 형식 오류');return x;};const v={date:d};for(const k of stat136Metrics)try{v[k]=count(k);}catch(e){issues.push([d,k,e.message]);}for(const k of ['chatAccess','bookBuy','bookReturn','bookExchange','mailAnswer'])try{v[k]=count(k);}catch(e){}try{const ans=count('ans'),out=count('out'),cp=Number(get('cph'));if(!Number.isFinite(cp)||cp<0)throw Error('CPH 형식 오류');const hv=get('hours'),cell=ws[XLSX.utils.encode_cell({r:j,c:cols.hours})];const hrs=raw132Hours(hv,cell,ans+out,cp,d);if(!Number.isFinite(v['전화인입호'])||ans>v['전화인입호']||ans!==count('hq')+count('sourcing')+count('night'))throw Error('응답호 검증 실패');Object.assign(v,{ans,out,hrs});}catch(e){issues.push([d,'CPH',e.message]);}for(const k of stat136Subs)try{count(k);}catch(e){issues.push([d,k,e.message]);}data.push(v);}}
+if(!data.some(v=>stat136Metrics.some(k=>Number.isFinite(v[k]))))throw Error('유효 실적 없음');return {data:data.sort((a,b)=>a.date.localeCompare(b.date)),issues};}
+const stat136Names=['동요일 중앙값','최근 동요일 가중','전년 동요일 혼합'];
+function stat136Candidates(hist,d){const prior=hist.filter(([day])=>day<d),same=prior.filter(([day])=>(d-day)%7===0&&d-day<=84).slice(-8).map(x=>x[1]);if(same.length<4)return {};const base=stat136Median(same),n=same.length,out={[stat136Names[0]]:[base,n],[stat136Names[1]]:[stat136Sum(same.map((x,i)=>x*(i+1)))/(n*(n+1)/2),n]};const old=prior.find(x=>x[0]===d-364);if(old)out[stat136Names[2]]=[(base+old[1])/2,n+1];return out;}
+function stat136Analyze(data,issues,cutoff,rate=85,cph=7.7,productive=6){const hist={},back={},a=[],f=[],q=[],s=[],m=[],models=[];const anchor=stat136Day(cutoff)-1;for(const k of stat136Metrics){hist[k]=[];back[k]=[];}let last='';for(const v of data){const d=stat136Day(v.date);for(const k of stat136Metrics){if(!Number.isFinite(v[k]))continue;last=v.date;const x=v[k],p=stat136Candidates(hist[k],d);if(p[stat136Names[0]]){const [b,n]=p[stat136Names[0]],err=Math.abs(x-b);back[k].push([d,x,p]);if(err>=20&&(b===0||err/b>=.30))a.push([v.date,k,x,b,x-b,b?stat136Round((x-b)/b*100,2):null,x>b?'증가':'감소',n]);}hist[k].push([d,x]);}}
+const score=(rows,n)=>{const ok=rows.filter(r=>r[2][n]),e=ok.map(r=>Math.abs(r[1]-r[2][n][0])),den=stat136Sum(ok.map(r=>r[1]));return [e.length,e.length?stat136Round(stat136Sum(e)/e.length,2):null,e.length&&den?stat136Round(stat136Sum(e)/den*100,2):null];};for(const k of stat136Metrics){const train=back[k].filter(r=>anchor-r[0]>=30&&anchor-r[0]<90),test=back[k].filter(r=>anchor-r[0]>=0&&anchor-r[0]<30);let eligible=stat136Names.filter(n=>train.filter(r=>r[2][n]).length>=20);if(!eligible.length)eligible=stat136Names.slice(0,1);let common=train.filter(r=>eligible.every(n=>r[2][n]));if(common.length<20){eligible=stat136Names.slice(0,2);common=train.filter(r=>eligible.every(n=>r[2][n]));}const chosen=common.length>=20?eligible.reduce((best,n)=>(score(common,n)[1]??Infinity)<(score(common,best)[1]??Infinity)?n:best):stat136Names[0];const comparable=test.filter(r=>eligible.every(n=>r[2][n]));for(const n of eligible)models.push([k,n,...score(common,n),...score(comparable,n),n===chosen?'선택':'']);const deployed=test.map(([d,x,p])=>[d,x,{selected:p[chosen]||p[stat136Names[0]]}]);const [n,mae,wape]=score(deployed,'selected');q.push([k,hist[k].length,n,mae,wape,chosen]);for(let offset=1;offset<=28;offset++){const d=anchor+offset,p=stat136Candidates(hist[k],d),used=p[chosen]?chosen:stat136Names[0];if(!p[used])continue;const [base,nn]=p[used],b=stat136Round(base);f.push([stat136ISO(d),k,b,mae==null?null:Math.max(0,stat136Round(b-mae)),mae==null?null:stat136Round(b+mae),nn,used]);if(k==='전화인입호'){const response=Math.ceil(b*rate/100);s.push([stat136ISO(d),b,rate,response,cph,productive,Math.ceil(response/(cph*productive))]);}}}
+const months=new Map();for(const v of data){const key=v.date.slice(0,7);if(!months.has(key))months.set(key,[]);months.get(key).push(v);}for(const [key,vs] of months){const ok=vs.filter(v=>Number.isFinite(v.hrs)),h=stat136Sum(ok.map(v=>v.hrs)),ans=stat136Sum(ok.map(v=>v.ans+v.out));m.push([key,vs.length,stat136Sum(vs.map(v=>v['총문의량']??0)),vs.filter(v=>Number.isFinite(v['총문의량'])).length,stat136Sum(vs.map(v=>v['전화인입호']??0)),vs.filter(v=>Number.isFinite(v['전화인입호'])).length,h?stat136Round(ans/h,2):null,ok.length]);}
+const groups=new Map(),years=new Map();for(const v of data){let y=v.date.slice(0,4);years.set(y,(years.get(y)||0)+1);}for(const [d,k] of issues){const key=d.slice(0,4)+'|'+k;groups.set(key,(groups.get(key)||0)+1);}const errors=issues.map(([d,k,r])=>[d,k,r,groups.get(d.slice(0,4)+'|'+k)===years.get(d.slice(0,4))?'연도별 미집계 후보':/누락|None/.test(r)?'공란·운영 여부 확인':'형식·산식 확인']);
+return {last,trend:stat136Metrics.flatMap(k=>back[k].map(([d,x,p])=>[stat136ISO(d),k,x,p[stat136Names[0]][0]])),tables:{'이상징후':[['일자','지표','실제','기준선','증감','증감률(%)','구분','표본수'],...a],'문의량예측':[['일자','지표','예상','하한 참고','상한 참고','표본수','모델'],...f],'예측검증':[['지표','유효일수','검증일수','MAE','WAPE(%)','선택 모델'],...q],'모델비교':[['지표','모델','선택검증일','선택 MAE','선택 WAPE(%)','평가일','평가 MAE','평가 WAPE(%)','선택'],...models],'인력분석':[['일자','예상인입','목표응답률(%)','목표응답호','목표CPH','실질시간','단순필요인력'],...s],'월간요약':[['월','원본일수','총문의량','문의 유효일','전화인입','인입 유효일','가중CPH','CPH 유효일'],...m],'검증오류':[['일자','지표','원인','분류'],...errors]}};}
+let stat136Busy=false;
+const stat136Panel=$('stat136Connect');
+stat136Panel.innerHTML='<div style="border:1px solid #dbe4ef;border-radius:10px;padding:14px;margin:12px 0"><strong>브라우저 자체 통계 분석</strong><p class="sub">관리자에서 전체 불러오기 후 실행하세요. 별도 Python 프로그램 및 결과 Excel 불필요.</p><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end"><label>목표 응답률 (%) <input id="stat136Rate" type="number" value="85" min="1" max="100" step="0.1" style="width:85px"></label><label>목표 CPH <input id="stat136CPH" type="number" value="7.7" min="0.1" max="100" step="0.1" style="width:85px"></label><label>실질 상담시간 <input id="stat136Hours" type="number" value="6" min="0.1" max="24" step="0.1" style="width:85px"></label></div><p><label><input id="stat136Force" type="checkbox"> 강제 재분석 (기존 결과 재사용 안 함)</label></p><button class="btn" id="stat136Run" disabled>통계·예측 분석 실행</button><p id="stat136Message" class="sub" role="status">원본 Excel 불러오기 대기</p></div>';
+const stat136FileKey=f=>f?JSON.stringify([f.name,f.lastModified,f.size]):'';
+function stat136Params(){const ids=['stat136Rate','stat136CPH','stat136Hours'];if(ids.some(id=>!$(id).value||!$(id).checkValidity()))throw Error('분석 조건을 확인하세요.');return ids.map(id=>Number($(id).value));}
+function stat136Key(f,p){return JSON.stringify([stat136FileKey(f),megaKoreaToday(),...p]);}
+function stats133Fresh(){const ready=!!stats133Raw;$('stat136Run').disabled=!ready||stat136Busy;if(!stats133Data){$('stats133Status').textContent=ready?'원본 준비 완료 · 통계·예측 분석 실행 가능':'원본 미등록 · 관리자에서 전체 불러오기';return;}let same=false;try{same=ready&&stats133Sig===stat136Key(stats133Raw,stat136Params());}catch(_){}$('stats133Status').textContent=same?'브라우저 분석 완료 · 현재 원본 및 조건 일치':'이전 분석 결과 · 원본 또는 조건 변경, 재분석 필요';$('stats133Status').style.color=same?'#166534':'#b45309';}
+async function stat136Run(){if(stat136Busy||!stats133Raw)return;const uid=megaAuth();mega137LoadHistory();const file=stats133Raw;stat136Busy=true;stats133Fresh();const msg=$('stat136Message');try{const p=stat136Params(),key=stat136Key(file,p),cutoff=megaKoreaToday();if(!$('stat136Force').checked&&stats133Data&&stats133Sig===key){msg.textContent='동일 원본 및 조건 · 기존 결과 재사용';return;}msg.textContent='원본 읽기 및 지표 검증 중…';await new Promise(r=>setTimeout(r,20));const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellFormula:true,cellNF:true});const {data,issues}=stat136Read(wb,cutoff);msg.textContent='통계·예측 모델 계산 중…';await new Promise(r=>setTimeout(r,20));const result=stat136Analyze(data,issues,cutoff,...p);if(megaAuth()!==uid||stats133Raw!==file||stat136Key(file,stat136Params())!==key)throw Error('원본 또는 조건 변경 · 다시 실행하세요.');const meta={'최신실적일':result.last,'검사일수':data.length,'오류항목수':issues.length,'방법':'3개 후보 비교 · 앞 60일 선택 / 최근 30일 평가 · 28일 예측','범위':'예측±최근 30일 MAE (신뢰구간 아님)','인력':'응답호 기준 단순 업무량, 아웃콜 및 대기행렬 미반영'};stats133Data={meta,tables:result.tables,trend:result.trend};stats133Sig=key;v162Actual=data;v162Template=v162ReadTemplate(wb);v162Record(result,cutoff);[statsRate,statsCPH,statsHours]=p;$('stats133Meta').textContent='최신 실적 '+meta['최신실적일']+' · 검사 '+meta['검사일수']+'일 · 확인 필요 '+meta['오류항목수']+'항목 · '+meta['방법']+' · '+meta['범위']+' · '+meta['인력'];stats133Render();$('stat136Force').checked=false;msg.textContent='분석 완료 · 대시보드 자동 반영 (API 0회)';}catch(e){msg.textContent='분석 실패: '+e.message+' · 이전 결과 유지';}finally{stat136Busy=false;stats133Fresh();}}
+$('stat136Run').onclick=stat136Run;for(const id of ['stat136Rate','stat136CPH','stat136Hours'])$(id).addEventListener('input',stats133Fresh);
+async function stats133Folder(files,force,root){mega137LoadHistory();const raw=files.filter(f=>megaMatchRawName(f.name)).sort((a,b)=>b.lastModified-a.lastModified||a.name.localeCompare(b.name))[0];stats133Raw=raw||null;if(force)stats133Sig='';stats133Fresh();mega137Line(root,'통계·예측',raw?'원본 준비 완료 · 통계·예측 메뉴에서 실행':'원본 없음 · 기존 분석 결과 유지');if(raw){try{const today=megaKoreaToday(),k=stat136FileKey(raw)+'|'+today;if(force||v162SourceKey!==k){const wb=XLSX.read(await raw.arrayBuffer(),{type:'array',cellFormula:true,cellNF:true});v162Actual=stat136Read(wb,today).data;v162Template=v162ReadTemplate(wb);v162SourceKey=k;}if(today.slice(5,7)==='12'&&stats133Sig!==stat136Key(raw,stat136Params()))await stat136Run();else if(['예측 정확도','차년도 월별목표'].includes(stats133Tab))stats133Render();}catch(e){v162Actual=[];v162Template=null;v162SourceKey='';mega137Line(root,'예측 정확도·목표','원본 읽기 확인 필요: '+e.message);}}}
+
+
+// v137: real forecast vintages and annual draft, per-account local storage.
+let v162Store='';let v162History=[],v162StorageWarning='',v162Actual=[],v162Template=null,v162SourceKey='',v162Metric='총문의량',v162Lead=0,v162Tolerance=15,v162From='',v162To='',v162Growth=0,v162Rate=85,v162Draft=null;
+function mega137LoadHistory(){const key='mega-prod-forecast-history-v137:'+megaAuth();if(key===v162Store)return;v162Store=key;v162History=[];v162StorageWarning='예측 이력은 이 PC·브라우저의 관리자 계정별로 보관됩니다. Excel로 백업하세요.';try{const x=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(x))v162History=x.filter(r=>Array.isArray(r)&&r.length===8&&typeof r[0]==='string'&&typeof r[1]==='string'&&stat136Metrics.includes(r[2])&&Number.isFinite(r[3]));}catch(e){v162StorageWarning='브라우저 저장소 접근 불가 · 이번 실행 중에만 이력 유지';}}
+function v162Record(result,issued){const keys=new Set(v162History.map(r=>r.slice(0,3).join('|')));for(const r of result.tables['문의량예측'].slice(1)){if(r[0]<issued||!Number.isFinite(r[2]))continue;const item=[issued,r[0],r[1],r[2],r[3],r[4],r[6],new Date().toISOString()];const key=item.slice(0,3).join('|');if(!keys.has(key)){v162History.push(item);keys.add(key);}}try{localStorage.setItem(v162Store,JSON.stringify(v162History));}catch(e){v162StorageWarning='저장 공간 부족/차단 · 이력은 이번 실행에만 유지됩니다. Excel로 백업하세요.';}}
+function v162Compare(history,actual,metric,lead,tolerance,from='',to='',today=megaKoreaToday()){const map=new Map(actual.map(r=>[r.date,r]));return history.filter(r=>r[2]===metric&&stat136Day(r[1])-stat136Day(r[0])===lead&&(!from||r[1]>=from)&&(!to||r[1]<=to)).sort((a,b)=>a[1].localeCompare(b[1])).map(r=>{const x=r[1]<today?map.get(r[1])?.[metric]:null;const valid=Number.isFinite(x),diff=valid?x-r[3]:null,pct=valid&&x>0?Math.abs(diff)/x*100:null,band=valid&&Number.isFinite(r[4])&&Number.isFinite(r[5])?x>=r[4]&&x<=r[5]:null;return [r[1],r[0],r[3],valid?x:null,diff,pct,pct==null?'비교 제외':pct<=tolerance?'적중':'미적중',band==null?'—':band?'포함':'벗어남',r[6],valid?'실적 확인':r[1]>=today?'실적 대기':'실적 누락'];});}
+function v162Summary(rows){const valid=rows.filter(r=>Number.isFinite(r[3])),pct=valid.filter(r=>Number.isFinite(r[5])),band=valid.filter(r=>r[7]!=='—'),sum=stat136Sum(valid.map(r=>r[3])),err=stat136Sum(valid.map(r=>Math.abs(r[4])));return {n:valid.length,mae:valid.length?err/valid.length:null,wape:sum?err/sum*100:null,bias:valid.length?stat136Sum(valid.map(r=>r[4]))/valid.length:null,hit:pct.length?pct.filter(r=>r[6]==='적중').length/pct.length*100:null,band:band.length?band.filter(r=>r[7]==='포함').length/band.length*100:null,pctN:pct.length,bandN:band.length};}
+function v162Annual(data,result,today,growth,rate){const y=Number(today.slice(0,4)),cut=stat136Day(today);if(today.slice(5,7)!=='12')return null;const by=new Map(data.map(r=>[r.date,r])),metrics=stat136Metrics,hist=Object.fromEntries(metrics.map(k=>[k,data.filter(r=>Number.isFinite(r[k])).map(r=>[stat136Day(r.date),r[k]])])),chosen=Object.fromEntries(result.tables['예측검증'].slice(1).map(r=>[r[0],r[5]]));const rows=[];for(let m=1;m<=12;m++){const first=Date.UTC(y,m-1,1)/86400000,end=Date.UTC(y,m,1)/86400000;for(const k of metrics){let actual=0,forecast=0,missing=0,estimated=0,confirmed=0;for(let d=first;d<end;d++){if(d<cut){const v=by.get(stat136ISO(d))?.[k];if(Number.isFinite(v)){actual+=v;confirmed++;}else missing++;}else{const p=stat136Candidates(hist[k],d),v=p[chosen[k]]||p[stat136Names[0]];if(v){forecast+=stat136Round(v[0]);estimated++;}else missing++;}}const base=missing?null:actual+forecast,target=base==null?null:Math.round(base*(1+growth/100));rows.push([`${y+1}-${String(m).padStart(2,'0')}`,k,actual,forecast,confirmed,estimated,missing,base,target,k==='전화인입호'&&target!=null?Math.ceil(target*rate/100):null,missing?'미산정 · 누락 확인':estimated?'예상 포함':'확정 실적 기준']);}}return {year:y+1,rows,today};}
+function v162ReadTemplate(wb){const ws=wb.Sheets['월별목표'];if(!ws)return null;return XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:'',blankrows:true});}
+// v137: screenshot-aligned annual target matrix. Only verified source fields are used.
+const v163Extra={chatAccess:['챗봇접속','채팅연결건수'],bookBuy:['교재구매건수'],bookReturn:['반품(환불)','반품(환불)건수','반품'],bookExchange:['교환','교환건수'],mailAnswer:['메일답변건수','ERMS답변건수','게시판답변건수','메일답변량','ERMS답변량']};
+let v163ReturnRate=.5,v163ExchangeRate=.12,v163CPH=7.7,v164MailRate=99.8;
+function v164DraftFresh(){try{return !!stats133Data&&!!stats133Raw&&stats133Sig===stat136Key(stats133Raw,stat136Params());}catch(_){return false;}}
+function v163Matrix(data,result,today,growth,rate,cph,returnRate,exchangeRate){
+ const draft=v162Annual(data,result,today,growth,rate);if(!draft)return null;
+ const y=draft.year-1,cut=stat136Day(today),by=new Map(data.map(r=>[r.date,r]));
+ const complete=(key,m)=>{let sum=0;const hist=data.filter(r=>Number.isFinite(r[key])).map(r=>[stat136Day(r.date),r[key]]);for(let d=Date.UTC(y,m-1,1)/86400000;d<Date.UTC(y,m,1)/86400000;d++){let val;if(d<cut)val=by.get(stat136ISO(d))?.[key];else val=stat136Candidates(hist,d)[stat136Names[0]]?.[0];if(!Number.isFinite(val))return null;sum+=d<cut?val:stat136Round(val);}return sum;};
+ const find=(k,m,col=8)=>draft.rows.find(r=>r[0]===draft.year+'-'+String(m).padStart(2,'0')&&r[1]===k)?.[col]??null;
+ const times=(x,p)=>Number.isFinite(x)?Math.round(x*p):null,ratio=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&b>0?a/b*100:null, sum=a=>a.every(Number.isFinite)?stat136Sum(a):null;
+ const ms=Array.from({length:12},(_,i)=>{const m=i+1,phone=find('전화인입호',m),mail=find('ERMS',m),chat=find('챗봇이용',m),access=times(complete('chatAccess',m),1+growth/100),mailActual=complete('mailAnswer',m),mailAns=Number.isFinite(mailActual)?times(mailActual,1+growth/100):times(mail,v164MailRate/100),buy=complete('bookBuy',m),ret=complete('bookReturn',m),ex=complete('bookExchange',m),newBuy=times(buy,1+growth/100),total=sum([phone,chat,mail]);return {phone,mail,chat,access,mailAns,buy,ret,ex,newBuy,total,ans:find('전화인입호',m,9),r1:times(buy,returnRate/100),e1:times(buy,exchangeRate/100),r2:times(newBuy,ratio(ret,buy)==null?NaN:ratio(ret,buy)/100),e2:times(newBuy,ratio(ex,buy)==null?NaN:ratio(ex,buy)/100)};});
+ const safe=x=>Number.isFinite(x)?x:null;for(const v of ms)for(const k of Object.keys(v))v[k]=safe(v[k]);
+ const sums=Object.fromEntries(Object.keys(ms[0]).map(k=>[k,sum(ms.map(r=>r[k]))]));
+ const rows=[];const push=(group,label,fn,format='count',highlight='')=>rows.push({group,label,format,highlight,values:[...ms.map(fn),fn(sums)].map(safe)});
+ push('문의채널별 비중','콜문의',r=>ratio(r.phone,r.total),'pct1');push('문의채널별 비중','메일(게시판)',r=>ratio(r.mail,r.total),'pct1');push('문의채널별 비중','챗봇접속',r=>ratio(r.chat,r.total),'pct1');
+ push('콜문의','문의 건수',r=>r.phone);push('콜문의','응답건수',r=>r.ans);push('콜문의','응답률',r=>ratio(r.ans,r.phone),'pct1');push('콜문의','CPH',()=>cph,'decimal');
+ push('챗봇','이용건수',r=>r.chat);push('챗봇','채팅연결건수',r=>r.access);push('챗봇','연결비율',r=>ratio(r.access,r.chat),'pct1');
+ push('메일','문의 건수',r=>r.mail);push('메일','답변 건수',r=>r.mailAns);
+ const g1='교재반품 접수건수#1',g2='교재반품 접수건수#2';push(g1,String(y).slice(-2)+'교재구매건수',r=>r.buy);push(g1,'반품(환불)',r=>r.r1);push(g1,'교환',r=>r.e1);push(g1,'반품(환불)비율',r=>ratio(r.r1,r.buy),'pct1');push(g1,'교환비율',r=>ratio(r.e1,r.buy),'pct2');
+ push(g2,'교재구매건수',r=>r.newBuy);push(g2,'반품(환불)건수',r=>r.r2);push(g2,'교환',r=>r.e2);push(g2,'반품(환불)비율',r=>ratio(r.r2,r.newBuy),'pct1');push(g2,'교환비율',r=>ratio(r.e2,r.newBuy),'pct2');
+ return {...draft,matrix:rows,mailEstimateRate:v164MailRate,mailSources:ms.map((r,i)=>({month:i+1,method:Number.isFinite(complete('mailAnswer',i+1))?'실제 답변건수 기반':Number.isFinite(r.mailAns)?'목표 답변비율 기반 추정':'미산정'}))};
+}
+function v163Display(x,format,annual=false){if(!Number.isFinite(x))return '—';if(format.startsWith('pct'))return x.toFixed(format==='pct2'||annual&&format==='pct1'?2:1)+'%';if(format==='decimal')return x.toFixed(1);return Math.round(x).toLocaleString('ko-KR');}
+function v163Groups(rows){const a=[];for(let i=0;i<rows.length;){let j=i+1;while(j<rows.length&&rows[j].group===rows[i].group)j++;a.push([i,j-1,rows[i].group.split('#')[0]]);i=j;}return a;}
+function v163Notes(){return ['초안 · 원본 및 운영 목표 변경 없음.','문의채널 비중: 콜문의건수·메일 문의건수·챗봇이용건수를 각각 세 건수의 합계로 나눔. 연간도 세 채널 연간 합계 기준.','메일 답변 건수: 실제 답변건수 월별 마감 예상값에 목표 증감률 적용. 실제 자료 불충분 시 예상 메일 문의건수 × 설정 답변비율(기본 99.8%, 제공된 2026년 목표표 비율 참고). 실제 답변 실적이 아닌 추정치.','상단 교재: 당해 마감 예상 구매량 × 입력한 반품·교환 목표비율. 하단 교재: 차년도 예상 구매량 × 당해 월별 반품·교환 실적비율. 원본 수식 미확인으로 가정한 산식.','콜·메일·챗봇 및 하단 교재 구매량에 공통 증감률 적용. CPH는 입력 목표값.','12월 미마감 날짜는 예측, 과거 공란·미집계는 미산정(—). 연간 합계 및 비율은 필요한 12개월 모두 유효할 때만 계산. 상품/입시 일정 미반영.'];}
+function v163RenderMatrix(root,draft){const t=document.createElement('table');t.className='v163-target';const wrap=document.createElement('div');wrap.style.overflowX='auto';root.append(wrap);wrap.append(t);const h=t.createTHead(),a=h.insertRow(),b=h.insertRow();const th=(r,s)=>{const c=document.createElement('th');c.textContent=s;r.append(c);return c;};let c=th(a,'구분');c.rowSpan=2;c.colSpan=2;c=th(a,draft.year+'년 목표');c.colSpan=13;for(let m=1;m<=12;m++)th(b,m+'월');th(b,'합계');const body=t.createTBody();const groups=new Map(v163Groups(draft.matrix).map(g=>[g[0],g]));draft.matrix.forEach((row,i)=>{const tr=body.insertRow();if(groups.has(i)){tr.className='v163-group';const g=groups.get(i),c=tr.insertCell();c.textContent=g[2];c.rowSpan=g[1]-g[0]+1;c.className='v163-category';}const label=tr.insertCell();label.textContent=row.label;label.className='v163-label '+row.highlight;row.values.forEach((v,j)=>{const td=tr.insertCell();td.textContent=v163Display(v,row.format,j===12&&row.group==='문의채널별 비중');if(j===12)td.className='v163-total';if(v==null)td.title='원본 누락 또는 산정 근거 부족';});});}
+// Build a styled, standards-compliant XLSX entirely in the browser; no source workbook modification.
+function v163Zip(files){const enc=new TextEncoder(),parts=[],central=[];let offset=0;const crc=b=>{let c=0xffffffff;for(const x of b){c^=x;for(let j=0;j<8;j++)c=(c>>>1)^((c&1)?0xedb88320:0);}return (c^0xffffffff)>>>0;};const le=(n,size)=>{const b=new Uint8Array(size);for(let i=0;i<size;i++)b[i]=(n>>>8*i)&255;return b;};const join=(...a)=>{const b=new Uint8Array(a.reduce((n,x)=>n+x.length,0));let p=0;for(const x of a){b.set(x,p);p+=x.length;}return b;};for(const [name,content] of Object.entries(files)){const n=enc.encode(name),d=enc.encode(content),c=crc(d),l=join(le(0x04034b50,4),le(20,2),le(0,2),le(0,2),le(0,2),le(33,2),le(c,4),le(d.length,4),le(d.length,4),le(n.length,2),le(0,2),n);parts.push(l,d);central.push(join(le(0x02014b50,4),le(20,2),le(20,2),le(0,2),le(0,2),le(0,2),le(33,2),le(c,4),le(d.length,4),le(d.length,4),le(n.length,2),le(0,2),le(0,2),le(0,2),le(0,2),le(0,4),le(offset,4),n));offset+=l.length+d.length;}const cd=join(...central);return join(...parts,cd,le(0x06054b50,4),le(0,2),le(0,2),le(central.length,2),le(central.length,2),le(cd.length,4),le(offset,4),le(0,2));}
+function v163Workbook(draft){const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships',pkg='http://schemas.openxmlformats.org/package/2006/relationships',xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');const cell=(r,c,v,s)=>{const ref=String.fromCharCode(65+c)+r;if(v==null)return `<c r="${ref}" s="${s}"/>`;return typeof v==='number'?`<c r="${ref}" s="${s}"><v>${v}</v></c>`:`<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${esc(v)}</t></is></c>`;};const groups=v163Groups(draft.matrix),gmap=new Map(groups.map(g=>[g[0],g]));const merges=['A1:B2','C1:O1',...groups.filter(g=>g[1]>g[0]).map(g=>`A${g[0]+3}:A${g[1]+3}`)];let rows=`<row r="1" ht="23" customHeight="1">${Array.from({length:15},(_,c)=>cell(1,c,c===0?'구분':c===2?draft.year+'년 목표':null,1)).join('')}</row><row r="2" ht="25" customHeight="1">${Array.from({length:15},(_,c)=>cell(2,c,c<2?null:c===14?'합계':c-1+'월',1)).join('')}</row>`;draft.matrix.forEach((row,i)=>{const r=i+3,style={count:3,pct1:4,pct2:5,decimal:6}[row.format];rows+=`<row r="${r}" ht="21" customHeight="1">${cell(r,0,gmap.get(i)?.[2]??null,2)}${cell(r,1,row.label,2)}${row.values.map((v,j)=>cell(r,j+2,v==null?'—':row.format.startsWith('pct')?v/100:v,j===12&&row.group==='문의채널별 비중'?5:style)).join('')}</row>`;});const styles=`<styleSheet xmlns="${ns}"><numFmts count="4"><numFmt numFmtId="164" formatCode="#,##0"/><numFmt numFmtId="165" formatCode="0.0%"/><numFmt numFmtId="166" formatCode="0.00%"/><numFmt numFmtId="167" formatCode="0.0"/></numFmts><fonts count="2"><font><sz val="10"/><name val="맑은 고딕"/></font><font><b/><sz val="10"/><name val="맑은 고딕"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF5F6F8"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border>${['left','right','top','bottom'].map(k=>`<${k} style="thin"><color rgb="FF9A9A9A"/></${k}>`).join('')}<diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="7">${[[0,0,0,0,'general'],[0,1,2,1,'center'],[0,0,0,1,'center'],[164,0,0,1,'right'],[165,0,0,1,'right'],[166,0,0,1,'right'],[167,0,0,1,'right']].map(([n,f,l,b,a])=>`<xf numFmtId="${n}" fontId="${f}" fillId="${l}" borderId="${b}" xfId="0" applyNumberFormat="1" applyAlignment="1" applyFill="1" applyBorder="1"><alignment horizontal="${a}" vertical="center" wrapText="1"/></xf>`).join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+ const notes=[...v163Notes(),'메일 답변 추정비율: '+draft.mailEstimateRate+'%',...(draft.mailSources||[]).map(r=>r.month+'월 메일: '+r.method)];const sheet2=`<worksheet xmlns="${ns}"><cols><col min="1" max="1" width="110" customWidth="1"/></cols><sheetData>${notes.map((n,i)=>`<row r="${i+1}" ht="36" customHeight="1">${cell(i+1,0,n,0)}</row>`).join('')}</sheetData></worksheet>`;
+ return v163Zip({'[Content_Types].xml':xml+`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${[1,2].map(i=>`<Override PartName="/xl/worksheets/sheet${i}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`,'_rels/.rels':xml+`<Relationships xmlns="${pkg}"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>`,'xl/workbook.xml':xml+`<workbook xmlns="${ns}" xmlns:r="${rel}"><sheets><sheet name="월별목표" sheetId="1" r:id="rId1"/><sheet name="산정기준" sheetId="2" r:id="rId2"/></sheets></workbook>`,'xl/_rels/workbook.xml.rels':xml+`<Relationships xmlns="${pkg}"><Relationship Id="rId1" Type="${rel}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${rel}/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="${rel}/styles" Target="styles.xml"/></Relationships>`,'xl/styles.xml':xml+styles,'xl/worksheets/sheet1.xml':xml+`<worksheet xmlns="${ns}"><sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane xSplit="2" ySplit="2" topLeftCell="C3" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="16" customWidth="1"/><col min="2" max="2" width="20" customWidth="1"/><col min="3" max="15" width="13" customWidth="1"/></cols><sheetData>${rows}</sheetData><mergeCells count="${merges.length}">${merges.map(ref=>`<mergeCell ref="${ref}"/>`).join('')}</mergeCells></worksheet>`,'xl/worksheets/sheet2.xml':xml+sheet2});}
+function v163Download(draft){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([v163Workbook(draft)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.href=url;a.download='MEGA_'+draft.year+'_월별목표_초안.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+
+function v162Render(){const root=$('stats133Table'),chart=$('stats133Chart');root.replaceChildren();chart.replaceChildren();const tab=stats133Tab;for(const b of $('stats133Tabs').children){b.style.background=b.textContent===tab?'#1767d9':'';b.style.color=b.textContent===tab?'white':'';}const el=(tag,text,parent=chart)=>{const x=document.createElement(tag);if(text!=null)x.textContent=text;parent.append(x);return x;},fmt=x=>x==null?'—':typeof x==='number'?x.toLocaleString('ko-KR',{maximumFractionDigits:2}):String(x),btn=(label,fn,parent=chart)=>{const b=el('button',label,parent);b.className='btn secondary';b.onclick=fn;return b;},table=(heads,rows,parent=root)=>{const t=el('table',null,parent);t.style.width='100%';const h=t.createTHead().insertRow();heads.forEach(x=>el('th',x,h));const b=t.createTBody();for(const r of rows){const tr=b.insertRow();r.forEach((x,i)=>{const td=tr.insertCell();td.textContent=fmt(x);if(typeof x==='number'&&/편차|증감/.test(heads[i]))td.style.color=x>0?'#b42318':x<0?'#1758ae':'';});}return t;},download=(name,sheets)=>{const w=XLSX.utils.book_new();for(const [n,rows] of Object.entries(sheets))XLSX.utils.book_append_sheet(w,XLSX.utils.aoa_to_sheet(rows),n);XLSX.writeFile(w,name);};const ctl=el('div',null);ctl.style.cssText='display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:12px 0';const input=(label,type,val,fn,min,max)=>{const l=el('label',label+' ',ctl),i=el('input',null,l);i.type=type;i.value=val;if(min!=null)i.min=min;if(max!=null)i.max=max;i.onchange=()=>{if(i.checkValidity()&&(type!=='number'||i.value!=='')){fn(type==='number'?Number(i.value):i.value);v162Render();}};return i;};const select=(label,values,val,fn)=>{const l=el('label',label+' ',ctl),i=el('select',null,l);for(const [value,text] of values){const o=el('option',text,i);o.value=value;}i.value=val;i.onchange=()=>{fn(i.value);v162Render();};};
+if(tab==='예측 정확도'){el('h3','실제 운영 예측 정확도');el('p','예측 생성일별 최초값 보존 · 과거 실적을 이용한 소급 예측은 포함하지 않음 · 0일 전은 당일 생성값').style.color='#64748b';if(v162StorageWarning)el('p',v162StorageWarning).style.color='#b45309';select('지표',stat136Metrics.map(k=>[k,k]),v162Metric,v=>v162Metric=v);select('예측 선행기간',Array.from({length:28},(_,i)=>[i,i===0?'당일(0일 전)':i+'일 전']),String(v162Lead),v=>v162Lead=Number(v));input('허용 오차 %','number',v162Tolerance,v=>v162Tolerance=v,0,100);input('시작일','date',v162From,v=>v162From=v);input('종료일','date',v162To,v=>v162To=v);const rows=v162Compare(v162History,v162Actual,v162Metric,v162Lead,v162Tolerance,v162From,v162To),q=v162Summary(rows);el('p',`실적 비교 ${q.n}일 · MAE ${fmt(q.mae)}건 · WAPE ${fmt(q.wape)}% · 적중률 ${fmt(q.hit)}% (${q.pctN}일) · 범위 적중률 ${fmt(q.band)}% (${q.bandN}일) · 평균 편향(실제-예측) ${fmt(q.bias)}건`);const matched=rows.filter(r=>Number.isFinite(r[3]));if(matched.length){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 1000 280');svg.setAttribute('width','100%');svg.style.maxHeight='320px';chart.append(svg);const add=(tag,a,text)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(a))n.setAttribute(k,v);if(text!=null)n.textContent=text;svg.append(n);return n;};const max=Math.max(1,...matched.flatMap(r=>[r[2],r[3]])),x=i=>65+i*900/Math.max(1,matched.length-1),y=v=>230-v/max*200;for(let i=0;i<=4;i++){let a=max*i/4;add('line',{x1:65,x2:965,y1:y(a),y2:y(a),stroke:'#e2e8f0'});add('text',{x:58,y:y(a)+4,'text-anchor':'end','font-size':11},fmt(a));}for(const [col,color] of [[2,'#3979d5'],[3,'#43a66a']]){let segment=[];for(let i=0;i<matched.length;i++){if(i&&stat136Day(matched[i][0])-stat136Day(matched[i-1][0])!==1){if(segment.length>1)add('polyline',{points:segment.join(' '),fill:'none',stroke:color,'stroke-width':2});segment=[];}segment.push(x(i)+','+y(matched[i][col]));add('circle',{cx:x(i),cy:y(matched[i][col]),r:3,fill:color});}if(segment.length>1)add('polyline',{points:segment.join(' '),fill:'none',stroke:color,'stroke-width':2});}for(let i=0;i<matched.length;i+=Math.max(1,Math.ceil(matched.length/8)))add('text',{x:x(i),y:250,'font-size':11,'text-anchor':'middle'},matched[i][0].slice(5));el('p','파랑: 예측 · 녹색: 실제');}else el('p','비교 가능한 실적이 아직 없습니다. 다음 실적 불러오기 후 자동 비교됩니다.');const heads=['대상일','생성일','예측','실제','편차','절대오차율(%)','적중','범위','모델','상태'];table(heads,rows);btn('예측 이력 Excel 다운로드',()=>download('MEGA_예측이력.xlsx',{'전체이력':[['생성일','대상일','지표','예측','하한','상한','모델','생성시각'],...v162History],'선택비교':[heads,...rows]}));return;}
+const today=megaKoreaToday();el('h3','차년도 월별 목표 예상 · 매년 12월');el('p','원본 월별목표와 같은 가로형 표 · 초안만 생성, 원본/운영 목표 변경 없음.');input('목표 증감률 %','number',v162Growth,v=>v162Growth=v,-100,300);input('목표 응답률 %','number',v162Rate,v=>v162Rate=v,1,100);input('목표 CPH','number',v163CPH,v=>v163CPH=v,.1,100);input('메일 답변 추정비율 %','number',v164MailRate,v=>v164MailRate=v,0,100).step='.1';input('상단 반품 목표 %','number',v163ReturnRate,v=>v163ReturnRate=v,0,100).step='.01';input('상단 교환 목표 %','number',v163ExchangeRate,v=>v163ExchangeRate=v,0,100).step='.01';for(const i of ctl.querySelectorAll('input[type=number]'))i.step='any';const draft=v162Actual.length&&v164DraftFresh()?v163Matrix(v162Actual,{tables:stats133Data.tables},today,v162Growth,v162Rate,v163CPH,v163ReturnRate,v163ExchangeRate):null;v162Draft=draft;if(!draft)el('p',today.slice(5,7)!=='12'?'12월에 차년도 목표 초안을 산정합니다.':'전체 불러오기 및 통계·예측 분석 실행 후 산정합니다.');else{el('p',draft.year+'년 목표 초안 · 기준 '+today+' · — = 미산정/확인 필요');v163RenderMatrix(root,draft);btn('차년도 월별목표 Excel 다운로드',()=>v163Download(draft));const notes=el('details',null,root);el('summary','산정 기준 및 미산정 안내',notes);for(const n of [...v163Notes(),'메일 답변 추정비율: '+draft.mailEstimateRate+'%',...(draft.mailSources||[]).map(r=>r.month+'월 메일: '+r.method)])el('p',n,notes);const details=el('details',null,root);el('summary','월별 실적 및 누락 산정 근거',details);table(['월','지표','확정 실적 합계','미마감 예상','확정일','예상일','누락일','기준 마감 예상','목표 예상','목표 응답호','상태'],draft.rows,details);}if(v162Template){const details=el('details',null,root);el('summary','원본 월별목표 시트 확인 (읽기 전용)',details);const width=Math.max(1,...v162Template.map(r=>r.length));table(Array.from({length:width},(_,i)=>XLSX.utils.encode_col(i)),v162Template.map(r=>Array.from({length:width},(_,i)=>r[i]??'')),details);}else el('p','원본 월별목표 시트 미인식 또는 아직 불러오지 않음.');}
+
+let statsMetric='전체', statsStart='',statsEnd='', statsRate=85,statsCPH=7.7,statsHours=6,statsGrowth=0,statsYear=Number(megaKoreaToday().slice(0,4))+1;
+function stats133Render(){
+ if(['예측 정확도','차년도 월별목표'].includes(stats133Tab)){v162Render();return;}
+ const root=$('stats133Table'),chart=$('stats133Chart');root.replaceChildren();chart.replaceChildren();if(!stats133Data)return;
+ const T=stats133Data.tables,meta=stats133Data.meta,tab=stats133Tab;const fmt=v=>v==null?'—':typeof v==='number'?v.toLocaleString('ko-KR',{maximumFractionDigits:2}):String(v);
+ const el=(tag,text,parent)=>{const x=document.createElement(tag);if(text!=null)x.textContent=text;if(parent)parent.append(x);return x;};
+ for(const b of $('stats133Tabs').children){b.style.background=b.textContent===tab?'#1767d9':'';b.style.color=b.textContent===tab?'white':'';}
+ const cards=el('div',null,chart);cards.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px';
+ const card=(label,value)=>{let c=el('div',null,cards);c.style.cssText='border:1px solid #dbe3ed;border-radius:9px;padding:13px;background:white';el('div',label,c).style.color='#64748b';el('strong',fmt(value),c).style.cssText='font-size:23px;color:#173b65';};
+ card('최신 실적일',meta['최신실적일']);card('검사 일수',meta['검사일수']);card('확인 필요 항목',meta['오류항목수']);
+ const controls=el('div',null,chart);controls.style.cssText='display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:12px 0';
+ const input=(label,value,type,fn,min,max,step)=>{const l=el('label',label+' ',controls),i=el('input',null,l);i.type=type;i.value=value;if(min!=null)i.min=min;if(max!=null)i.max=max;if(step!=null)i.step=step;i.style.width=type==='date'?'145px':'85px';i.onchange=()=>{if(type==='number'&&(!i.checkValidity()||i.value==='')){stats133Render();return;}fn(type==='number'?Number(i.value):i.value);stats133Render();};return i;};
+ let rows=T[tab]||[],heads=rows[0]||[],display=rows.slice(1);
+ if(['이상징후','문의량예측','검증오류','모델비교'].includes(tab)){const sel=el('select',null,controls);for(const k of ['전체',...new Set(display.map(r=>r[tab==='모델비교'?0:1]).filter(Boolean))]){let o=el('option',k,sel);o.value=k;}sel.value=statsMetric;if(!sel.value)sel.value='전체';sel.onchange=()=>{statsMetric=sel.value;stats133Render();};if(sel.value!=='전체')display=display.filter(r=>r[tab==='모델비교'?0:1]===sel.value);if(tab!=='모델비교'){input('시작일',statsStart,'date',v=>statsStart=v);input('종료일',statsEnd,'date',v=>statsEnd=v);display=display.filter(r=>(!statsStart||r[0]>=statsStart)&&(!statsEnd||r[0]<=statsEnd));}}
+ if(tab==='이상징후'||tab==='검증오류')display.reverse();
+ if(tab==='검증오류'){const counts={};for(const r of display){const key=r[1]+' / '+(r[3]||r[2]);counts[key]=(counts[key]||0)+1;}const p=el('p',Object.entries(counts).map(([k,v])=>k+' '+v+'건').join(' · '),chart);p.style.cssText='font-size:12px;color:#985500';el('p','미운영 및 미집계 후보는 확정 오류가 아닙니다. 공란을 0으로 대체하지 않습니다.',chart);}
+ if(tab==='인력분석'){input('목표 응답률 %',statsRate,'number',v=>statsRate=v,1,100,1);input('목표 CPH',statsCPH,'number',v=>statsCPH=v,.1,100,.1);input('실질 시간',statsHours,'number',v=>statsHours=v,.1,24,.1);display=display.map(r=>{let a=Math.ceil(r[1]*statsRate/100);return [r[0],r[1],statsRate,a,statsCPH,statsHours,Math.ceil(a/(statsCPH*statsHours))];});el('p','응답호 기준 단순 업무량 산정 · 아웃콜·대기시간 미반영',chart);}
+ if(tab==='월간요약'){const map=new Map(display.map(r=>[r[0],r]));heads=[...heads,'전년 총문의량','증감률(%)'];display=display.map(r=>{const old=map.get((Number(r[0].slice(0,4))-1)+r[0].slice(4));const complete=old&&r[1]===r[3]&&old[1]===old[3]&&r[1]===new Date(Number(r[0].slice(0,4)),Number(r[0].slice(5)),0).getDate()&&old[1]===new Date(Number(old[0].slice(0,4)),Number(old[0].slice(5)),0).getDate();return [...r,complete?old[2]:null,complete&&old[2]?(r[2]/old[2]-1)*100:null];});}
+ if(tab==='목표산정'){input('목표 연도',statsYear,'number',v=>statsYear=v,2026,2100,1);input('전년 대비 증감 %',statsGrowth,'number',v=>statsGrowth=v,-100,300,.1);input('목표 응답률 %',statsRate,'number',v=>statsRate=v,1,100,1);heads=['월','기준 문의량','목표 문의량','기준 전화인입','목표 전화인입','목표 응답호'];const base=new Map((T['월간요약']||[]).slice(1).map(r=>[r[0],r]));display=Array.from({length:12},(_,i)=>{const mm=String(i+1).padStart(2,'0'),r=base.get((statsYear-1)+'-'+mm),days=new Date(statsYear-1,i+1,0).getDate();const q=r&&r[3]===days&&r[1]===days?r[2]:null,c=r&&r[5]===days&&r[1]===days?r[4]:null;return [statsYear+'-'+mm,q,q==null?null:Math.round(q*(1+statsGrowth/100)),c,c==null?null:Math.round(c*(1+statsGrowth/100)),c==null?null:Math.ceil(Math.round(c*(1+statsGrowth/100))*statsRate/100)];});el('p','전년 완전한 월만 사용 · 누락/미마감 월은 목표 미산정 · 시뮬레이션이며 저장하지 않습니다.',chart);}
+ if(tab==='운영보고'){const last=meta['최신실적일'];heads=['일자','지표','실제','기준선','증감','증감률(%)'];const n=input('보고 기간(일)',window.statsReportDays||7,'number',v=>window.statsReportDays=v,1,366,1);const begin=new Date(last+'T00:00:00Z');begin.setUTCDate(begin.getUTCDate()-(Number(n.value)-1));display=(T['이상징후']||[]).slice(1).filter(r=>r[0]>=begin.toISOString().slice(0,10)&&r[0]<=last).map(r=>r.slice(0,6)).reverse();el('p','운영보고 초안 · 기준 '+last+' · 이상징후 요약 (전체 실적 보고서 아님)',chart);}
+ if(tab==='이상징후'||tab==='문의량예측'){
+ const forecast=tab==='문의량예측',metric=statsMetric==='전체'?'총문의량':statsMetric;
+ const rows=(forecast?T['문의량예측'].slice(1):stats133Data.trend||[]).filter(r=>r[1]===metric).sort((a,b)=>a[0].localeCompare(b[0]));
+ const start=statsStart||(!forecast?stat136ISO(stat136Day(meta['최신실적일'])-27):rows[0]?.[0]),end=statsEnd||(!forecast?meta['최신실적일']:rows.at(-1)?.[0]);
+ const vals=rows.filter(r=>r[0]>=start&&r[0]<=end);const wrap=el('div',null,chart);wrap.style.cssText='border:1px solid #dbe3ed;border-radius:12px;padding:16px;margin:12px 0;background:white;';
+ el('h3',(forecast?'일별 문의량 예측':'운영실적 이상징후')+' · '+metric,wrap);el('p',(start||'')+' ~ '+(end||'')+' · '+(forecast?'예상값 ± 최근 평가 MAE 참고 범위 (신뢰구간 아님)':'실제 실적과 최근 동일 요일 기준선 비교 · 정상일 포함'),wrap).style.color='#64748b';
+ if(!vals.length){el('p','선택 기간에 그래프 데이터가 없습니다.',wrap);}else{
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 1000 320');svg.setAttribute('width','100%');svg.setAttribute('role','img');svg.setAttribute('aria-label',metric+' '+(forecast?'예측':'실적 비교')+' 그래프');svg.style.maxHeight='350px';wrap.append(svg);
+ const add=(tag,attrs,text,parent=svg)=>{const x=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))x.setAttribute(k,v);if(text!=null)x.textContent=text;parent.append(x);return x;};
+ const L=72,R=975,U=18,B=265,first=stat136Day(vals[0][0]),last=stat136Day(vals.at(-1)[0]),span=Math.max(1,last-first);const X=d=>first===last?(L+R)/2:L+(stat136Day(d)-first)/span*(R-L);const peak=Math.max(1,...vals.flatMap(r=>(forecast?r.slice(2,5):r.slice(2,4)).filter(Number.isFinite)));const rawStep=peak/5,power=10**Math.floor(Math.log10(rawStep)),step=([1,2,2.5,5,10].find(v=>v*power>=rawStep)||10)*power,max=step*5,Y=v=>B-v/max*(B-U);
+ for(let i=0;i<=5;i++){const v=i*step,y=Y(v);add('line',{x1:L,x2:R,y1:y,y2:y,stroke:'#e2e8f0','stroke-dasharray':'4 4'});add('text',{x:L-10,y:y+4,'text-anchor':'end','font-size':12,fill:'#64748b'},fmt(v));}
+ const ticks=Math.min(8,vals.length);for(let i=0;i<ticks;i++){const r=vals[Math.round(i*(vals.length-1)/Math.max(1,ticks-1))];add('text',{x:X(r[0]),y:B+22,'text-anchor':'middle','font-size':11,fill:'#64748b'},span>365?r[0]:r[0].slice(5));}
+ const segments=(valid)=>{const groups=[];let group=[];for(const r of vals){if(!valid(r)||(group.length&&stat136Day(r[0])-stat136Day(group.at(-1)[0])!==1)){if(group.length)groups.push(group);group=[];}if(valid(r))group.push(r);}if(group.length)groups.push(group);return groups;};
+ if(forecast)for(const g of segments(r=>Number.isFinite(r[3])&&Number.isFinite(r[4]))){if(g.length===1){const r=g[0];add('line',{x1:X(r[0]),x2:X(r[0]),y1:Y(r[3]),y2:Y(r[4]),stroke:'#dbeafe','stroke-width':10});}else add('polygon',{points:[...g.map(r=>X(r[0])+','+Y(r[4])),...g.slice().reverse().map(r=>X(r[0])+','+Y(r[3]))].join(' '),fill:'#dbeafe','fill-opacity':.85});}
+ const series=forecast?[[2,'#3979d5']]:[[3,'#43a66a'],[2,'#3979d5']];const anomalies=new Set((T['이상징후']||[]).slice(1).filter(r=>r[1]===metric).map(r=>r[0]));for(const [col,color] of series){for(const g of segments(r=>Number.isFinite(r[col])))if(g.length>1)add('polyline',{points:g.map(r=>X(r[0])+','+Y(r[col])).join(' '),fill:'none',stroke:color,'stroke-width':2.4,'stroke-linejoin':'round'});for(const r of vals){if(!Number.isFinite(r[col]))continue;const hit=!forecast&&col===2&&anomalies.has(r[0]);const c=add('circle',{cx:X(r[0]),cy:Y(r[col]),r:hit?5:3,fill:hit?(r[2]>r[3]?'#b42318':'#1758ae'):color,stroke:'white','stroke-width':1});add('title',{},r[0]+' · '+(forecast?'예상 '+fmt(r[2])+' / 하한 '+fmt(r[3])+' / 상한 '+fmt(r[4]):'실제 '+fmt(r[2])+' / 기준선 '+fmt(r[3])+' / 증감 '+fmt(r[2]-r[3])),c);}}
+ const legend=el('div',null,wrap);legend.style.cssText='display:flex;justify-content:center;gap:22px;flex-wrap:wrap;font-size:12px';for(const [label,color] of (forecast?[['예상 문의량','#3979d5'],['상·하한 참고 범위','#bfdbfe']]:[['실제 실적','#3979d5'],['동일 요일 기준선','#43a66a'],['급증','#b42318'],['급감','#1758ae']])){const item=el('span',null,legend);const mark=el('span','● ',item);mark.style.color=color;item.append(document.createTextNode(label));}
+ }}
+ if(tab==='예측검증'){const vals=tab==='문의량예측'?display.filter(r=>r[1]===(statsMetric==='전체'?'전화인입호':statsMetric)):display.filter(r=>Number.isFinite(r[4]));if(vals.length){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 900 230');svg.setAttribute('width','100%');const add=(tag,attrs,text)=>{const x=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))x.setAttribute(k,v);if(text!=null)x.textContent=text;svg.append(x);return x;};const forecast=tab==='문의량예측',max=Math.max(1,...vals.map(r=>forecast?Math.max(r[2]||0,r[4]||0):r[4]));add('text',{x:10,y:15,'font-size':12},forecast?'예상 '+vals[0][1]+' · 상하한은 참고 범위':'WAPE (%) · 낮을수록 우수');vals.forEach((r,i)=>{let x=20+i*860/vals.length,w=Math.max(3,860/vals.length-5),v=forecast?r[2]:r[4];add('rect',{x,y:185-v/max*155,width:w,height:v/max*155,fill:'#3979ba'});if(forecast&&Number.isFinite(r[3])&&Number.isFinite(r[4]))add('line',{x1:x+w/2,x2:x+w/2,y1:185-r[3]/max*155,y2:185-r[4]/max*155,stroke:'#163b65','stroke-width':2});if(!forecast||i%7===0||i===vals.length-1)add('text',{x,y:205,'font-size':10},forecast?r[0].slice(5):r[0]);});chart.append(svg);}}
+ if(!heads.length){el('p','통계·예측 분석 실행 후 확인하세요.',root);return;}
+ const table=el('table',null,root);table.style.width='100%';const tr=table.createTHead().insertRow();for(const h of heads)el('th',h,tr);const body=table.createTBody();for(const r of display){const tr=body.insertRow();heads.forEach((h,i)=>{const td=tr.insertCell();td.textContent=fmt(r[i]);if(typeof r[i]==='number'&&/증감/.test(h))td.style.color=r[i]>0?'#b42318':r[i]<0?'#1758ae':'';});}if(!display.length)el('p','해당 결과 없음',root);
+ const exportBtn=el('button','현재 표 Excel 다운로드',controls);exportBtn.className='btn secondary';exportBtn.onclick=()=>{const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([heads,...display]),tab);XLSX.writeFile(wb,'MEGA_'+tab+'.xlsx');};
+}
+for(const n of stats133Names){const b=document.createElement('button');b.className='btn secondary';b.type='button';b.textContent=n;b.onclick=()=>{stats133Tab=n;statsMetric='전체';statsStart='';statsEnd='';stats133Render();};$('stats133Tabs').append(b);}
+
+// v137: production folder import. Actual write only after administrator confirmation.
+const mega137Specs=[['daily',megaRawBase,'통합현황 외 운영실적',['daily']],['mdm','2.MDM_원격','MDM 원격',['mdm']],['refundstatus','3.환불현황','환불 현황',['refundDaily']],['consulttype','4.상담유형_학년추가','상담유형·학년',['consultTypes','consultPeriods']],['performance','일일현황_업로드_샘플','일일현황',['performanceDaily']],['community','커뮤니티_동향_업로드_샘플','커뮤니티 동향',['communityTrends']],['passproduct','패스상품_일정','패스상품 일정',['passProductSchedules']],['academic','학사_입시일정','학사·입시 일정',['academicSchedules']]];
+function mega137Line(root,label,message){const p=document.createElement('p');p.style.margin='5px 0';p.textContent=label+' · '+message;root.append(p);return p;}
+let mega137Messages=[];
+function mega137Notify(message){if(mega137BulkMode)mega137Messages.push(String(message));else alert(message);}
+function mega137Match(f,base){const n=f.name.normalize('NFC').toLowerCase(),b=base.normalize('NFC').toLowerCase();return n===b+'.xlsx'||n===b+'.xls';}
+function mega137Signature(f,type){return JSON.stringify([f.name.normalize('NFC'),f.lastModified,f.size,type==='daily'?megaRangeKey():'']);}
+function mega137VersionMatch(rec,sig,keys,versions){return !!rec&&rec.sig===sig&&keys.every(k=>typeof versions[k]==='string'&&!!versions[k]&&rec.versions?.[k]===versions[k]);}
+function mega137RecordKey(uid){return 'mega-prod-file-import-v137:'+uid;}
+function mega137ReadRecords(uid){try{const a=JSON.parse(localStorage.getItem(mega137RecordKey(uid))||'{}');return a&&typeof a==='object'&&!Array.isArray(a)?a:{};}catch(_){return {};}}
+function mega137SaveRecords(uid,records){try{localStorage.setItem(mega137RecordKey(uid),JSON.stringify(records));}catch(_){}}
+function mega137Rows(type){return ({daily,mdm:mdmData,refundstatus:refundDaily,consulttype:[...consultTypeData,...consultPeriodData],performance:performanceDailyRows,community:communityRows,passproduct:passProductScheduleData,academic:academicScheduleData})[type]||[];}
+async function mega137ReadMeta(){const snap=await getDocFromServer(dashboardMetaRef());const data=snap.data()||{};DASH_REMOTE_META=data;return data.versions||{};}
+async function mega137DailyCommit(uid,gen,file){
+ await megaPreviewFile(file,uid,gen);const plan=megaPending;if(!plan)throw Error('변경 200일 초과 또는 검증 실패: 기간 직접 지정 후 나누어 등록하세요.');
+ const changes=plan.items.filter(x=>x.diff.length),issues=plan.issues||[];
+ if(changes.length){assertDataOperationContinue('daily','upload','write',changes.length+1);const version=dashboardNewVersion();
+ await runTransaction(firestore,async tx=>{if(megaAuth()!==uid||gen!==megaGeneration)throw Error('로그인 또는 선택 변경');const ref=dashboardMetaRef(),meta=await tx.get(ref),current=await Promise.all(changes.map(x=>tx.get(doc(firestore,'daily',x.id))));current.forEach((snap,i)=>{const x=changes[i],v=snap.exists()?snap.data():null;if((!!v)!==!!x.old||(v&&!syncRowsEqual(v,x.old)))throw Error(x.r.date+' 다른 사용자 변경 감지: 재실행 필요');});changes.forEach(x=>tx.set(doc(firestore,'daily',x.id),x.r,{merge:true}));tx.set(ref,{kind:'dashboardCacheMeta',versions:{...(meta.data()?.versions||{}),daily:version},updatedAt:new Date().toISOString(),updatedBy:currentUser?.email||''},{merge:true});});
+ addEstimatedUsage('write',changes.length+1);await dashboardCacheDelete('daily');await dashboardLoadCachedCollections();}
+ megaPending=null;$('megaDailySave').disabled=true;$('megaDailyRows').replaceChildren();$('megaDailyDetails').textContent='';$('megaDailyStatus').textContent='일일실적 '+changes.length+'일 반영 · 기존 날짜 삭제 없음'+(issues.length?' · 오류 제외 '+issues.length+'일':'');
+ return {count:changes.length,issues:issues.length};
+}
+async function mega137RunCore(file,type){
+ if(type==='community'||type==='performance'){
+ const id=type==='community'?'communityUploadStatus':'performanceDailyStatus';$(id).textContent='';await(type==='community'?communityUpload(file,true):performanceDailyUpload(file,true));if(!$(id).textContent.startsWith('등록 완료'))throw Error($(id).textContent||'등록 결과 확인 필요');return;
+ }
+ ACTIVE_DATA_STATUS_TYPE=type;DATA_OP_CANCEL_FLAGS[type]=false;DATA_OP_STARTED_AT[type]=Date.now();DATA_OP_HEARTBEAT[type]=Date.now();DATA_STATUS_PROGRESS_BUCKET[type]=-1;
+ try{assertDataOperationContinue(type,'upload','write',1);await writeDataStatus(type,{status:'uploading',lastAction:'upload',uploadStartedAt:dataStatusNow(),fileName:file.name,error:'',progressPct:0,progressMessage:'통합실적 파일 등록 중'});await uploadCore(file,type);if(!mega137Rows(type).length)throw Error('인식 데이터 없음');const sm=statusLocalSummary(type);await writeDataStatus(type,{status:'completed',lastAction:'upload',lastUploadAt:dataStatusNow(),uploadFinishedAt:dataStatusNow(),rowCount:sm.rowCount,minDate:sm.minDate,maxDate:sm.maxDate,error:'',progressPct:100,progressMessage:'업로드 완료',heartbeatAt:dataStatusNow()});}
+ catch(e){await writeDataStatus(type,{status:'error',lastAction:'upload',error:String(e.message||e),progressMessage:'등록 실패 · '+String(e.message||e),heartbeatAt:dataStatusNow()});throw e;}
+ finally{clearDataOperationState(type);ACTIVE_DATA_STATUS_TYPE='';}
+}
+async function mega137LoadFolder(force=false){
+ if(megaImportBusy||ACTIVE_DATA_STATUS_TYPE||stat136Busy)return;
+ megaInvalidate();megaImportBusy=true;const root=$('mega137Results');root.replaceChildren();const controls=['megaFolderPick','megaFolderLoad','mega137Force','megaDailyFile','megaDailyPreview','megaRangeManual','megaRawStart','megaRawEnd'];const savedControls=controls.map(id=>[$(id),$(id).disabled]);savedControls.forEach(([e])=>e.disabled=true);
+ try{const uid=megaAuth(),gen=megaGeneration,h=megaFolderUid===uid&&megaFolder?megaFolder:await megaFolderStore(uid);if(!h)throw Error('최초 1회 원본 폴더 지정이 필요합니다.');if(await h.queryPermission({mode:'read'})!=='granted'&&await h.requestPermission({mode:'read'})!=='granted')throw Error('폴더 읽기 권한 없음');if(megaAuth()!==uid||gen!==megaGeneration)throw Error('선택 변경');megaFolder=h;megaFolderUid=uid;$('megaFolderStatus').textContent='지정 폴더: '+h.name;
+ const files=[];for await(const entry of h.values())if(entry.kind==='file'&&!entry.name.startsWith('~$')&&/\.xlsx?$/i.test(entry.name))files.push(await entry.getFile());
+ const previousLatest=daily.at(-1)?.date||'';let versions=await mega137ReadMeta();const records=mega137ReadRecords(uid),plans=[];
+ for(const [type,base,label,keys] of mega137Specs){const matches=files.filter(f=>type==='daily'?megaMatchRawName(f.name):mega137Match(f,base)).sort((a,b)=>b.lastModified-a.lastModified||a.name.localeCompare(b.name));if(!matches.length){mega137Line(root,label,'파일 없음 · 기존값 유지');continue;}const f=matches[0],sig=mega137Signature(f,type);if(matches.length>1)mega137Line(root,label,'최신 수정 파일 선택: '+f.name);if(!force&&mega137VersionMatch(records[type],sig,keys,versions)){mega137Line(root,label,'변경 없음 · 처리 생략').style.color='#64748b';continue;}plans.push({type,label,keys,f,sig});}
+ if(plans.length){if(!confirm('운영 Firebase 실제 저장입니다. 변경 대상 '+plans.length+'개 파일:\n'+plans.map(p=>p.label+' · '+p.f.name).join('\n')+'\n\n일일실적 오류 날짜 및 원본에 없는 기존 일일실적은 보존합니다. 상담유형 특정기간은 기존 최신 기간 교체 규칙을 유지합니다. 등록하시겠습니까?')){mega137Line(root,'전체','저장 취소 · 원본 분석만 준비');await stats133Folder(files,force,root);return;}
+ // Refresh metadata-backed collections before using existing parsers. Never import against an offline cache.
+ const loaded=await dashboardLoadCachedCollections();if(loaded?.source==='cache-offline')throw Error('Firestore 연결 확인 필요 · 저장 중단');await mega137ReadMeta();
+ }
+ let ok=0,partial=0,failed=0;mega137BulkMode=true;
+ try{for(const p of plans){if(megaAuth()!==uid||gen!==megaGeneration)throw Error('로그인 또는 선택 변경');const line=mega137Line(root,p.label,'읽는 중…');delete records[p.type];mega137SaveRecords(uid,records);mega137Messages=[];try{let issues=0;if(p.type==='daily'){const r=await mega137DailyCommit(uid,gen,p.f);issues=r.issues;line.textContent=p.label+' · '+r.count+'일 반영'+(issues?' · 오류 제외 '+issues+'일':'');}else{await mega137RunCore(p.f,p.type);if(p.type==='consulttype'){renderConsultType();renderConsultGradePage();}line.textContent=p.label+' · 반영 완료';if(['academic','passproduct'].includes(p.type))line.textContent+=' (AI 참고자료 전용)';}
+ if(megaAuth()!==uid||gen!==megaGeneration)throw Error('로그인 또는 선택 변경');const ownVersions={...(DASH_REMOTE_META?.versions||{})};versions=await mega137ReadMeta();if(issues){partial++;line.style.color='#b45309';}else{ok++;line.style.color='#166534';if(p.keys.every(k=>typeof versions[k]==='string'&&versions[k]&&versions[k]===ownVersions[k])){records[p.type]={sig:p.sig,versions:Object.fromEntries(p.keys.map(k=>[k,versions[k]])),savedAt:new Date().toISOString()};mega137SaveRecords(uid,records);}}
+ }catch(e){failed++;line.textContent=p.label+' · 확인 필요: '+e.message+' (일부 저장됐을 수 있으므로 재조회 후 확인)';line.style.color='#b45309';if(e?.code==='DATA_QUOTA_GUARD'||e?.code==='DATA_OPERATION_CANCELED')break;}}}finally{mega137BulkMode=false;}
+ await stats133Folder(files,force,root);if(daily.length&&daily.at(-1)?.date!==previousLatest)setDefaultRecent7Days();updateStatus();await applyFilter();renderRaw();if(currentRole==='admin')await renderDataStatusMonitor();mega137Line(root,'전체','완료 '+ok+'개 · 부분 반영 '+partial+'개 · 오류 '+failed+'개'+(plans.length>ok+partial+failed?' · 미처리 '+(plans.length-ok-partial-failed)+'개':'')+(!plans.length?' · 변경 파일 없음':''));if(daily.length)document.querySelector('.menu button[data-target="overview"]')?.click();
+ }catch(e){mega137Line(root,'전체','확인 필요: '+e.message).style.color='#b45309';}finally{mega137BulkMode=false;megaImportBusy=false;savedControls.forEach(([e,v])=>e.disabled=v);for(const id of ['megaRawStart','megaRawEnd'])$(id).disabled=!$('megaRangeManual').checked;$('megaDailyStatus').textContent='전체 불러오기 결과를 확인하세요.';}
+}
+$('megaFolderLoad').onclick=()=>mega137LoadFolder(false);$('mega137Force').onclick=()=>mega137LoadFolder(true);
+// Preserve folder permission handle, clear only file fingerprints when changing source folder.
+const mega137Pick=$('megaFolderPick').onclick;$('megaFolderPick').onclick=async()=>{if(megaImportBusy)return;const before=megaFolder;await mega137Pick();if(megaFolder&&megaFolder!==before){try{localStorage.removeItem(mega137RecordKey(megaAuth()));}catch(_){}stats133Raw=null;stats133Sig='';stats133Fresh();}};
+// Manual raw file preview can also prepare statistics, while retaining its separate save confirmation.
+const mega137Preview=$('megaDailyPreview').onclick;$('megaDailyPreview').onclick=async()=>{if(megaImportBusy)return;const f=$('megaDailyFile').files[0];await mega137Preview();if(f&&megaMatchRawName(f.name)&&currentRole==='admin'){const root=$('mega137Results');root.replaceChildren();await stats133Folder([f],false,root);}};
+const mega137Year=Number(megaKoreaToday().slice(0,4));for(const id of ['megaRawStart','megaRawEnd']){$(id).min=(mega137Year-1)+'-01-01';$(id).max=mega137Year+'-12-31';}
+// Clear all local source/analysis state on account change; saved history is account scoped.
+let mega137LastUid='';onAuthStateChanged(auth,u=>{const uid=u?.uid||'';if(uid!==mega137LastUid){mega137LastUid=uid;stats133Raw=null;stats133Data=null;stats133Sig='';v162Actual=[];v162Template=null;v162SourceKey='';v162History=[];v162Store='';v162Draft=null;$('stats133Chart').replaceChildren();$('stats133Table').replaceChildren();$('stats133Meta').textContent='';$('mega137Results').replaceChildren();stats133Fresh();}});
+document.querySelector('.menu button[data-target="stats133"]')?.addEventListener('click',()=>{if(currentRole==='admin'){mega137LoadHistory();stats133Fresh();stats133Render();}});
+
 /* 좌측 메뉴 이동은 아래 독립 스크립트에서 처리 */
 
 /* 초기 데이터 로드는 Firebase 로그인 및 권한 확인 후 onAuthStateChanged에서 실행합니다. */
@@ -12934,7 +13233,10 @@ const v140OldInvalidate=vocInvalidate;vocInvalidate=function(){v140OldInvalidate
   const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const docId=()=>`${$c('cmrYear')?.value||''}-${String($c('cmrMonth')?.value||'').padStart(2,'0')}`;
   const key=()=>`${storagePrefix}${docId()}`;
-  const updateTitle=()=>{if($c('cmrReportTitle')) $c('cmrReportTitle').textContent=`(${$c('cmrYear').value}년 ${Number($c('cmrMonth').value)}월) 커뮤니티 모니터링 월간 보고`;};
+  const updateTitle=()=>{const m=Number($c('cmrMonth').value);if($c('cmrReportTitle')) $c('cmrReportTitle').textContent=`(${$c('cmrYear').value}년 ${m}월) 커뮤니티 모니터링 월간 보고`;
+    const note=document.querySelector('#community [data-table="observe"]')?.closest('.cmr-section')?.querySelector('.cmr-muted');if(note)note.textContent=`(반복 기준은 충족했으나 ${m}월에는 수집되지 않음)`;
+    if($c('cmrConclusion'))$c('cmrConclusion').placeholder=`예) 가. ${m}월 기준 예의주시 사항\n나. ${m}월 주요 특이 동향`;
+  };
   const blankRow=()=>({type:'',issue:'',item:'',content:''});
   const blankWatchRow=()=>({type:'',issue:'',repeatContent:'',reasonContent:''});
   const norm=s=>String(s??'').trim();
@@ -12996,7 +13298,7 @@ const v140OldInvalidate=vocInvalidate;vocInvalidate=function(){v140OldInvalidate
     }));
   }
   function syncExcelPreviewFromDom(){
-    if(!currentExcelPreview)return;
+    if(!currentExcelPreview||window.__dashboardRole!=='admin'||!excelEditMode)return;
     $c('cmrExcelWebsheet')?.querySelectorAll('td[data-r][data-c]').forEach(td=>{
       const r=Number(td.dataset.r),c=Number(td.dataset.c);
       if(!Number.isInteger(r)||!Number.isInteger(c))return;
@@ -13131,11 +13433,11 @@ const v140OldInvalidate=vocInvalidate;vocInvalidate=function(){v140OldInvalidate
     excelEditMode=false;
     if($c('cmrViewExcelBtn')) $c('cmrViewExcelBtn').disabled=!currentExcelPreview;
     if($c('cmrEditViewBtn')) $c('cmrEditViewBtn').disabled=!currentExcelPreview;
-    if(currentExcelPreview) renderExcelPreview(currentExcelPreview);
-    $c('cmrPurpose').value=data?.purpose??'커뮤니티에서 반복 수집되는 내용 중 브랜드·강사·상품 관점에서 예외주시할 사항과 그 이유, 추가로 확인할 사항을 정리함.';
+    if(currentExcelPreview) renderExcelPreview(currentExcelPreview);else if($c('cmrExcelWebsheet'))$c('cmrExcelWebsheet').replaceChildren();
+    $c('cmrPurpose').value=data?.purpose??'커뮤니티에서 반복 수집되는 내용 중 브랜드·강사·상품 관점에서 예의주시할 사항과 그 이유, 추가로 확인할 사항을 정리함.';
     $c('cmrOwner').value=data?.owner??'학습지원팀'; $c('cmrConclusion').value=data?.conclusion??''; $c('cmrSeasonPattern').value=data?.seasonPattern??'';
     Object.keys(tableMap).forEach(t=>{const body=$c(tableMap[t]); if(!body)return; body.innerHTML=''; const rows=data?.tables?.[t];
-      if(Array.isArray(rows)&&rows.length) rows.forEach(r=>addRow(t,r)); else for(let i=0;i<defaultRows[t];i++) addRow(t);});
+      if(Array.isArray(rows)&&rows.length) rows.forEach(r=>addRow(t,r)); else if(window.__dashboardRole==='admin')for(let i=0;i<defaultRows[t];i++)addRow(t);else body.innerHTML='<tr><td colspan="5" style="padding:12px;text-align:center;color:#718096">등록된 내용 없음</td></tr>';});
     updateTitle();
     setCommunityMode(currentExcelPreview?'excel':'edit');
     applyCommunityRole();
@@ -13143,45 +13445,50 @@ const v140OldInvalidate=vocInvalidate;vocInvalidate=function(){v140OldInvalidate
   function applyCommunityRole(){
     const admin=window.__dashboardRole==='admin';
     if(!admin) excelEditMode=false;
-    $c('cmrSheet')?.querySelectorAll('input,textarea').forEach(el=>el.readOnly=!admin);
-    $c('cmrSheet')?.querySelectorAll('select,button').forEach(el=>el.disabled=!admin);
+    $c('cmrSheet')?.querySelectorAll('input,textarea').forEach(el=>el.readOnly=!admin||communityLoading||communitySaving);
+    $c('cmrSheet')?.querySelectorAll('select,button').forEach(el=>el.disabled=!admin||communityLoading||communitySaving);
     ['cmrExcelInput','cmrExcelBtn','cmrSaveBtn','cmrClearBtn'].forEach(id=>{if($c(id))$c(id).disabled=!admin;});
     if($c('cmrEditViewBtn'))$c('cmrEditViewBtn').disabled=!admin||!currentExcelPreview;
+    if(communityLoading||communitySaving){$c('cmrSaveBtn').disabled=true;$c('cmrExcelBtn').disabled=true;$c('cmrEditViewBtn').disabled=true;$c('cmrClearBtn').disabled=true;}
     if(!admin){$c('cmrExcelPreview')?.classList.remove('cmr-editing');$c('cmrExcelWebsheet')?.querySelectorAll('[contenteditable]').forEach(el=>el.contentEditable='false');}
     const sub=document.querySelector('#community .cmr-toolbar-sub');if(sub)sub.textContent=admin?'원본 월간보고 Excel 업로드 및 웹 보고서 편집·저장':'관리자가 저장한 월간보고를 조회합니다. (읽기 전용)';
   }
-  window.communityApplyRole=applyCommunityRole;
-  let communityLoadSeq=0;
-  window.communityResetRole=()=>{communityLoadSeq++;apply(null);applyCommunityRole();};
-  function status(msg,cls=''){const e=$c('cmrSaveStatus'); if(!e)return; e.textContent=msg; e.className=cls;}
+  window.communityApplyRole=()=>{applyCommunityRole();if(document.getElementById('community')?.classList.contains('active'))load(true);};
+  let communityLoadSeq=0,communityLoading=false,communitySaving=false;
+  window.communityResetRole=()=>{communityLoadSeq++;communityLoading=false;communitySaving=false;apply(null);applyCommunityRole();status("로그인 후 보고서를 조회합니다.");};
+  function status(msg,cls=''){const e=$c('cmrSaveStatus'); if(!e)return; e.textContent=msg; e.className='cmr-status '+cls;}
   function saveLocal(data=collect()){if(window.__dashboardRole!=="admin")throw Error("관리자 권한이 필요합니다.");localStorage.setItem(key(),JSON.stringify(data)); return data;}
   async function save(){
-    if(window.__dashboardRole!=="admin")return;
+    if(window.__dashboardRole!=="admin"||communityLoading||communitySaving)return;
+    const id=docId(),data=collect();communitySaving=true;applyCommunityRole();
+    let localOk=false;try{saveLocal(data);localOk=true;}catch(e){}
+    status(`${id} 보고서를 Firebase에 저장하는 중입니다…`);
     try{
-      const data=saveLocal();
-      if(window.communityReportCloud?.save){
-        try{await window.communityReportCloud.save(docId(),data);status(`${$c('cmrYear').value}년 ${Number($c('cmrMonth').value)}월 보고서를 브라우저 + Firebase에 저장했습니다.`,'saved');}
-        catch(e){status(`브라우저에는 저장됨 · Firebase 저장 실패: ${e.message||e}`,'warn');}
-      }else status('브라우저에 저장했습니다. Firebase 연결은 사용할 수 없습니다.','saved');
-    }catch(e){status('저장에 실패했습니다. 브라우저 저장공간을 확인해 주세요.','warn');}
+      if(!window.communityReportCloud?.save)throw new Error('Firebase 연결을 사용할 수 없습니다.');
+      await window.communityReportCloud.save(id,data);
+      if(docId()===id&&window.__dashboardRole==='admin')status(`${id} 보고서 Firebase 저장 완료 · 일반 계정 조회 가능`,'saved');
+    }catch(e){if(docId()===id)status(`${localOk?'브라우저 임시 저장 완료 · ':''}Firebase 저장 실패: ${e.message||e}`,'warn');}
+    finally{communitySaving=false;applyCommunityRole();}
   }
   async function load(showStatus=true){
-    updateTitle(); let cloud=null; const seq=++communityLoadSeq;const requested=docId();const role=window.__dashboardRole;
-    if(!role){apply(null);return;}
-    let cloudFailed=false;
-    if(window.communityReportCloud?.load){try{cloud=await window.communityReportCloud.load(requested);}catch(e){cloudFailed=true;}}
+    const seq=++communityLoadSeq,requested=docId(),role=window.__dashboardRole;
+    communityLoading=true;apply(null);status(`${requested} 보고서 조회 중…`);
+    let cloud=null,cloudFailed=false,local=null;
+    if(role){try{if(!window.communityReportCloud?.load)throw Error('연결 준비 중');cloud=await window.communityReportCloud.load(requested);}catch(e){cloudFailed=true;}}
     if(seq!==communityLoadSeq||requested!==docId()||role!==window.__dashboardRole)return;
-    if(role!=='admin'){apply(cloud);status(cloud?'Firebase 저장본 · 읽기 전용':cloudFailed?'보고서 조회 실패 · 연결 및 권한 확인':'저장된 보고서가 없습니다.');return;}
-    if(cloud){apply(cloud); try{saveLocal(cloud);}catch(e){} if(showStatus)status('Firebase 저장본을 불러왔습니다.','saved'); return;}
-    try{const raw=localStorage.getItem(key()); if(raw){apply(JSON.parse(raw)); if(showStatus)status('브라우저 저장본을 불러왔습니다.','saved');}
-      else{apply(null); if(showStatus)status('저장된 보고서가 없어 새 양식을 열었습니다.','');}}
-    catch(e){apply(null);status('저장본을 읽는 중 오류가 발생했습니다.','warn');}
+    communityLoading=false;
+    if(role==='admin')try{local=JSON.parse(localStorage.getItem(storagePrefix+requested)||'null');}catch(e){}
+    if(role==='admin'&&local&&(!cloud||String(local.updatedAt||'')>String(cloud.updatedAt||''))){
+      apply(local);status(`${requested} 브라우저 임시 작성본 · ${cloudFailed?'Firebase 조회 실패 · ':''}저장 버튼으로 게시하세요.`,'warn');
+    }else if(cloud){apply(cloud);status(`${requested} Firebase 저장본${role==='admin'?'':' · 읽기 전용'}`,'saved');}
+    else{apply(null);status(cloudFailed?'보고서 조회 실패 · 연결 및 권한 확인':role==='admin'?`${requested} 저장된 보고서 없음 · 새 기본 양식`:`${requested} 저장된 보고서가 없습니다. (읽기 전용)`,cloudFailed?'warn':'');}
+    applyCommunityRole();
   }
   function initSelectors(){
-    const y=$c('cmrYear'),m=$c('cmrMonth'); if(!y||!m)return; const now=new Date(); const currentYear=Math.max(2026,now.getFullYear());
+    const y=$c('cmrYear'),m=$c('cmrMonth'); if(!y||!m)return; const now=new Date(); const reportMonth=new Date(now.getFullYear(),now.getMonth()-1,1);const currentYear=Math.max(2026,now.getFullYear());
     y.innerHTML=''; for(let yy=2025;yy<=currentYear+2;yy++) y.insertAdjacentHTML('beforeend',`<option value="${yy}">${yy}년</option>`);
     m.innerHTML=''; for(let mm=1;mm<=12;mm++) m.insertAdjacentHTML('beforeend',`<option value="${mm}">${mm}월</option>`);
-    y.value=String(currentYear); m.value=String(now.getMonth()+1); if(currentYear===2026)m.value='11';
+    y.value=String(reportMonth.getFullYear()); m.value=String(reportMonth.getMonth()+1);
   }
 
   function parseReportSheet(ws){
@@ -13220,9 +13527,9 @@ const v140OldInvalidate=vocInvalidate;vocInvalidate=function(){v140OldInvalidate
         if(month>=1&&month<=12)$c('cmrMonth').value=String(month);
         const model=serializeReportSheet(ws,file.name,originalName);
         const data={year:String(year),month:String(month),excelPreview:model,updatedAt:new Date().toISOString(),source:'original-excel'};
-        apply(data); saveLocal(data);
+        apply(data); try{saveLocal(data);}catch(e){console.warn("Community draft save failed",e);}
         if(window.communityReportCloud?.save){
-          try{await window.communityReportCloud.save(docId(),data);status(`${file.name} 원본 업로드 완료 · 웹 보고서 변환 + Firebase 저장 완료`,'saved');}
+          try{await window.communityReportCloud.save(`${data.year}-${String(data.month).padStart(2,"0")}`,data);status(`${file.name} 원본 업로드 완료 · 웹 보고서 변환 + Firebase 저장 완료`,'saved');}
           catch(e){status(`${file.name} 원본 업로드 완료 · 웹 보고서 변환 + 브라우저 저장됨 · Firebase 저장 실패: ${e.message||e}`,'warn');}
         }else status(`${file.name} 원본 업로드 완료 · 웹 보고서로 변환해 브라우저에 저장했습니다.`,'saved');
         return;
@@ -13235,8 +13542,8 @@ const v140OldInvalidate=vocInvalidate;vocInvalidate=function(){v140OldInvalidate
       if(year>=2025){if(![...$c('cmrYear').options].some(o=>Number(o.value)===year))$c('cmrYear').insertAdjacentHTML('beforeend',`<option value="${year}">${year}년</option>`);$c('cmrYear').value=String(year);}
       if(month>=1&&month<=12)$c('cmrMonth').value=String(month);
       const data={year:String(year),month:String(month),purpose:norm(meta.purpose)||$c('cmrPurpose').value,owner:norm(meta.owner)||'학습지원팀',conclusion:String(meta.conclusion||''),seasonPattern:String(meta.seasonPattern||''),tables,updatedAt:new Date().toISOString(),source:'excel'};
-      apply(data); saveLocal(data);
-      if(window.communityReportCloud?.save){try{await window.communityReportCloud.save(docId(),data);status(`${file.name} 업로드 완료 · ${year}년 ${month}월 보고서를 Firebase에 저장했습니다.`,'saved');}catch(e){status(`${file.name} 업로드 완료 · 브라우저 저장됨 · Firebase 저장 실패: ${e.message||e}`,'warn');}}
+      apply(data); try{saveLocal(data);}catch(e){console.warn("Community draft save failed",e);}
+      if(window.communityReportCloud?.save){try{await window.communityReportCloud.save(`${data.year}-${String(data.month).padStart(2,"0")}`,data);status(`${file.name} 업로드 완료 · ${year}년 ${month}월 보고서를 Firebase에 저장했습니다.`,'saved');}catch(e){status(`${file.name} 업로드 완료 · 브라우저 저장됨 · Firebase 저장 실패: ${e.message||e}`,'warn');}}
       else status(`${file.name} 업로드 완료 · 브라우저에 저장했습니다.`,'saved');
     }catch(e){console.error(e);status(`Excel 업로드 실패: ${e.message||e}`,'warn');alert('Excel 파일을 읽지 못했습니다. 원본 월간보고 또는 샘플 양식을 확인해 주세요.');}
     finally{$c('cmrExcelInput').value='';}
@@ -13267,10 +13574,12 @@ const v140OldInvalidate=vocInvalidate;vocInvalidate=function(){v140OldInvalidate
     $c('cmrViewExcelBtn')?.addEventListener('click',()=>{if(currentExcelPreview){syncExcelPreviewFromDom();excelEditMode=false;renderExcelPreview(currentExcelPreview);setCommunityMode('excel');}});
     $c('cmrEditViewBtn')?.addEventListener('click',()=>{if(window.__dashboardRole==='admin'&&currentExcelPreview){syncExcelPreviewFromDom();setExcelEditMode(!excelEditMode);}});
     $c('cmrSaveBtn')?.addEventListener('click',save); $c('cmrPrintBtn')?.addEventListener('click',()=>window.print());
-    $c('cmrClearBtn')?.addEventListener('click',async()=>{if(window.__dashboardRole!=='admin')return;if(confirm('현재 연도·월의 작성 내용을 비울까요? 저장된 내용도 삭제됩니다.')){localStorage.removeItem(key()); try{await window.communityReportCloud?.remove?.(docId());}catch(e){} apply(null);status('현재 월 내용을 비웠습니다.','warn');}});
+    $c('cmrClearBtn')?.addEventListener('click',async()=>{if(window.__dashboardRole!=='admin')return;if(confirm('현재 연도·월의 작성 내용을 비울까요? 저장된 내용도 삭제됩니다.')){const id=docId();try{if(!window.communityReportCloud?.remove)throw Error('Firebase 연결 없음');await window.communityReportCloud.remove(id);localStorage.removeItem(storagePrefix+id);if(docId()===id){apply(null);status('현재 월 저장본 삭제 완료 · 새 기본 양식','saved');}}catch(e){status('삭제 실패: '+(e.message||e),'warn');}}});
     $c('cmrYear')?.addEventListener('change',()=>load(false)); $c('cmrMonth')?.addEventListener('change',()=>load(false));
-    let timer=null; $c('cmrSheet')?.addEventListener('input',()=>{if(window.__dashboardRole!=='admin')return;clearTimeout(timer);timer=setTimeout(()=>{if(window.__dashboardRole!=='admin')return;try{saveLocal();status('브라우저 자동 저장됨','saved');}catch(e){}},700);});
-    $c('cmrExcelWebsheet')?.addEventListener('input',()=>{if(window.__dashboardRole!=='admin'||!excelEditMode)return;clearTimeout(timer);timer=setTimeout(()=>{if(window.__dashboardRole!=='admin')return;try{syncExcelPreviewFromDom();saveLocal();status('웹 편집 내용 브라우저 자동 저장됨','saved');}catch(e){}},700);});
+    const draft=()=>{if(window.__dashboardRole!=='admin'||communityLoading||communitySaving)return;try{saveLocal();status('브라우저 임시 저장됨 · Firebase 게시 전','warn');}catch(e){status('브라우저 임시 저장 실패 · 저장 버튼을 이용하세요.','warn');}};
+    $c('cmrSheet')?.addEventListener('input',draft);
+    $c('cmrSheet')?.addEventListener('change',draft);
+    $c('cmrExcelWebsheet')?.addEventListener('input',()=>{if(excelEditMode)draft();});
   }
   function init(){if(!$c('cmrSheet'))return;initSelectors();bind();applyCommunityRole();load(false);updateTitle();}
   window.communityOpen=function(){if(!$c('cmrSheet'))return;applyCommunityRole();load(true);};
