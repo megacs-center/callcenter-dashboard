@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- v137.9 MEGA CS DATA CENTER · 운영 통합본 -->
+<!-- v137.12 MEGA CS DATA CENTER · 운영 통합본 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -3273,7 +3273,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 <style>
 /* v113: 데이터 상태 + 업로드 통합 관리 */
 .integrated-data-manager{overflow:visible}
-/* v137.9: 통합실적 등록으로 대체된 기존 개별 등록 UI 숨김. DOM은 기존 이벤트 호환용으로 유지. */
+/* v137.12: 통합실적 등록으로 대체된 기존 개별 등록 UI 숨김. DOM은 기존 이벤트 호환용으로 유지. */
 #dataStatusMonitor, .uploadgrid.integrated-uploadgrid { display:none !important; }
 .integrated-data-manager .data-status-monitor-head{border-bottom:0}
 .integrated-data-manager #dataStatusGrid{display:none !important;padding:0 !important}
@@ -4707,7 +4707,7 @@ body:not(.dashboard-admin) #cmrSheet :is(input,textarea,select){background:trans
   </div>
 
   <div id="adminPanel" class="hidden">
-<div class="card adminbox"><h3>MEGA CS DATA CENTER · 통합실적 등록</h3><p class="sub">주간지표 폴더의 8개 Excel 자동 인식 · 변경 파일만 등록 · 기존 일일실적 보존 · 오류 날짜 제외. 실제 저장 전 확인합니다.</p><button type="button" class="btn secondary" id="megaFolderPick">원본 폴더 지정</button> <button type="button" class="btn primary" id="megaFolderLoad">전체 불러오기</button> <button type="button" class="btn secondary" id="mega137Force">강제 전체 불러오기</button> <span id="megaFolderStatus" class="sub">폴더 최초 지정 필요 (PC·브라우저별)</span><div id="mega137Results" role="status" aria-live="polite"></div><details><summary>기간 지정 (선택) / 파일 직접 선택</summary><p><label><input type="checkbox" id="megaRangeManual"> 기간 직접 지정</label> <label>시작일 <input type="date" id="megaRawStart" min="2025-01-01" max="2026-12-31" disabled></label> <label>종료일 <input type="date" id="megaRawEnd" min="2025-01-01" max="2026-12-31" disabled></label></p><input type="file" id="megaDailyFile" accept=".xlsx"><button type="button" class="btn secondary" id="megaDailyPreview">검증 및 변경 확인</button></details> <button type="button" class="btn primary" id="megaDailySave" disabled>검토 후 등록</button><p id="megaDailyStatus" role="status">파일을 선택하세요.</p><details><summary>일일실적 변경 지표 상세 (선택)</summary><div class="tableWrap"><table><thead><tr><th>일자</th><th>구분</th><th>총문의량 (기존→신규)</th><th>전화인입 (기존→신규)</th><th>변경 항목 수</th></tr></thead><tbody id="megaDailyRows"></tbody></table></div><pre id="megaDailyDetails" style="white-space:pre-wrap;max-height:280px;overflow:auto"></pre></details><details id="megaDailyIssueBox" hidden open><summary style="color:#b45309;font-weight:600">제외된 날짜 및 검증 오류 (저장하지 않음)</summary><pre id="megaDailyIssues" style="white-space:pre-wrap;max-height:280px;overflow:auto;color:#b45309"></pre></details></div>
+<div class="card adminbox"><h3>MEGA CS DATA CENTER · 통합실적 등록</h3><p class="sub">주간지표 폴더의 8개 Excel 자동 인식 · 한국 달력 자동 적용(2025~2027 확정 기준, 2028~2050 예상; 임시공휴일 별도 갱신) · 변경 파일만 등록 · 기존 일일실적 보존 · 오류 날짜 제외. 실제 저장 전 확인합니다.</p><button type="button" class="btn secondary" id="megaFolderPick">원본 폴더 지정</button> <button type="button" class="btn primary" id="megaFolderLoad">전체 불러오기</button> <button type="button" class="btn secondary" id="mega137Force">강제 전체 불러오기</button> <span id="megaFolderStatus" class="sub">폴더 최초 지정 필요 (PC·브라우저별)</span><div id="mega137Results" role="status" aria-live="polite"></div><details><summary>기간 지정 (선택) / 파일 직접 선택</summary><p><label><input type="checkbox" id="megaRangeManual"> 기간 직접 지정</label> <label>시작일 <input type="date" id="megaRawStart" min="2025-01-01" max="2026-12-31" disabled></label> <label>종료일 <input type="date" id="megaRawEnd" min="2025-01-01" max="2026-12-31" disabled></label></p><input type="file" id="megaDailyFile" accept=".xlsx"><button type="button" class="btn secondary" id="megaDailyPreview">검증 및 변경 확인</button></details> <button type="button" class="btn primary" id="megaDailySave" disabled>검토 후 등록</button><p id="megaDailyStatus" role="status">파일을 선택하세요.</p><details><summary>일일실적 변경 지표 상세 (선택)</summary><div class="tableWrap"><table><thead><tr><th>일자</th><th>구분</th><th>총문의량 (기존→신규)</th><th>전화인입 (기존→신규)</th><th>변경 항목 수</th></tr></thead><tbody id="megaDailyRows"></tbody></table></div><pre id="megaDailyDetails" style="white-space:pre-wrap;max-height:280px;overflow:auto"></pre></details><details id="megaDailyIssueBox" hidden open><summary style="color:#b45309;font-weight:600">제외된 날짜 및 검증 오류 (저장하지 않음)</summary><pre id="megaDailyIssues" style="white-space:pre-wrap;max-height:280px;overflow:auto;color:#b45309"></pre></details></div>
     <div class="card adminbox access-manager">
       <div class="access-manager-head">
         <div>
@@ -5274,7 +5274,7 @@ const $ = id => document.getElementById(id);
 
 const pageVersionParam = window.__pageVersion || (()=>{ try { return sessionStorage.getItem("callcenterPageVersion") || ""; } catch (_) { return ""; } })();
 if (document.getElementById("pageVersion")) {
-  document.getElementById("pageVersion").textContent = "v137.9" + (pageVersionParam ? " · " + pageVersionParam : "");
+  document.getElementById("pageVersion").textContent = "v137.12" + (pageVersionParam ? " · " + pageVersionParam : "");
 }
 const count = v => Math.round(Number(v) || 0);
 const fmt = v => Math.round(Number(v)||0).toLocaleString("ko-KR");
@@ -5860,29 +5860,11 @@ function formatDateLabel(dateStr, dayStr){
 
 // 대한민국 연도별 공휴일/대체공휴일 + 주말 날짜 라벨 강조
 // ※ 날짜 라벨은 MM-DD(요일) 형식이므로, 조회 데이터의 연도를 함께 넘겨 연도별 공휴일을 구분합니다.
-const RED_DATE_MMDD_BY_YEAR = {
-  "2025": new Set([
-    "01-01",
-    "01-27","01-28","01-29","01-30",
-    "03-01","03-03",
-    "05-05","05-06",
-    "06-03","06-06",
-    "08-15",
-    "10-03","10-05","10-06","10-07","10-08","10-09",
-    "12-25"
-  ]),
-  "2026": new Set([
-    "01-01",
-    "02-16","02-17","02-18",
-    "03-01","03-02",
-    "05-05","05-24","05-25",
-    "06-03","06-06",
-    "08-15","08-17",
-    "09-24","09-25","09-26",
-    "10-03","10-05","10-09",
-    "12-25"
-  ])
-};
+// v137.12: common Korean calendar; 2025–2027 historical/published, 2028–2050 projected.
+const KR137Calendar = {"2025-01-01":"신정","2025-01-27":"임시공휴일","2025-01-28":"설날 연휴","2025-01-29":"설날","2025-01-30":"설날 연휴","2025-03-01":"삼일절","2025-03-03":"삼일절 대체공휴일","2025-05-01":"근로자의 날","2025-05-05":"어린이날·부처님오신날","2025-05-06":"어린이날 대체공휴일","2025-06-03":"대통령선거일","2025-06-06":"현충일","2025-08-15":"광복절","2025-10-03":"개천절","2025-10-05":"추석 연휴","2025-10-06":"추석","2025-10-07":"추석 연휴","2025-10-08":"추석 대체공휴일","2025-10-09":"한글날","2025-12-25":"성탄절","2026-01-01":"신정","2026-02-16":"설날 연휴","2026-02-17":"설날","2026-02-18":"설날 연휴","2026-03-01":"삼일절","2026-03-02":"삼일절 대체공휴일","2026-05-01":"노동절","2026-05-05":"어린이날","2026-05-24":"부처님오신날","2026-05-25":"부처님오신날 대체공휴일","2026-06-03":"전국동시지방선거일","2026-06-06":"현충일","2026-07-17":"제헌절","2026-08-15":"광복절","2026-08-17":"광복절 대체공휴일","2026-09-24":"추석 연휴","2026-09-25":"추석","2026-09-26":"추석 연휴","2026-10-03":"개천절","2026-10-05":"개천절 대체공휴일","2026-10-09":"한글날","2026-12-25":"성탄절","2027-01-01":"신정","2027-03-01":"삼일절","2027-05-01":"노동절","2027-05-05":"어린이날","2027-06-06":"현충일","2027-07-17":"제헌절","2027-08-15":"광복절","2027-10-03":"개천절","2027-10-09":"한글날","2027-12-25":"성탄절","2027-05-13":"부처님오신날","2027-02-06":"설날 연휴","2027-02-07":"설날","2027-02-08":"설날 연휴","2027-09-14":"추석 연휴","2027-09-15":"추석","2027-09-16":"추석 연휴","2027-02-09":"설날 대체공휴일","2027-05-03":"노동절 대체공휴일","2027-07-19":"제헌절 대체공휴일","2027-08-16":"광복절 대체공휴일","2027-10-04":"개천절 대체공휴일","2027-10-11":"한글날 대체공휴일","2027-12-27":"성탄절 대체공휴일","2028-01-01":"신정","2028-03-01":"삼일절","2028-05-01":"노동절","2028-05-05":"어린이날","2028-06-06":"현충일","2028-07-17":"제헌절","2028-08-15":"광복절","2028-10-03":"추석","2028-10-09":"한글날","2028-12-25":"성탄절","2028-05-02":"부처님오신날","2028-01-26":"설날 연휴","2028-01-27":"설날","2028-01-28":"설날 연휴","2028-10-02":"추석 연휴","2028-10-04":"추석 연휴","2029-01-01":"신정","2029-03-01":"삼일절","2029-05-01":"노동절","2029-05-05":"어린이날","2029-06-06":"현충일","2029-07-17":"제헌절","2029-08-15":"광복절","2029-10-03":"개천절","2029-10-09":"한글날","2029-12-25":"성탄절","2029-05-20":"부처님오신날","2029-02-12":"설날 연휴","2029-02-13":"설날","2029-02-14":"설날 연휴","2029-09-21":"추석 연휴","2029-09-22":"추석","2029-09-23":"추석 연휴","2029-05-07":"어린이날 대체공휴일","2029-05-21":"부처님오신날 대체공휴일","2029-09-24":"추석 대체공휴일","2030-01-01":"신정","2030-03-01":"삼일절","2030-05-01":"노동절","2030-05-05":"어린이날","2030-06-06":"현충일","2030-07-17":"제헌절","2030-08-15":"광복절","2030-10-03":"개천절","2030-10-09":"한글날","2030-12-25":"성탄절","2030-05-09":"부처님오신날","2030-02-02":"설날 연휴","2030-02-03":"설날","2030-02-04":"설날 연휴","2030-09-11":"추석 연휴","2030-09-12":"추석","2030-09-13":"추석 연휴","2030-02-05":"설날 대체공휴일","2030-05-06":"어린이날 대체공휴일","2031-01-01":"신정","2031-03-01":"삼일절","2031-05-01":"노동절","2031-05-05":"어린이날","2031-06-06":"현충일","2031-07-17":"제헌절","2031-08-15":"광복절","2031-10-03":"개천절","2031-10-09":"한글날","2031-12-25":"성탄절","2031-05-28":"부처님오신날","2031-01-22":"설날 연휴","2031-01-23":"설날","2031-01-24":"설날 연휴","2031-09-30":"추석 연휴","2031-10-01":"추석","2031-10-02":"추석 연휴","2031-03-03":"삼일절 대체공휴일","2032-01-01":"신정","2032-03-01":"삼일절","2032-05-01":"노동절","2032-05-05":"어린이날","2032-06-06":"현충일","2032-07-17":"제헌절","2032-08-15":"광복절","2032-10-03":"개천절","2032-10-09":"한글날","2032-12-25":"성탄절","2032-05-16":"부처님오신날","2032-02-10":"설날 연휴","2032-02-11":"설날","2032-02-12":"설날 연휴","2032-09-18":"추석 연휴","2032-09-19":"추석","2032-09-20":"추석 연휴","2032-05-03":"노동절 대체공휴일","2032-05-17":"부처님오신날 대체공휴일","2032-07-19":"제헌절 대체공휴일","2032-08-16":"광복절 대체공휴일","2032-09-21":"추석 대체공휴일","2032-10-04":"개천절 대체공휴일","2032-10-11":"한글날 대체공휴일","2032-12-27":"성탄절 대체공휴일","2033-01-01":"신정","2033-03-01":"삼일절","2033-05-01":"노동절","2033-05-05":"어린이날","2033-06-06":"현충일","2033-07-17":"제헌절","2033-08-15":"광복절","2033-10-03":"개천절","2033-10-09":"한글날","2033-12-25":"성탄절","2033-05-06":"부처님오신날","2033-01-30":"설날 연휴","2033-01-31":"설날","2033-02-01":"설날 연휴","2033-09-07":"추석 연휴","2033-09-08":"추석","2033-09-09":"추석 연휴","2033-02-02":"설날 대체공휴일","2033-05-02":"노동절 대체공휴일","2033-07-18":"제헌절 대체공휴일","2033-10-10":"한글날 대체공휴일","2033-12-26":"성탄절 대체공휴일","2034-01-01":"신정","2034-03-01":"삼일절","2034-05-01":"노동절","2034-05-05":"어린이날","2034-06-06":"현충일","2034-07-17":"제헌절","2034-08-15":"광복절","2034-10-03":"개천절","2034-10-09":"한글날","2034-12-25":"성탄절","2034-05-25":"부처님오신날","2034-02-18":"설날 연휴","2034-02-19":"설날","2034-02-20":"설날 연휴","2034-09-26":"추석 연휴","2034-09-27":"추석","2034-09-28":"추석 연휴","2034-02-21":"설날 대체공휴일","2035-01-01":"신정","2035-03-01":"삼일절","2035-05-01":"노동절","2035-05-05":"어린이날","2035-06-06":"현충일","2035-07-17":"제헌절","2035-08-15":"광복절","2035-10-03":"개천절","2035-10-09":"한글날","2035-12-25":"성탄절","2035-05-15":"부처님오신날","2035-02-07":"설날 연휴","2035-02-08":"설날","2035-02-09":"설날 연휴","2035-09-15":"추석 연휴","2035-09-16":"추석","2035-09-17":"추석 연휴","2035-05-07":"어린이날 대체공휴일","2035-09-18":"추석 대체공휴일","2036-01-01":"신정","2036-03-01":"삼일절","2036-05-01":"노동절","2036-05-05":"어린이날","2036-06-06":"현충일","2036-07-17":"제헌절","2036-08-15":"광복절","2036-10-03":"추석 연휴","2036-10-09":"한글날","2036-12-25":"성탄절","2036-05-03":"부처님오신날","2036-01-27":"설날 연휴","2036-01-28":"설날","2036-01-29":"설날 연휴","2036-10-04":"추석","2036-10-05":"추석 연휴","2036-01-30":"설날 대체공휴일","2036-03-03":"삼일절 대체공휴일","2036-05-06":"부처님오신날 대체공휴일","2036-10-06":"추석 대체공휴일","2037-01-01":"신정","2037-03-01":"삼일절","2037-05-01":"노동절","2037-05-05":"어린이날","2037-06-06":"현충일","2037-07-17":"제헌절","2037-08-15":"광복절","2037-10-03":"개천절","2037-10-09":"한글날","2037-12-25":"성탄절","2037-05-22":"부처님오신날","2037-02-14":"설날 연휴","2037-02-15":"설날","2037-02-16":"설날 연휴","2037-09-23":"추석 연휴","2037-09-24":"추석","2037-09-25":"추석 연휴","2037-02-17":"설날 대체공휴일","2037-03-02":"삼일절 대체공휴일","2037-08-17":"광복절 대체공휴일","2037-10-05":"개천절 대체공휴일","2038-01-01":"신정","2038-03-01":"삼일절","2038-05-01":"노동절","2038-05-05":"어린이날","2038-06-06":"현충일","2038-07-17":"제헌절","2038-08-15":"광복절","2038-10-03":"개천절","2038-10-09":"한글날","2038-12-25":"성탄절","2038-05-11":"부처님오신날","2038-02-03":"설날 연휴","2038-02-04":"설날","2038-02-05":"설날 연휴","2038-09-12":"추석 연휴","2038-09-13":"추석","2038-09-14":"추석 연휴","2038-05-03":"노동절 대체공휴일","2038-07-19":"제헌절 대체공휴일","2038-08-16":"광복절 대체공휴일","2038-09-15":"추석 대체공휴일","2038-10-04":"개천절 대체공휴일","2038-10-11":"한글날 대체공휴일","2038-12-27":"성탄절 대체공휴일","2039-01-01":"신정","2039-03-01":"삼일절","2039-05-01":"노동절","2039-05-05":"어린이날","2039-06-06":"현충일","2039-07-17":"제헌절","2039-08-15":"광복절","2039-10-03":"추석 연휴","2039-10-09":"한글날","2039-12-25":"성탄절","2039-04-30":"부처님오신날","2039-01-23":"설날 연휴","2039-01-24":"설날","2039-01-25":"설날 연휴","2039-10-01":"추석 연휴","2039-10-02":"추석","2039-01-26":"설날 대체공휴일","2039-05-02":"부처님오신날 대체공휴일","2039-05-03":"노동절 대체공휴일","2039-07-18":"제헌절 대체공휴일","2039-10-04":"추석 대체공휴일","2039-10-10":"한글날 대체공휴일","2039-12-26":"성탄절 대체공휴일","2040-01-01":"신정","2040-03-01":"삼일절","2040-05-01":"노동절","2040-05-05":"어린이날","2040-06-06":"현충일","2040-07-17":"제헌절","2040-08-15":"광복절","2040-10-03":"개천절","2040-10-09":"한글날","2040-12-25":"성탄절","2040-05-18":"부처님오신날","2040-02-11":"설날 연휴","2040-02-12":"설날","2040-02-13":"설날 연휴","2040-09-20":"추석 연휴","2040-09-21":"추석","2040-09-22":"추석 연휴","2040-02-14":"설날 대체공휴일","2040-05-07":"어린이날 대체공휴일","2041-01-01":"신정","2041-03-01":"삼일절","2041-05-01":"노동절","2041-05-05":"어린이날","2041-06-06":"현충일","2041-07-17":"제헌절","2041-08-15":"광복절","2041-10-03":"개천절","2041-10-09":"한글날","2041-12-25":"성탄절","2041-05-07":"부처님오신날","2041-01-31":"설날 연휴","2041-02-01":"설날","2041-02-02":"설날 연휴","2041-09-09":"추석 연휴","2041-09-10":"추석","2041-09-11":"추석 연휴","2041-05-06":"어린이날 대체공휴일","2042-01-01":"신정","2042-03-01":"삼일절","2042-05-01":"노동절","2042-05-05":"어린이날","2042-06-06":"현충일","2042-07-17":"제헌절","2042-08-15":"광복절","2042-10-03":"개천절","2042-10-09":"한글날","2042-12-25":"성탄절","2042-05-26":"부처님오신날","2042-01-21":"설날 연휴","2042-01-22":"설날","2042-01-23":"설날 연휴","2042-09-27":"추석 연휴","2042-09-28":"추석","2042-09-29":"추석 연휴","2042-03-03":"삼일절 대체공휴일","2042-09-30":"추석 대체공휴일","2043-01-01":"신정","2043-03-01":"삼일절","2043-05-01":"노동절","2043-05-05":"어린이날","2043-06-06":"현충일","2043-07-17":"제헌절","2043-08-15":"광복절","2043-10-03":"개천절","2043-10-09":"한글날","2043-12-25":"성탄절","2043-05-16":"부처님오신날","2043-02-09":"설날 연휴","2043-02-10":"설날","2043-02-11":"설날 연휴","2043-09-16":"추석 연휴","2043-09-17":"추석","2043-09-18":"추석 연휴","2043-03-02":"삼일절 대체공휴일","2043-05-18":"부처님오신날 대체공휴일","2043-08-17":"광복절 대체공휴일","2043-10-05":"개천절 대체공휴일","2044-01-01":"신정","2044-03-01":"삼일절","2044-05-01":"노동절","2044-05-05":"부처님오신날","2044-06-06":"현충일","2044-07-17":"제헌절","2044-08-15":"광복절","2044-10-03":"개천절","2044-10-09":"한글날","2044-12-25":"성탄절","2044-01-29":"설날 연휴","2044-01-30":"설날","2044-01-31":"설날 연휴","2044-10-04":"추석 연휴","2044-10-05":"추석","2044-10-06":"추석 연휴","2044-02-01":"설날 대체공휴일","2044-05-02":"노동절 대체공휴일","2044-07-18":"제헌절 대체공휴일","2044-10-10":"한글날 대체공휴일","2044-12-26":"성탄절 대체공휴일","2045-01-01":"신정","2045-03-01":"삼일절","2045-05-01":"노동절","2045-05-05":"어린이날","2045-06-06":"현충일","2045-07-17":"제헌절","2045-08-15":"광복절","2045-10-03":"개천절","2045-10-09":"한글날","2045-12-25":"성탄절","2045-05-24":"부처님오신날","2045-02-16":"설날 연휴","2045-02-17":"설날","2045-02-18":"설날 연휴","2045-09-24":"추석 연휴","2045-09-25":"추석","2045-09-26":"추석 연휴","2045-09-27":"추석 대체공휴일","2046-01-01":"신정","2046-03-01":"삼일절","2046-05-01":"노동절","2046-05-05":"어린이날","2046-06-06":"현충일","2046-07-17":"제헌절","2046-08-15":"광복절","2046-10-03":"개천절","2046-10-09":"한글날","2046-12-25":"성탄절","2046-05-13":"부처님오신날","2046-02-05":"설날 연휴","2046-02-06":"설날","2046-02-07":"설날 연휴","2046-09-14":"추석 연휴","2046-09-15":"추석","2046-09-16":"추석 연휴","2046-05-07":"어린이날 대체공휴일","2046-05-14":"부처님오신날 대체공휴일","2046-09-17":"추석 대체공휴일","2047-01-01":"신정","2047-03-01":"삼일절","2047-05-01":"노동절","2047-05-05":"어린이날","2047-06-06":"현충일","2047-07-17":"제헌절","2047-08-15":"광복절","2047-10-03":"추석 연휴","2047-10-09":"한글날","2047-12-25":"성탄절","2047-05-02":"부처님오신날","2047-01-25":"설날 연휴","2047-01-26":"설날","2047-01-27":"설날 연휴","2047-10-04":"추석","2047-10-05":"추석 연휴","2047-01-28":"설날 대체공휴일","2047-05-06":"어린이날 대체공휴일","2048-01-01":"신정","2048-03-01":"삼일절","2048-05-01":"노동절","2048-05-05":"어린이날","2048-06-06":"현충일","2048-07-17":"제헌절","2048-08-15":"광복절","2048-10-03":"개천절","2048-10-09":"한글날","2048-12-25":"성탄절","2048-05-20":"부처님오신날","2048-02-13":"설날 연휴","2048-02-14":"설날","2048-02-15":"설날 연휴","2048-09-21":"추석 연휴","2048-09-22":"추석","2048-09-23":"추석 연휴","2048-03-02":"삼일절 대체공휴일","2048-08-17":"광복절 대체공휴일","2048-10-05":"개천절 대체공휴일","2049-01-01":"신정","2049-03-01":"삼일절","2049-05-01":"노동절","2049-05-05":"어린이날","2049-06-06":"현충일","2049-07-17":"제헌절","2049-08-15":"광복절","2049-10-03":"개천절","2049-10-09":"한글날","2049-12-25":"성탄절","2049-05-09":"부처님오신날","2049-02-01":"설날 연휴","2049-02-02":"설날","2049-02-03":"설날 연휴","2049-09-10":"추석 연휴","2049-09-11":"추석","2049-09-12":"추석 연휴","2049-05-03":"노동절 대체공휴일","2049-05-10":"부처님오신날 대체공휴일","2049-07-19":"제헌절 대체공휴일","2049-08-16":"광복절 대체공휴일","2049-09-13":"추석 대체공휴일","2049-10-04":"개천절 대체공휴일","2049-10-11":"한글날 대체공휴일","2049-12-27":"성탄절 대체공휴일","2050-01-01":"신정","2050-03-01":"삼일절","2050-05-01":"노동절","2050-05-05":"어린이날","2050-06-06":"현충일","2050-07-17":"제헌절","2050-08-15":"광복절","2050-10-03":"개천절","2050-10-09":"한글날","2050-12-25":"성탄절","2050-05-28":"부처님오신날","2050-01-22":"설날 연휴","2050-01-23":"설날","2050-01-24":"설날 연휴","2050-09-29":"추석 연휴","2050-09-30":"추석","2050-10-01":"추석 연휴","2050-01-25":"설날 대체공휴일","2050-05-02":"노동절 대체공휴일","2050-05-30":"부처님오신날 대체공휴일","2050-07-18":"제헌절 대체공휴일","2050-10-10":"한글날 대체공휴일","2050-12-26":"성탄절 대체공휴일"};
+const RED_DATE_MMDD_BY_YEAR = {};
+for(const d of Object.keys(KR137Calendar)){const y=d.slice(0,4);(RED_DATE_MMDD_BY_YEAR[y] ||= new Set()).add(d.slice(5));}
+
 function isRedDateLabel(label, year){
   const s=Array.isArray(label)?label.join(""):String(label||"");
   // 토/일은 연도와 무관하게 항상 강조
@@ -7196,28 +7178,9 @@ window.addEventListener("message",e=>{
 
 
 // AI 분석용 달력 보정 정보.
-// 2025~2026 대한민국 공휴일/선거일을 포함하며, 주말은 날짜에서 자동 판별합니다.
+// 2025~2027 대한민국 공휴일/선거일 및 2028~2050 예상 공휴일을 포함하며, 주말은 날짜에서 자동 판별합니다.
 // 공휴일은 운영량 증감의 "원인"으로 단정하지 않고 비교조건을 보정하는 참고정보로만 사용합니다.
-const AI_KR_HOLIDAY_MAP={
-  "2025-01-01":"신정",
-  "2025-01-27":"설날 연휴","2025-01-28":"설날 연휴","2025-01-29":"설날","2025-01-30":"설날 연휴",
-  "2025-03-01":"삼일절","2025-03-03":"삼일절 대체공휴일",
-  "2025-05-01":"근로자의 날","2025-05-05":"어린이날·부처님오신날","2025-05-06":"어린이날 대체공휴일",
-  "2025-06-03":"대통령선거일","2025-06-06":"현충일",
-  "2025-08-15":"광복절",
-  "2025-10-03":"개천절","2025-10-05":"추석 연휴","2025-10-06":"추석","2025-10-07":"추석 연휴","2025-10-08":"추석 대체공휴일","2025-10-09":"한글날",
-  "2025-12-25":"성탄절",
-  "2026-01-01":"신정",
-  "2026-02-16":"설날 연휴","2026-02-17":"설날","2026-02-18":"설날 연휴",
-  "2026-03-01":"삼일절","2026-03-02":"삼일절 대체공휴일",
-  "2026-05-01":"노동절","2026-05-05":"어린이날","2026-05-24":"부처님오신날","2026-05-25":"부처님오신날 대체공휴일",
-  "2026-06-03":"전국동시지방선거일","2026-06-06":"현충일",
-  "2026-07-17":"제헌절",
-  "2026-08-15":"광복절","2026-08-17":"광복절 대체공휴일",
-  "2026-09-24":"추석 연휴","2026-09-25":"추석","2026-09-26":"추석 연휴",
-  "2026-10-03":"개천절","2026-10-05":"개천절 대체공휴일","2026-10-09":"한글날",
-  "2026-12-25":"성탄절"
-};
+const AI_KR_HOLIDAY_MAP=KR137Calendar;
 const AI_WEEKDAY_KO=["일","월","화","수","목","금","토"];
 
 function aiCalendarDate(dateStr){
@@ -11175,13 +11138,7 @@ let performanceDailyLoaded=false;
 let performanceDailyChart=null;
 
 const PERF_WD=["일","월","화","수","목","금","토"];
-const PERF_HOLIDAYS={
-  "2026-01-01":"신정","2026-02-16":"설 연휴","2026-02-17":"설날","2026-02-18":"설 연휴",
-  "2026-03-01":"삼일절","2026-03-02":"대체공휴일","2026-05-05":"어린이날","2026-05-24":"부처님오신날",
-  "2026-05-25":"대체공휴일","2026-06-06":"현충일","2026-08-15":"광복절","2026-08-17":"대체공휴일",
-  "2026-09-24":"추석 연휴","2026-09-25":"추석","2026-09-26":"추석 연휴",
-  "2026-10-03":"개천절","2026-10-05":"대체공휴일","2026-10-09":"한글날","2026-12-25":"성탄절"
-};
+const PERF_HOLIDAYS=KR137Calendar;
 
 function perfPad(n){return String(n).padStart(2,"0")}
 function perfDateStr(dt){return `${dt.getFullYear()}-${perfPad(dt.getMonth()+1)}-${perfPad(dt.getDate())}`}
@@ -12894,14 +12851,16 @@ function raw132Hours(v,cell,handled,cph,date){
 const board137Start="2025-10-31",board137Fields=new Set(["infoChange","bookApply","refundInquiry","unblockDelete"]);
 function boardValue(r,k){return r.date>=board137Start&&r[k]!=null&&String(r[k]).trim()!==""&&Number.isFinite(Number(r[k]))?Number(r[k]):null;}
 function boardTotal(rs,k){return rs.length&&rs.every(r=>boardValue(r,k)!==null)?rs.reduce((a,r)=>a+boardValue(r,k),0):null;}
-// A closure is inferred only on a calendar holiday/weekend with the complete blank call block.
+// Closure: calendar day plus the actual call block, not derived rate/CPH cells.
 function mega137Closure(d,ws,row,cols,values){
  const wd=new Date(d+'T00:00:00Z').getUTCDay();
  if(!(wd===0||wd===6||AI_KR_HOLIDAY_MAP[d]||PERF_HOLIDAYS[d]))return false;
- const cell=i=>ws[XLSX.utils.encode_cell({r:row,c:i})];
- const blank=i=>{if(i<0)return false;const c=cell(i),v=values[i];if(c?.t==='e'||(v!=null&&String(v).trim()!==''))return false;return !c?.f||typeof c.v==='string'&&c.v.trim()==='';};
- if(!cols.every(blank))return false;
- return true;
+ const cell=i=>i<0?null:ws[XLSX.utils.encode_cell({r:row,c:i})];
+ const blank=i=>i>=0&&cell(i)?.t!=='e'&&(values[i]==null||String(values[i]).trim()==='');
+ const zero=i=>i>=0&&cell(i)?.t!=='e'&&typeof values[i]!=='boolean'&&(/^0(?:\.0+)?$/.test(String(values[i]).trim())||/^0+:00(?::00(?:\.0+)?)?$/.test(String(values[i]).trim()));
+ // Inbound blank, all response components blank/zero, and no recorded work.
+ // Rate and CPH are undefined on a closure and never decide the closure status.
+ return blank(cols[0])&&[2,3,4,7,8].every(k=>blank(cols[k])||zero(cols[k]));
 }
 function raw132Read(wb,start,end){
  const auto=!start&&!end,y=Number(megaKoreaToday().slice(0,4)),min=(y-1)+'-01-01',max=y+'-12-31';if(auto){start=min;end=max;}else{megaDate(start);megaDate(end);if(start<min||end>max)throw Error('원본 등록 기간은 '+(y-1)+'~'+y+'년도만 가능합니다.');if(start>end||Date.parse(end)-Date.parse(start)>199*86400000)throw Error('직접 지정 기간은 최대 200일입니다.');}const cutoff=megaKoreaToday();
@@ -12921,7 +12880,7 @@ function raw132Read(wb,start,end){
  function value(i,k){const v=x[i+shift],cell=ws[XLSX.utils.encode_cell({r:j,c:i+shift})];if(v===null||v===undefined||String(v).trim()===''||cell?.t==='e')throw Error(d+' '+name+'!'+XLSX.utils.encode_cell({r:j,c:i+shift})+' '+(megaFields[k]||k)+' 누락/수식 오류'+(d===cutoff?' (당일 미마감 가능: 자동 모드에서는 제외)':' (과거 실적 확인 필요)'));let n;if(k==='workHours'){n=raw132Hours(v,cell,r.phoneAns+r.outbound,value(27,'일별 CPH'),d);}else{const t=String(v).replace(/,/g,'').trim();if(!/^\d+(?:\.\d+)?$/.test(t))throw Error(d+' '+(megaFields[k]||k)+' 숫자 형식 오류');n=Number(t);}if(!Number.isFinite(n)||n<0||n>1e12||(!megaFloats.has(k)&&k!=='일별 CPH'&&!Number.isSafeInteger(n)))throw Error(d+' '+k+' 범위 오류');return n;}
  for(const [k,i] of Object.entries(map)){if(d<board137Start&&board137Fields.has(k))continue;if(closed&&['phoneIn','phoneAns','hq','sourcing','night','outbound','workHours'].includes(k)){r[k]=0;continue;}if(closed&&k==='cphWeek'){r[k]=null;continue;}r[k]=value(i,k);}
  if(r.phoneAns>r.phoneIn||r.phoneAns!==r.hq+r.sourcing+r.night||(!r.workHours&&r.phoneAns+r.outbound))throw Error(d+' 응답호/근무시간 검증 실패');
- if(d>=board137Start&&value(16,'게시판전용합계')!==r.infoChange+r.bookApply+r.refundInquiry+r.unblockDelete)throw Error(d+' 게시판 전용 합계 불일치');
+ if(d>=board137Start){const original=value(16,'게시판전용합계'),sum=r.infoChange+r.bookApply+r.refundInquiry+r.unblockDelete;if(original!==sum)throw Error(d+' '+name+'!'+XLSX.utils.encode_cell({r:j,c:16+shift})+' 게시판 전용 합계 불일치 (원본 '+original+' / 세부 합산 '+sum+' / 정보변경 '+r.infoChange+' / 교재신청 '+r.bookApply+' / 환급문의 '+r.refundInquiry+' / 차단해제·삭제 '+r.unblockDelete+')');}
  r.answerPct=r.totalQ?(r.totalA<=r.totalQ?r.totalA/r.totalQ:100*r.totalA/r.totalQ):0;r.phoneRateExcel=closed?null:r.phoneIn?r.phoneAns/r.phoneIn:0;r.cphDay=closed?null:r.workHours?(r.phoneAns+r.outbound)/r.workHours:0;rows.push(r);
  }catch(e){if(!auto)throw e;issues.push({date:d,message:String(e.message||e)});}
  }}if(!yearCount||(!rows.length&&!issues.length))throw Error('선택 기간 데이터 없음');rows.sort((a,b)=>a.date.localeCompare(b.date));rows.rawIssues=issues;return rows;
@@ -12977,7 +12936,7 @@ const stat136Sum=a=>a.reduce((s,x)=>s+x,0);
 const stat136Median=a=>{let b=a.slice().sort((x,y)=>x-y),i=Math.floor(b.length/2);return b.length%2?b[i]:(b[i-1]+b[i])/2;};
 // Python round: ties to even. Used for forecast counts; decimals rounded for display.
 function stat136Round(x,p=0){const m=10**p,n=x*m,f=Math.floor(n);return (n-f===.5?(f%2===0?f:f+1):Math.round(n))/m;}
-function stat136Read(wb,cutoff){const data=[],issues=[],seen=new Set();for(const name of [Number(cutoff.slice(0,4))-1,Number(cutoff.slice(0,4))].map(y=>String(y).slice(-2)+'년도')){const ws=wb.Sheets[name];if(!ws)throw Error(name+' 시트 없음');const a=XLSX.utils.sheet_to_json(ws,{header:1,defval:null,raw:true,blankrows:true,range:0});const locate=(r,labels)=>{const hits=[];(r||[]).forEach((v,i)=>{if(labels.includes(stat136Norm(v)))hits.push(i);});return hits.length===1?hits[0]:-1;};const h=a.findIndex(r=>['date','총문의량','전화인입호'].every(k=>locate(r,stat136Aliases[k])>=0));if(h<0)throw Error(name+' 일자·총문의량·전화인입호 헤더 인식 실패');const cols=Object.fromEntries(Object.entries(stat136Aliases).map(([k,l])=>[k,locate(a[h],l)]));for(const k of stat136Subs)if(cols[k]<0)cols[k]=locate(a[h+1],stat136Aliases[k]);for(let j=h+1;j<a.length;j++){const r=a[j],raw=r[cols.date];let d=typeof raw==='number'&&wb.Workbook?.WBProps?.date1904?asDate(raw+1462):asDate(raw);if(!d)continue;try{megaDate(d);}catch(_){continue;}if(d>=cutoff)continue;if(d.slice(0,4)!=='20'+name.slice(0,2)||seen.has(d))throw Error(name+' 날짜 중복/연도 불일치: '+d);seen.add(d);const get=k=>{const c=cols[k];if(c<0)throw Error('헤더 없음/중복: '+stat136Aliases[k][0]);const v=r[c],cell=ws[XLSX.utils.encode_cell({r:j,c})];if(v==null||String(v).trim()===''||cell?.t==='e'||typeof v==='boolean')throw Error('누락 또는 수식 캐시 없음');return v;};const count=k=>{const x=Number(String(get(k)).replace(/,/g,''));if(!Number.isSafeInteger(x)||x<0)throw Error('건수 형식 오류');return x;};const v={date:d};const closureCols=['전화인입호','hq','sourcing','night','cph','out','hours'].map(k=>cols[k]).concat(['전화응답률','CPH(주간누적)'].map(k=>locate(a[h],[k])));const ac=cols.ans,av=r[ac],az=ac>=0?ws[XLSX.utils.encode_cell({r:j,c:ac})]:null;const closed=ac>=0&&mega137Closure(d,ws,j,closureCols,r)&&az?.t!=='e'&&(av==null||String(av).trim()===''?!az?.f:/^0(?:\.0+)?$/.test(String(av).trim()));if(closed)v.callClosed=true;for(const k of stat136Metrics)try{v[k]=closed&&k==='전화인입호'?0:count(k);}catch(e){issues.push([d,k,e.message]);}for(const k of ['chatAccess','bookBuy','bookReturn','bookExchange','mailAnswer'])try{v[k]=count(k);}catch(e){}if(closed)Object.assign(v,{ans:0,out:0,hrs:0});else try{const ans=count('ans'),out=count('out'),cp=Number(get('cph'));if(!Number.isFinite(cp)||cp<0)throw Error('CPH 형식 오류');const hv=get('hours'),cell=ws[XLSX.utils.encode_cell({r:j,c:cols.hours})];const hrs=raw132Hours(hv,cell,ans+out,cp,d);if(!Number.isFinite(v['전화인입호'])||ans>v['전화인입호']||ans!==count('hq')+count('sourcing')+count('night'))throw Error('응답호 검증 실패');Object.assign(v,{ans,out,hrs});}catch(e){issues.push([d,'CPH',e.message]);}for(const k of stat136Subs)if(d>=board137Start)try{count(k);}catch(e){issues.push([d,k,e.message]);}data.push(v);}}
+function stat136Read(wb,cutoff){const data=[],issues=[],seen=new Set();for(const name of [Number(cutoff.slice(0,4))-1,Number(cutoff.slice(0,4))].map(y=>String(y).slice(-2)+'년도')){const ws=wb.Sheets[name];if(!ws)throw Error(name+' 시트 없음');const a=XLSX.utils.sheet_to_json(ws,{header:1,defval:null,raw:true,blankrows:true,range:0});const locate=(r,labels)=>{const hits=[];(r||[]).forEach((v,i)=>{if(labels.includes(stat136Norm(v)))hits.push(i);});return hits.length===1?hits[0]:-1;};const h=a.findIndex(r=>['date','총문의량','전화인입호'].every(k=>locate(r,stat136Aliases[k])>=0));if(h<0)throw Error(name+' 일자·총문의량·전화인입호 헤더 인식 실패');const cols=Object.fromEntries(Object.entries(stat136Aliases).map(([k,l])=>[k,locate(a[h],l)]));for(const k of stat136Subs)if(cols[k]<0)cols[k]=locate(a[h+1],stat136Aliases[k]);for(let j=h+1;j<a.length;j++){const r=a[j],raw=r[cols.date];let d=typeof raw==='number'&&wb.Workbook?.WBProps?.date1904?asDate(raw+1462):asDate(raw);if(!d)continue;try{megaDate(d);}catch(_){continue;}if(d>=cutoff)continue;if(d.slice(0,4)!=='20'+name.slice(0,2)||seen.has(d))throw Error(name+' 날짜 중복/연도 불일치: '+d);seen.add(d);const get=k=>{const c=cols[k];if(c<0)throw Error('헤더 없음/중복: '+stat136Aliases[k][0]);const v=r[c],cell=ws[XLSX.utils.encode_cell({r:j,c})];if(v==null||String(v).trim()===''||cell?.t==='e'||typeof v==='boolean')throw Error('누락 또는 수식 캐시 없음');return v;};const count=k=>{const x=Number(String(get(k)).replace(/,/g,''));if(!Number.isSafeInteger(x)||x<0)throw Error('건수 형식 오류');return x;};const v={date:d};const closureCols=[cols['전화인입호'],locate(a[h],['전화응답률']),cols.hq,cols.sourcing,cols.night,cols.cph,locate(a[h],['CPH(주간누적)']),cols.out,cols.hours];const ac=cols.ans,av=r[ac],az=ac>=0?ws[XLSX.utils.encode_cell({r:j,c:ac})]:null;const closed=ac>=0&&mega137Closure(d,ws,j,closureCols,r)&&az?.t!=='e'&&(av==null||String(av).trim()===''?!az?.f:/^0(?:\.0+)?$/.test(String(av).trim()));if(closed)v.callClosed=true;for(const k of stat136Metrics)try{v[k]=closed&&k==='전화인입호'?0:count(k);}catch(e){issues.push([d,k,e.message]);}for(const k of ['chatAccess','bookBuy','bookReturn','bookExchange','mailAnswer'])try{v[k]=count(k);}catch(e){}if(closed)Object.assign(v,{ans:0,out:0,hrs:0});else try{const ans=count('ans'),out=count('out'),cp=Number(get('cph'));if(!Number.isFinite(cp)||cp<0)throw Error('CPH 형식 오류');const hv=get('hours'),cell=ws[XLSX.utils.encode_cell({r:j,c:cols.hours})];const hrs=raw132Hours(hv,cell,ans+out,cp,d);if(!Number.isFinite(v['전화인입호'])||ans>v['전화인입호']||ans!==count('hq')+count('sourcing')+count('night'))throw Error('응답호 검증 실패');Object.assign(v,{ans,out,hrs});}catch(e){issues.push([d,'CPH',e.message]);}for(const k of stat136Subs)if(d>=board137Start)try{count(k);}catch(e){issues.push([d,k,e.message]);}data.push(v);}}
 if(!data.some(v=>stat136Metrics.some(k=>Number.isFinite(v[k]))))throw Error('유효 실적 없음');return {data:data.sort((a,b)=>a.date.localeCompare(b.date)),issues};}
 const stat136Names=['동요일 중앙값','최근 동요일 가중','전년 동요일 혼합'];
 function stat136Candidates(hist,d){const prior=hist.filter(([day])=>day<d),same=prior.filter(([day])=>(d-day)%7===0&&d-day<=84).slice(-8).map(x=>x[1]);if(same.length<4)return {};const base=stat136Median(same),n=same.length,out={[stat136Names[0]]:[base,n],[stat136Names[1]]:[stat136Sum(same.map((x,i)=>x*(i+1)))/(n*(n+1)/2),n]};const old=prior.find(x=>x[0]===d-364);if(old)out[stat136Names[2]]=[(base+old[1])/2,n+1];return out;}
@@ -13145,7 +13104,7 @@ function mega137Line(root,label,message){const p=document.createElement('p');p.s
 let mega137Messages=[];
 function mega137Notify(message){if(mega137BulkMode)mega137Messages.push(String(message));else alert(message);}
 function mega137Match(f,base){const n=f.name.normalize('NFC').toLowerCase(),b=base.normalize('NFC').toLowerCase();return n===b+'.xlsx'||n===b+'.xls';}
-function mega137Signature(f,type){return JSON.stringify([f.name.normalize('NFC'),f.lastModified,f.size,type==='daily'?'board-start-closure-v137.9|'+megaRangeKey():'']);}
+function mega137Signature(f,type){return JSON.stringify([f.name.normalize('NFC'),f.lastModified,f.size,type==='daily'?'board-start-closure-v137.12|'+megaRangeKey():'']);}
 function mega137VersionMatch(rec,sig,keys,versions){return !!rec&&rec.sig===sig&&keys.every(k=>typeof versions[k]==='string'&&!!versions[k]&&rec.versions?.[k]===versions[k]);}
 function mega137RecordKey(uid){return 'mega-prod-file-import-v137:'+uid;}
 function mega137ReadRecords(uid){try{const a=JSON.parse(localStorage.getItem(mega137RecordKey(uid))||'{}');return a&&typeof a==='object'&&!Array.isArray(a)?a:{};}catch(_){return {};}}
