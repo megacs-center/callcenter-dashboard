@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- v137.12 MEGA CS DATA CENTER · 운영 통합본 -->
+<!-- v137.14 MEGA CS DATA CENTER · 운영 통합본 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -5274,7 +5274,7 @@ const $ = id => document.getElementById(id);
 
 const pageVersionParam = window.__pageVersion || (()=>{ try { return sessionStorage.getItem("callcenterPageVersion") || ""; } catch (_) { return ""; } })();
 if (document.getElementById("pageVersion")) {
-  document.getElementById("pageVersion").textContent = "v137.12" + (pageVersionParam ? " · " + pageVersionParam : "");
+  document.getElementById("pageVersion").textContent = "v137.14" + (pageVersionParam ? " · " + pageVersionParam : "");
 }
 const count = v => Math.round(Number(v) || 0);
 const fmt = v => Math.round(Number(v)||0).toLocaleString("ko-KR");
@@ -13073,7 +13073,7 @@ function stats133Render(){
  if(tab==='인력분석'){input('목표 응답률 %',statsRate,'number',v=>statsRate=v,1,100,1);input('목표 CPH',statsCPH,'number',v=>statsCPH=v,.1,100,.1);input('실질 시간',statsHours,'number',v=>statsHours=v,.1,24,.1);display=display.map(r=>{let a=Math.ceil(r[1]*statsRate/100);return [r[0],r[1],statsRate,a,statsCPH,statsHours,Math.ceil(a/(statsCPH*statsHours))];});el('p','응답호 기준 단순 업무량 산정 · 아웃콜·대기시간 미반영',chart);}
  if(tab==='월간요약'){const map=new Map(display.map(r=>[r[0],r]));heads=[...heads,'전년 총문의량','증감률(%)'];display=display.map(r=>{const old=map.get((Number(r[0].slice(0,4))-1)+r[0].slice(4));const complete=old&&r[1]===r[3]&&old[1]===old[3]&&r[1]===new Date(Number(r[0].slice(0,4)),Number(r[0].slice(5)),0).getDate()&&old[1]===new Date(Number(old[0].slice(0,4)),Number(old[0].slice(5)),0).getDate();return [...r,complete?old[2]:null,complete&&old[2]?(r[2]/old[2]-1)*100:null];});}
  if(tab==='목표산정'){input('목표 연도',statsYear,'number',v=>statsYear=v,2026,2100,1);input('전년 대비 증감 %',statsGrowth,'number',v=>statsGrowth=v,-100,300,.1);input('목표 응답률 %',statsRate,'number',v=>statsRate=v,1,100,1);heads=['월','기준 문의량','목표 문의량','기준 전화인입','목표 전화인입','목표 응답호'];const base=new Map((T['월간요약']||[]).slice(1).map(r=>[r[0],r]));display=Array.from({length:12},(_,i)=>{const mm=String(i+1).padStart(2,'0'),r=base.get((statsYear-1)+'-'+mm),days=new Date(statsYear-1,i+1,0).getDate();const q=r&&r[3]===days&&r[1]===days?r[2]:null,c=r&&r[5]===days&&r[1]===days?r[4]:null;return [statsYear+'-'+mm,q,q==null?null:Math.round(q*(1+statsGrowth/100)),c,c==null?null:Math.round(c*(1+statsGrowth/100)),c==null?null:Math.ceil(Math.round(c*(1+statsGrowth/100))*statsRate/100)];});el('p','전년 완전한 월만 사용 · 누락/미마감 월은 목표 미산정 · 시뮬레이션이며 저장하지 않습니다.',chart);}
- if(tab==='운영보고'){const last=meta['최신실적일'];heads=['일자','지표','실제','기준선','증감','증감률(%)'];const n=input('보고 기간(일)',window.statsReportDays||7,'number',v=>window.statsReportDays=v,1,366,1);const begin=new Date(last+'T00:00:00Z');begin.setUTCDate(begin.getUTCDate()-(Number(n.value)-1));display=(T['이상징후']||[]).slice(1).filter(r=>r[0]>=begin.toISOString().slice(0,10)&&r[0]<=last).map(r=>r.slice(0,6)).reverse();el('p','운영보고 초안 · 기준 '+last+' · 이상징후 요약 (전체 실적 보고서 아님)',chart);}
+ if(tab==='운영보고'){const last=meta['최신실적일'];heads=['일자','지표','실제','기준선','증감','증감률(%)','구분','표본수'];const n=input('보고 기간(일)',window.statsReportDays||7,'number',v=>window.statsReportDays=v,1,366,1);const begin=new Date(last+'T00:00:00Z');begin.setUTCDate(begin.getUTCDate()-(Number(n.value)-1));display=(T['이상징후']||[]).slice(1).filter(r=>r[0]>=begin.toISOString().slice(0,10)&&r[0]<=last).reverse();el('p','운영보고 초안 · 기준 '+last+' · 이상징후 요약 (전체 실적 보고서 아님)',chart);}
  if(tab==='이상징후'||tab==='문의량예측'){
  const forecast=tab==='문의량예측',metric=statsMetric==='전체'?'총문의량':statsMetric;
  const rows=(forecast?T['문의량예측'].slice(1):stats133Data.trend||[]).filter(r=>r[1]===metric).sort((a,b)=>a[0].localeCompare(b[0]));
@@ -13093,6 +13093,32 @@ function stats133Render(){
  }}
  if(tab==='예측검증'){const vals=tab==='문의량예측'?display.filter(r=>r[1]===(statsMetric==='전체'?'전화인입호':statsMetric)):display.filter(r=>Number.isFinite(r[4]));if(vals.length){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 900 230');svg.setAttribute('width','100%');const add=(tag,attrs,text)=>{const x=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))x.setAttribute(k,v);if(text!=null)x.textContent=text;svg.append(x);return x;};const forecast=tab==='문의량예측',max=Math.max(1,...vals.map(r=>forecast?Math.max(r[2]||0,r[4]||0):r[4]));add('text',{x:10,y:15,'font-size':12},forecast?'예상 '+vals[0][1]+' · 상하한은 참고 범위':'WAPE (%) · 낮을수록 우수');vals.forEach((r,i)=>{let x=20+i*860/vals.length,w=Math.max(3,860/vals.length-5),v=forecast?r[2]:r[4];add('rect',{x,y:185-v/max*155,width:w,height:v/max*155,fill:'#3979ba'});if(forecast&&Number.isFinite(r[3])&&Number.isFinite(r[4]))add('line',{x1:x+w/2,x2:x+w/2,y1:185-r[3]/max*155,y2:185-r[4]/max*155,stroke:'#163b65','stroke-width':2});if(!forecast||i%7===0||i===vals.length-1)add('text',{x,y:205,'font-size':10},forecast?r[0].slice(5):r[0]);});chart.append(svg);}}
  if(!heads.length){el('p','통계·예측 분석 실행 후 확인하세요.',root);return;}
+ if(tab==='이상징후'||tab==='운영보고'){
+ const metrics=stat136Metrics.filter(k=>tab==='운영보고'||statsMetric==='전체'||k===statsMetric), shown=metrics.length?metrics:stat136Metrics;
+ const groups=new Map();for(const r of display){if(!groups.has(r[0]))groups.set(r[0],new Map());groups.get(r[0]).set(r[1],r);}
+ const dates=[...groups.keys()].sort((a,b)=>b.localeCompare(a));
+ el('p','날짜별 그룹 · 지표별 실제 / 기준선 및 증감(률) · — = 해당 이상징후 기록 없음 (정상 또는 미산정)',root).style.cssText='color:#64748b;font-size:12px;margin:8px 0';
+ const scroll=el('div',null,root);scroll.style.overflowX='auto';const grid=el('table',null,scroll);grid.style.cssText='width:100%;min-width:'+(140+shown.length*155)+'px;table-layout:fixed';
+ const hr=grid.createTHead().insertRow();el('th','일자',hr).style.width='140px';for(const k of shown)el('th',k,hr).style.textAlign='center';const tb=grid.createTBody();
+ for(const d of dates){const tr=tb.insertRow();const date=tr.insertCell(),label=stat137DateLabel(d);date.textContent=d.slice(0,4)+'/'+label.text;date.style.cssText='font-weight:600;vertical-align:middle;color:'+label.color;date.title=label.holiday||d;
+ for(const k of shown){const td=tr.insertCell(),r=groups.get(d).get(k);td.style.cssText='text-align:center;vertical-align:middle;padding:9px 5px;border-left:1px solid #e2e8f0';if(!r){td.textContent='—';td.style.color='#94a3b8';continue;}
+ el('div',fmt(r[2])+' / '+fmt(r[3]),td).style.fontWeight='600';const sign=v=>v>0?'+':'';const delta=el('div',sign(r[4])+fmt(r[4])+' ('+(r[5]==null?'—':sign(r[5])+fmt(r[5])+'%')+')',td);delta.style.cssText='font-size:12px;color:'+(r[4]>0?'#b42318':r[4]<0?'#1758ae':'inherit');td.title='실제 '+fmt(r[2])+' / 기준선 '+fmt(r[3])+' / 표본 '+fmt(r[7])+'개';}}
+ if(!dates.length)el('p','해당 결과 없음',root);
+ const exportBtn=el('button','현재 표 Excel 다운로드',controls);exportBtn.className='btn secondary';exportBtn.onclick=()=>{const wb=XLSX.utils.book_new(),sub=['실제','기준선','증감','증감률(%)','표본수'];const top=['일자',...shown.flatMap(k=>[k,'','','',''])],second=['',...shown.flatMap(()=>sub)];const data=dates.map(d=>[d,...shown.flatMap(k=>{const r=groups.get(d).get(k);return r?[r[2],r[3],r[4],r[5],r[7]]:[null,null,null,null,null];})]);const ws=XLSX.utils.aoa_to_sheet([top,second,...data]);ws['!merges']=[{s:{r:0,c:0},e:{r:1,c:0}},...shown.map((k,i)=>({s:{r:0,c:1+i*5},e:{r:0,c:5+i*5}}))];ws['!cols']=[{wch:14},...shown.flatMap(()=>sub.map(()=>({wch:14})))];XLSX.utils.book_append_sheet(wb,ws,'날짜별 그룹');XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([heads,...display]),'상세 원본');XLSX.writeFile(wb,'MEGA_'+tab+'.xlsx');};return;
+ }
+ if(['문의량예측','모델비교','검증오류'].includes(tab)){
+ const forecast=tab==='문의량예측',model=tab==='모델비교';
+ const groups=new Map();for(const r of display){if(!groups.has(r[0]))groups.set(r[0],[]);groups.get(r[0]).push(r);}
+ const keys=[...groups.keys()];if(!model)keys.sort((a,b)=>forecast?a.localeCompare(b):b.localeCompare(a));
+ const cols=forecast?stat136Metrics.filter(k=>display.some(r=>r[1]===k)):model?stat136Names.filter(k=>display.some(r=>r[1]===k)):[...new Set(display.map(r=>r[1]))];
+ const labels=forecast?['예상','하한 참고','상한 참고','표본수','모델']:model?['선택검증일','선택 MAE','선택 WAPE(%)','평가일','평가 MAE','평가 WAPE(%)','선택']:['원인','분류'];
+ const values=(rs,k)=>{const a=rs.filter(r=>r[1]===k);return forecast||model?(a[0]?.slice(2)??labels.map(()=>null)):labels.map((_,i)=>a.length?a.map(r=>r[i+2]??'').join('\n'):null);};
+ el('p',forecast?'날짜별 그룹 · 예상 건수 / 하한~상한 참고 범위 · 모델 및 표본수':model?'지표별 그룹 · 모델별 선택 기간 및 평가 기간 성능 비교':'날짜별 그룹 · 지표별 검증 원인 및 분류 · — = 해당 오류 기록 없음',root).style.cssText='color:#64748b;font-size:12px;margin:8px 0';
+ const scroll=el('div',null,root);scroll.style.overflowX='auto';const t=el('table',null,scroll);t.style.cssText='width:100%;min-width:'+(140+cols.length*165)+'px;table-layout:fixed';const h=t.createTHead().insertRow();el('th',model?'지표':'일자',h).style.width='140px';cols.forEach(k=>el('th',k,h).style.textAlign='center');const body=t.createTBody();
+ for(const key of keys){const tr=body.insertRow(),d=tr.insertCell();if(model){d.textContent=key;}else{const lab=stat137DateLabel(key);d.textContent=key.slice(0,4)+'/'+lab.text;d.style.color=lab.color;d.title=lab.holiday||key;}d.style.fontWeight='600';for(const k of cols){const td=tr.insertCell(),v=values(groups.get(key),k);td.style.cssText='text-align:center;vertical-align:middle;padding:9px 5px;border-left:1px solid #e2e8f0;white-space:normal;overflow-wrap:anywhere';if(v.every(x=>x==null)){td.textContent='—';continue;}if(forecast){el('div',fmt(v[0]),td).style.fontWeight='600';el('div',fmt(v[1])+' ~ '+fmt(v[2]),td).style.fontSize='12px';el('div',fmt(v[4])+' · 표본 '+fmt(v[3]),td).style.cssText='font-size:11px;color:#64748b';}else if(model){el('div',v[6]==='선택'?'선택 모델':'비교 모델',td).style.cssText='font-weight:600;color:'+(v[6]==='선택'?'#1767d9':'inherit');el('div','선택 MAE '+fmt(v[1])+' / WAPE '+fmt(v[2])+'%',td);el('div','평가 MAE '+fmt(v[4])+' / WAPE '+fmt(v[5])+'%',td);el('div','표본 '+fmt(v[0])+' / '+fmt(v[3]),td).style.fontSize='11px';}else{v.forEach(x=>el('div',fmt(x),td).style.whiteSpace='pre-line');}}}
+ if(!keys.length)el('p','해당 결과 없음',root);
+ const b=el('button','현재 표 Excel 다운로드',controls);b.className='btn secondary';b.onclick=()=>{const wb=XLSX.utils.book_new(),n=labels.length,top=[model?'지표':'일자',...cols.flatMap(k=>[k,...Array(n-1).fill('')])],sub=['',...cols.flatMap(()=>labels)];const ws=XLSX.utils.aoa_to_sheet([top,sub,...keys.map(k=>[k,...cols.flatMap(c=>values(groups.get(k),c))])]);ws['!merges']=[{s:{r:0,c:0},e:{r:1,c:0}},...cols.map((k,i)=>({s:{r:0,c:1+i*n},e:{r:0,c:(i+1)*n}}))];XLSX.utils.book_append_sheet(wb,ws,model?'지표별 그룹':'날짜별 그룹');XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([heads,...display]),'상세 원본');XLSX.writeFile(wb,'MEGA_'+tab+'.xlsx');};return;
+ }
  const table=el('table',null,root);table.style.width='100%';const tr=table.createTHead().insertRow();for(const h of heads)el('th',h,tr);const body=table.createTBody();for(const r of display){const tr=body.insertRow();heads.forEach((h,i)=>{const td=tr.insertCell();td.textContent=fmt(r[i]);if(typeof r[i]==='number'&&/증감/.test(h))td.style.color=r[i]>0?'#b42318':r[i]<0?'#1758ae':'';});}if(!display.length)el('p','해당 결과 없음',root);
  const exportBtn=el('button','현재 표 Excel 다운로드',controls);exportBtn.className='btn secondary';exportBtn.onclick=()=>{const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([heads,...display]),tab);XLSX.writeFile(wb,'MEGA_'+tab+'.xlsx');};
 }
