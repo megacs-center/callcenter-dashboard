@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- v137 MEGA CS DATA CENTER · 운영 통합본 -->
+<!-- v137.1 MEGA CS DATA CENTER · 운영 통합본 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -5272,7 +5272,7 @@ const $ = id => document.getElementById(id);
 
 const pageVersionParam = window.__pageVersion || (()=>{ try { return sessionStorage.getItem("callcenterPageVersion") || ""; } catch (_) { return ""; } })();
 if (document.getElementById("pageVersion")) {
-  document.getElementById("pageVersion").textContent = "v137" + (pageVersionParam ? " · " + pageVersionParam : "");
+  document.getElementById("pageVersion").textContent = "v137.1" + (pageVersionParam ? " · " + pageVersionParam : "");
 }
 const count = v => Math.round(Number(v) || 0);
 const fmt = v => Math.round(Number(v)||0).toLocaleString("ko-KR");
@@ -6390,12 +6390,12 @@ function renderOperationIssues(){
   const scope=$("issueScopeFilter")?.value||"all";
   const cat=$("issueCategoryFilter")?.value||"";
   const usePeriod=scope==="period";
-  let rows=[...(operationIssues||[])].filter(r=>r.__id!=="__dashboard_meta__");
+  let rows=[...(operationIssues||[])].filter(r=>r.__id!=="dashboard-cache-meta-v1");
   if(usePeriod) rows=rows.filter(r=>issueRangesOverlap(r,s,e));
   if(cat) rows=rows.filter(r=>issueCategoryMatchesFilter(r.category,cat));
   rows.sort((a,b)=>issueRegisteredDate(b).localeCompare(issueRegisteredDate(a))||String(b.createdAt||"").localeCompare(String(a.createdAt||"")));
   if($("issuePeriodLabel")) $("issuePeriodLabel").textContent=usePeriod&&s&&e?`${s} ~ ${e}`:"전체 기간";
-  const allIssueRows=[...(operationIssues||[])].filter(r=>r.__id!=="__dashboard_meta__");
+  const allIssueRows=[...(operationIssues||[])].filter(r=>r.__id!=="dashboard-cache-meta-v1");
   if($("issueCountKpi")) $("issueCountKpi").textContent=`${allIssueRows.length}건`;
   if($("issueLatestKpi")){
     const now=new Date(), ym=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}`;
@@ -6541,10 +6541,10 @@ async function deleteOperationIssue(id){
   catch(e){alert("삭제 실패: "+(e?.message||e));}
 }
 
-const DASH_CACHE_DB_NAME="callcenterDashboardCache";
+const DASH_CACHE_DB_NAME="callcenterDashboardCacheMetaV1";
 const DASH_CACHE_DB_VERSION=1;
 const DASH_CACHE_STORE="datasets";
-const DASH_META_DOC_ID="__dashboard_meta__";
+const DASH_META_DOC_ID="dashboard-cache-meta-v1";
 const DASH_CACHEABLE_COLLECTIONS=["daily","refundDaily","mdm","consultTypes","consultPeriods","newsstart","academicSchedules","passProductSchedules"];
 let DASH_CACHE_DB_PROMISE=null;
 let DASH_REMOTE_META=null;
