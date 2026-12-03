@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- v137.1 MEGA CS DATA CENTER · 운영 통합본 -->
+<!-- v137.2 MEGA CS DATA CENTER · 운영 통합본 -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -5272,7 +5272,7 @@ const $ = id => document.getElementById(id);
 
 const pageVersionParam = window.__pageVersion || (()=>{ try { return sessionStorage.getItem("callcenterPageVersion") || ""; } catch (_) { return ""; } })();
 if (document.getElementById("pageVersion")) {
-  document.getElementById("pageVersion").textContent = "v137.1" + (pageVersionParam ? " · " + pageVersionParam : "");
+  document.getElementById("pageVersion").textContent = "v137.2" + (pageVersionParam ? " · " + pageVersionParam : "");
 }
 const count = v => Math.round(Number(v) || 0);
 const fmt = v => Math.round(Number(v)||0).toLocaleString("ko-KR");
@@ -10735,7 +10735,7 @@ function communityAggregate(rows){
 async function communityLoad(force=false){
   if(communityLoaded&&!force) return;
   try{
-    const snap=await getDocs(collection(firestore,COMMUNITY_COLLECTION));
+    const snap=await (force?getDocsFromServer(collection(firestore,COMMUNITY_COLLECTION)):getDocs(collection(firestore,COMMUNITY_COLLECTION)));
     communityRows=snap.docs.map(d=>({__id:d.id,...d.data()})).filter(r=>r.item&&r.period);
     communityRows.sort((a,b)=>String(a.year||"").localeCompare(String(b.year||""))||String(a.item).localeCompare(String(b.item))||communityMonthNo(a.period)-communityMonthNo(b.period));
     communityLoaded=true;
@@ -11045,6 +11045,8 @@ function communityRenderCharts(rows,agg,item){
   if($("communityRatioItem")) $("communityRatioItem").textContent=item==="전체"?"(전체 항목)":`(${item})`;
 }
 function communityRender(){
+  // The monthly report replaced the former sentiment dashboard. Its DOM is intentionally absent.
+  if(!$("communityKpiTotal")||!$("communityDetailBody")||!$("communityYear")||!$("communityItem"))return;
   const item=$("communityItem")?.value||"";
   const year=$("communityYear")?.value||"";
   const rows=communitySelectedMonthlyRows();
@@ -11121,20 +11123,26 @@ async function communityUpload(file,bulk=false){
       });
     });
     if(!rows.length) throw new Error("구분·연도·기간 컬럼을 확인해 주세요.");
-    for(let i=0;i<rows.length;i+=400){
-      const batch=writeBatch(firestore);
-      rows.slice(i,i+400).forEach(r=>{
-        const id=`${r.year}_${r.item}_${r.period}`.replace(/[\/\\.#$\[\]]/g,"_");
-        batch.set(doc(firestore,COMMUNITY_COLLECTION,id),{...r,updatedAt:new Date().toISOString(),uploadedBy:currentUser?.email||""},{merge:true});
-      });
-      if(bulk){megaAuth();await commitBatchSafely(batch,{quotaKey:'write',delta:Math.min(400,rows.length-i),label:'통합실적 배치'});}else await batch.commit();
+    const idFor=r=>`${r.year}_${r.item}_${r.period}`.replace(/[\/\\.#$\[\]]/g,"_");
+    let pendingRows=rows;
+    if(bulk){
+      megaAuth();const oldSnap=await getDocsFromServer(collection(firestore,COMMUNITY_COLLECTION));
+      const oldMap=new Map(oldSnap.docs.map(d=>[d.id,d.data()]));
+      pendingRows=rows.filter(r=>{const old=oldMap.get(idFor(r));return !old||Object.keys(r).some(k=>old[k]!==r[k]);});
     }
-    await dashboardWriteVersions({communityTrends:dashboardNewVersion()});
+    for(let i=0;i<pendingRows.length;i+=400){
+      const batch=writeBatch(firestore);
+      pendingRows.slice(i,i+400).forEach(r=>{
+        batch.set(doc(firestore,COMMUNITY_COLLECTION,idFor(r)),{...r,updatedAt:new Date().toISOString(),uploadedBy:currentUser?.email||""},{merge:true});
+      });
+      if(bulk){megaAuth();await commitBatchSafely(batch,{quotaKey:'write',delta:Math.min(400,pendingRows.length-i),label:'통합실적 배치'});}else await batch.commit();
+    }
+    // Refresh the version also after an unchanged retry, in case the previous upload failed after writing rows.
+    if(pendingRows.length||!DASH_REMOTE_META?.versions?.communityTrends)await dashboardWriteVersions({communityTrends:dashboardNewVersion()});
     communityLoaded=false;
     await communityLoad(true);
-    communityPopulateFilters();
-    communityRender();
-    status.textContent=`등록 완료: ${rows.length}건`;
+    if($("communityKpiTotal")&&$("communityDetailBody")&&$("communityYear")&&$("communityItem")){communityPopulateFilters();communityRender();}
+    status.textContent=`등록 완료: ${rows.length}건`+(bulk?` · 신규/변경 ${pendingRows.length}건 · 동일 ${rows.length-pendingRows.length}건`:'');
   }catch(err){
     console.error(err);
     status.textContent="등록 실패: "+(err?.message||err);
@@ -12913,7 +12921,7 @@ function megaMatchRawName(name){const n=name.normalize('NFC');return !n.startsWi
 async function megaFindRaw(handle){const found=[];for await(const entry of handle.values()){if(entry.kind==='file'&&megaMatchRawName(entry.name))found.push(await entry.getFile());}if(!found.length)throw Error('지정 폴더에 원본 파일명이 없습니다. 하위 폴더는 검색하지 않습니다.');found.sort((a,b)=>b.lastModified-a.lastModified||a.name.localeCompare(b.name));if(found.length>1&&!confirm('일치 파일 '+found.length+'개 중 최근 수정 파일을 사용합니다.\n'+found[0].name+'\n계속할까요?'))throw Error('파일 선택 취소');return found[0];}
 $('megaFolderPick').onclick=async()=>{if(megaImportBusy)return;megaInvalidate();try{const uid=megaAuth();if(!window.showDirectoryPicker)throw Error('이 브라우저는 폴더 연결을 지원하지 않습니다. 파일 직접 선택을 이용하세요.');const h=await window.showDirectoryPicker({mode:'read',id:'mega-raw-source'});if(megaAuth()!==uid)throw Error('로그인 변경');megaFolder=h;megaFolderUid=uid;let persisted=true;try{await megaFolderStore(uid,h);}catch(_){persisted=false;}$('megaFolderStatus').textContent='지정 폴더: '+h.name+(persisted?'':' (이번 접속만 기억)');$('megaDailyStatus').textContent='원데이터 자동 불러오기를 클릭하세요.';}catch(e){$('megaDailyStatus').textContent='폴더 지정: '+e.message;}};
 $('megaFolderLoad').onclick=async()=>{if(megaImportBusy)return;megaInvalidate();megaImportBusy=true;try{const uid=megaAuth();const gen=megaGeneration;if(!window.showDirectoryPicker)throw Error('폴더 연결 미지원: 파일 직접 선택을 이용하세요.');const h=megaFolderUid===uid&&megaFolder?megaFolder:await megaFolderStore(uid);if(!h)throw Error('최초 1회 원본 폴더를 지정하세요.');if(await h.queryPermission({mode:'read'})!=='granted'&&await h.requestPermission({mode:'read'})!=='granted')throw Error('폴더 읽기 권한 없음: 원본 폴더를 다시 지정하세요.');if(megaAuth()!==uid||gen!==megaGeneration)throw Error('선택 변경: 다시 실행하세요.');megaFolder=h;megaFolderUid=uid;const f=await megaFindRaw(h);if(megaAuth()!==uid||gen!==megaGeneration)throw Error('선택 변경: 다시 실행하세요.');$('megaFolderStatus').textContent='지정 폴더: '+h.name+' · '+f.name;await megaPreviewFile(f,uid,gen);}catch(e){$('megaDailyStatus').textContent='자동 불러오기: '+e.message;}finally{megaImportBusy=false;}};
-async function megaPreviewFile(f,uid,gen){const rangeKey=megaRangeKey();$('megaDailyStatus').textContent='원본 검증 및 기존 실적 비교 중…';const rows=megaReadDaily(XLSX.read(await f.arrayBuffer(),{type:'array',cellFormula:true,cellNF:true}));if(megaAuth()!==uid||gen!==megaGeneration||rangeKey!==megaRangeKey())throw Error('선택 변경: 다시 검증하세요.');const snap=await getDocsFromServer(collection(firestore,'daily'));const oldMap=new Map();for(const d of snap.docs){if(d.id===DASH_META_DOC_ID)continue;const old=d.data();if(!old.date)continue;if(!oldMap.has(old.date))oldMap.set(old.date,[]);oldMap.get(old.date).push({id:d.id,old});}const issues=rows.rawIssues||[];const items=[];let same=0;for(const r of rows){const previous=oldMap.get(r.date)||[];if(previous.length>1)throw Error(r.date+' 기존 데이터 중복 확인 필요');const old=previous[0]?.old||null,id=previous[0]?.id||r.date;const diff=megaDiff(old,r);if(!diff.length){same++;continue;}items.push({id,r,old,diff});}if(megaAuth()!==uid||gen!==megaGeneration||rangeKey!==megaRangeKey())throw Error('선택 변경: 다시 검증하세요.');const tbody=$('megaDailyRows');tbody.replaceChildren();for(const x of items){const tr=document.createElement('tr');for(const v of [x.r.date,!x.old?'신규':'변경',`${x.old?.totalQ??'—'} → ${x.r.totalQ}`,`${x.old?.phoneIn??'—'} → ${x.r.phoneIn}`,x.diff.length]){const td=document.createElement('td');td.textContent=v;tr.append(td);}tbody.append(tr);}$('megaDailyDetails').textContent=items.map(x=>x.r.date+'\n'+x.diff.map(k=>(megaFields[k]||k)+': '+(x.old?.[k]??'—')+' → '+x.r[k]).join('\n')).join('\n\n');$('megaDailyIssueBox').hidden=!issues.length;$('megaDailyIssues').textContent=issues.map(x=>x.message+' · '+(oldMap.has(x.date)?'기존 저장값 유지':'미등록 유지')).join('\n');const over=items.length>200;megaPending=over?null:{uid,items,issues};$('megaDailyStatus').textContent=`${f.name} · ${rows.length}일 검증 · 신규 ${items.filter(x=>!x.old).length} · 변경 ${items.filter(x=>x.old).length} · 동일 ${same} · 삭제 0 · 오류 제외 ${issues.length}일${rangeKey==='auto'?' · 원본 당일/미래 제외':''}${over?' · 변경 200일 초과: 기간 직접 지정 후 나누어 등록':''}`;$('megaDailySave').disabled=over||!items.length;}
+async function megaPreviewFile(f,uid,gen,bulk=false){const rangeKey=megaRangeKey();$('megaDailyStatus').textContent='원본 검증 및 기존 실적 비교 중…';const rows=megaReadDaily(XLSX.read(await f.arrayBuffer(),{type:'array',cellFormula:true,cellNF:true}));if(megaAuth()!==uid||gen!==megaGeneration||rangeKey!==megaRangeKey())throw Error('선택 변경: 다시 검증하세요.');const snap=await getDocsFromServer(collection(firestore,'daily'));const oldMap=new Map();for(const d of snap.docs){if(d.id===DASH_META_DOC_ID)continue;const old=d.data();if(!old.date)continue;if(!oldMap.has(old.date))oldMap.set(old.date,[]);oldMap.get(old.date).push({id:d.id,old});}const issues=rows.rawIssues||[];const items=[];let same=0;for(const r of rows){const previous=oldMap.get(r.date)||[];if(previous.length>1)throw Error(r.date+' 기존 데이터 중복 확인 필요');const old=previous[0]?.old||null,id=previous[0]?.id||r.date;const diff=megaDiff(old,r);if(!diff.length){same++;continue;}items.push({id,r,old,diff});}if(megaAuth()!==uid||gen!==megaGeneration||rangeKey!==megaRangeKey())throw Error('선택 변경: 다시 검증하세요.');const tbody=$('megaDailyRows');tbody.replaceChildren();for(const x of items){const tr=document.createElement('tr');for(const v of [x.r.date,!x.old?'신규':'변경',`${x.old?.totalQ??'—'} → ${x.r.totalQ}`,`${x.old?.phoneIn??'—'} → ${x.r.phoneIn}`,x.diff.length]){const td=document.createElement('td');td.textContent=v;tr.append(td);}tbody.append(tr);}$('megaDailyDetails').textContent=items.map(x=>x.r.date+'\n'+x.diff.map(k=>(megaFields[k]||k)+': '+(x.old?.[k]??'—')+' → '+x.r[k]).join('\n')).join('\n\n');$('megaDailyIssueBox').hidden=!issues.length;$('megaDailyIssues').textContent=issues.map(x=>x.message+' · '+(oldMap.has(x.date)?'기존 저장값 유지':'미등록 유지')).join('\n');const over=!bulk&&items.length>200;megaPending=over?null:{uid,items,issues};$('megaDailyStatus').textContent=`${f.name} · ${rows.length}일 검증 · 신규 ${items.filter(x=>!x.old).length} · 변경 ${items.filter(x=>x.old).length} · 동일 ${same} · 삭제 0 · 오류 제외 ${issues.length}일${rangeKey==='auto'?' · 원본 당일/미래 제외':''}${over?' · 변경 200일 초과: 기간 직접 지정 후 나누어 등록':''}`;$('megaDailySave').disabled=over||!items.length;}
 $('megaDailyPreview').onclick=async()=>{if(megaImportBusy)return;megaInvalidate();megaImportBusy=true;try{const uid=megaAuth(),f=$('megaDailyFile').files[0];if(!f)throw Error('파일을 선택하세요.');await megaPreviewFile(f,uid,megaGeneration);}catch(e){$('megaDailyStatus').textContent=e.message;}finally{megaImportBusy=false;}};
 $('megaDailySave').onclick=async()=>{if(megaImportBusy||!megaPending)return;const plan=megaPending;let committed=false;try{if(megaAuth()!==plan.uid)throw Error('로그인 변경');if(!confirm('검토 완료한 신규/변경 날짜만 반영합니다. 기존 다른 날짜는 삭제하지 않습니다.'+(plan.issues?.length?'\n검증 오류 '+plan.issues.length+'일은 저장하지 않습니다. 제외 목록을 확인했습니까?':'')+'\n계속할까요?'))return;megaImportBusy=true;$('megaDailySave').disabled=true;const changes=plan.items.filter(x=>x.diff.length);if(!changes.length)return;const version=dashboardNewVersion();let newVersions;await runTransaction(firestore,async tx=>{if(megaAuth()!==plan.uid)throw Error('로그인 변경');const metaRef=dashboardMetaRef(),meta=await tx.get(metaRef);const current=await Promise.all(changes.map(x=>tx.get(doc(firestore,'daily',x.id))));current.forEach((snap,i)=>{const x=changes[i],v=snap.exists()?snap.data():null;if((!!v)!==!!x.old||(v&&!syncRowsEqual(v,x.old)))throw Error(x.r.date+' 다른 사용자 변경 감지: 다시 검증하세요.');});newVersions={...(meta.data()?.versions||{}),daily:version};changes.forEach(x=>tx.set(doc(firestore,'daily',x.id),x.r,{merge:true}));tx.set(metaRef,{kind:'dashboardCacheMeta',versions:newVersions,updatedAt:new Date().toISOString(),updatedBy:currentUser?.email||''},{merge:true});});committed=true;megaPending=null;$('megaDailyStatus').textContent=`${changes.length}일 저장 완료 · 기존 날짜 삭제 없음 · 오류 제외 ${plan.issues?.length||0}일`;await dashboardCacheDelete('daily');await reload({force:true});}catch(e){$('megaDailyStatus').textContent=committed?'저장 완료 · 화면 새로고침 필요: '+e.message:'저장 실패: '+e.message;megaPending=null;}finally{megaImportBusy=false;$('megaDailySave').disabled=true;}};
 function megaClip(v,n=240){return vocMask(String(v??'')).slice(0,n);}
@@ -13072,17 +13080,36 @@ function mega137SaveRecords(uid,records){try{localStorage.setItem(mega137RecordK
 function mega137Rows(type){return ({daily,mdm:mdmData,refundstatus:refundDaily,consulttype:[...consultTypeData,...consultPeriodData],performance:performanceDailyRows,community:communityRows,passproduct:passProductScheduleData,academic:academicScheduleData})[type]||[];}
 async function mega137ReadMeta(){const snap=await getDocFromServer(dashboardMetaRef());const data=snap.data()||{};DASH_REMOTE_META=data;return data.versions||{};}
 async function mega137DailyCommit(uid,gen,file){
- await megaPreviewFile(file,uid,gen);const plan=megaPending;if(!plan)throw Error('변경 200일 초과 또는 검증 실패: 기간 직접 지정 후 나누어 등록하세요.');
+ await megaPreviewFile(file,uid,gen,true);const plan=megaPending;if(!plan)throw Error('원본 검증 계획 없음: 다시 불러오세요.');
  const changes=plan.items.filter(x=>x.diff.length),issues=plan.issues||[];
- if(changes.length){assertDataOperationContinue('daily','upload','write',changes.length+1);const version=dashboardNewVersion();
- await runTransaction(firestore,async tx=>{if(megaAuth()!==uid||gen!==megaGeneration)throw Error('로그인 또는 선택 변경');const ref=dashboardMetaRef(),meta=await tx.get(ref),current=await Promise.all(changes.map(x=>tx.get(doc(firestore,'daily',x.id))));current.forEach((snap,i)=>{const x=changes[i],v=snap.exists()?snap.data():null;if((!!v)!==!!x.old||(v&&!syncRowsEqual(v,x.old)))throw Error(x.r.date+' 다른 사용자 변경 감지: 재실행 필요');});changes.forEach(x=>tx.set(doc(firestore,'daily',x.id),x.r,{merge:true}));tx.set(ref,{kind:'dashboardCacheMeta',versions:{...(meta.data()?.versions||{}),daily:version},updatedAt:new Date().toISOString(),updatedBy:currentUser?.email||''},{merge:true});});
- addEstimatedUsage('write',changes.length+1);await dashboardCacheDelete('daily');await dashboardLoadCachedCollections();}
- megaPending=null;$('megaDailySave').disabled=true;$('megaDailyRows').replaceChildren();$('megaDailyDetails').textContent='';$('megaDailyStatus').textContent='일일실적 '+changes.length+'일 반영 · 기존 날짜 삭제 없음'+(issues.length?' · 오류 제외 '+issues.length+'일':'');
- return {count:changes.length,issues:issues.length};
+ let committed=0;
+ try{
+  // Full automatic import may exceed 200 changed days. Each transaction is limited to 100 days + metadata.
+  for(let i=0;i<changes.length;i+=100){
+   if(megaAuth()!==uid||gen!==megaGeneration)throw Error('로그인 또는 선택 변경');
+   const part=changes.slice(i,i+100),version=dashboardNewVersion();
+   assertDataOperationContinue('daily','upload','write',part.length+1);
+   $('megaDailyStatus').textContent='일일실적 저장 중 · '+committed+'/'+changes.length+'일';
+   await runTransaction(firestore,async tx=>{
+    if(megaAuth()!==uid||gen!==megaGeneration)throw Error('로그인 또는 선택 변경');
+    const ref=dashboardMetaRef(),meta=await tx.get(ref),current=await Promise.all(part.map(x=>tx.get(doc(firestore,'daily',x.id))));
+    current.forEach((snap,j)=>{const x=part[j],v=snap.exists()?snap.data():null;if((!!v)!==!!x.old||(v&&!syncRowsEqual(v,x.old)))throw Error(x.r.date+' 다른 사용자 변경 감지: 재실행 필요');});
+    part.forEach(x=>tx.set(doc(firestore,'daily',x.id),x.r,{merge:true}));
+    tx.set(ref,{kind:'dashboardCacheMeta',versions:{...(meta.data()?.versions||{}),daily:version},updatedAt:new Date().toISOString(),updatedBy:currentUser?.email||''},{merge:true});
+   });
+   committed+=part.length;addEstimatedUsage('write',part.length+1);
+  }
+  if(committed){await dashboardCacheDelete('daily');const loaded=await dashboardLoadCachedCollections();if(loaded?.source==='cache-offline')throw Error('저장 후 서버 재조회 필요');}
+ }catch(e){
+  if(committed){try{await dashboardCacheDelete('daily');await dashboardLoadCachedCollections();}catch(refreshError){console.warn('일일실적 부분 저장 후 재조회 실패',refreshError);}}
+  const failure=new Error('일일실적 '+committed+'/'+changes.length+'일 저장 확인 · '+String(e.message||e)+' · 재실행 시 기존 저장값과 다시 비교합니다.');failure.code=e.code;throw failure;
+ }finally{megaPending=null;$('megaDailySave').disabled=true;}
+ $('megaDailyRows').replaceChildren();$('megaDailyDetails').textContent='';$('megaDailyStatus').textContent='일일실적 '+committed+'일 반영 · 기존 날짜 삭제 없음'+(issues.length?' · 오류 제외 '+issues.length+'일':'');
+ return {count:committed,issues:issues.length};
 }
 async function mega137RunCore(file,type){
  if(type==='community'||type==='performance'){
- const id=type==='community'?'communityUploadStatus':'performanceDailyStatus';$(id).textContent='';await(type==='community'?communityUpload(file,true):performanceDailyUpload(file,true));if(!$(id).textContent.startsWith('등록 완료'))throw Error($(id).textContent||'등록 결과 확인 필요');return;
+ const id=type==='community'?'communityUploadStatus':'performanceDailyStatus';$(id).textContent='';await(type==='community'?communityUpload(file,true):performanceDailyUpload(file,true));if(!$(id).textContent.startsWith('등록 완료'))throw Error($(id).textContent||'등록 결과 확인 필요');return $(id).textContent;
  }
  ACTIVE_DATA_STATUS_TYPE=type;DATA_OP_CANCEL_FLAGS[type]=false;DATA_OP_STARTED_AT[type]=Date.now();DATA_OP_HEARTBEAT[type]=Date.now();DATA_STATUS_PROGRESS_BUCKET[type]=-1;
  try{assertDataOperationContinue(type,'upload','write',1);await writeDataStatus(type,{status:'uploading',lastAction:'upload',uploadStartedAt:dataStatusNow(),fileName:file.name,error:'',progressPct:0,progressMessage:'통합실적 파일 등록 중'});await uploadCore(file,type);if(!mega137Rows(type).length)throw Error('인식 데이터 없음');const sm=statusLocalSummary(type);await writeDataStatus(type,{status:'completed',lastAction:'upload',lastUploadAt:dataStatusNow(),uploadFinishedAt:dataStatusNow(),rowCount:sm.rowCount,minDate:sm.minDate,maxDate:sm.maxDate,error:'',progressPct:100,progressMessage:'업로드 완료',heartbeatAt:dataStatusNow()});}
@@ -13101,7 +13128,7 @@ async function mega137LoadFolder(force=false){
  const loaded=await dashboardLoadCachedCollections();if(loaded?.source==='cache-offline')throw Error('Firestore 연결 확인 필요 · 저장 중단');await mega137ReadMeta();
  }
  let ok=0,partial=0,failed=0;mega137BulkMode=true;
- try{for(const p of plans){if(megaAuth()!==uid||gen!==megaGeneration)throw Error('로그인 또는 선택 변경');const line=mega137Line(root,p.label,'읽는 중…');delete records[p.type];mega137SaveRecords(uid,records);mega137Messages=[];try{let issues=0;if(p.type==='daily'){const r=await mega137DailyCommit(uid,gen,p.f);issues=r.issues;line.textContent=p.label+' · '+r.count+'일 반영'+(issues?' · 오류 제외 '+issues+'일':'');}else{await mega137RunCore(p.f,p.type);if(p.type==='consulttype'){renderConsultType();renderConsultGradePage();}line.textContent=p.label+' · 반영 완료';if(['academic','passproduct'].includes(p.type))line.textContent+=' (AI 참고자료 전용)';}
+ try{for(const p of plans){if(megaAuth()!==uid||gen!==megaGeneration)throw Error('로그인 또는 선택 변경');const line=mega137Line(root,p.label,'읽는 중…');delete records[p.type];mega137SaveRecords(uid,records);mega137Messages=[];try{let issues=0;if(p.type==='daily'){const r=await mega137DailyCommit(uid,gen,p.f);issues=r.issues;line.textContent=p.label+' · '+r.count+'일 반영'+(issues?' · 오류 제외 '+issues+'일':'');}else{const result=await mega137RunCore(p.f,p.type);if(p.type==='consulttype'){renderConsultType();renderConsultGradePage();}line.textContent=p.label+' · '+(p.type==='community'&&result?result:'반영 완료');if(['academic','passproduct'].includes(p.type))line.textContent+=' (AI 참고자료 전용)';}
  if(megaAuth()!==uid||gen!==megaGeneration)throw Error('로그인 또는 선택 변경');const ownVersions={...(DASH_REMOTE_META?.versions||{})};versions=await mega137ReadMeta();if(issues){partial++;line.style.color='#b45309';}else{ok++;line.style.color='#166534';if(p.keys.every(k=>typeof versions[k]==='string'&&versions[k]&&versions[k]===ownVersions[k])){records[p.type]={sig:p.sig,versions:Object.fromEntries(p.keys.map(k=>[k,versions[k]])),savedAt:new Date().toISOString()};mega137SaveRecords(uid,records);}}
  }catch(e){failed++;line.textContent=p.label+' · 확인 필요: '+e.message+' (일부 저장됐을 수 있으므로 재조회 후 확인)';line.style.color='#b45309';if(e?.code==='DATA_QUOTA_GUARD'||e?.code==='DATA_OPERATION_CANCELED')break;}}}finally{mega137BulkMode=false;}
  await stats133Folder(files,force,root);if(daily.length&&daily.at(-1)?.date!==previousLatest)setDefaultRecent7Days();updateStatus();await applyFilter();renderRaw();if(currentRole==='admin')await renderDataStatusMonitor();mega137Line(root,'전체','완료 '+ok+'개 · 부분 반영 '+partial+'개 · 오류 '+failed+'개'+(plans.length>ok+partial+failed?' · 미처리 '+(plans.length-ok-partial-failed)+'개':'')+(!plans.length?' · 변경 파일 없음':''));if(daily.length)document.querySelector('.menu button[data-target="overview"]')?.click();
