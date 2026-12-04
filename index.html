@@ -5453,7 +5453,7 @@ const $ = id => document.getElementById(id);
 
 const pageVersionParam = window.__pageVersion || (()=>{ try { return sessionStorage.getItem("callcenterPageVersion") || ""; } catch (_) { return ""; } })();
 if (document.getElementById("pageVersion")) {
-  document.getElementById("pageVersion").textContent = "v138.9.1" + (pageVersionParam ? " · " + pageVersionParam : "");
+  document.getElementById("pageVersion").textContent = "v138.9.2" + (pageVersionParam ? " · " + pageVersionParam : "");
 }
 const count = v => Math.round(Number(v) || 0);
 const fmt = v => Math.round(Number(v)||0).toLocaleString("ko-KR");
@@ -13480,7 +13480,15 @@ $('megaFolderLoad').onclick=()=>usage1387Bulk(false);$('mega137Force').onclick=(
 function usage1387Fill(){const p=usageLocalSettings();for(const k of ['budget','fx','read','write','delete'])$('u1387-p-'+k).value=p[k];$('u1387-p-guard').checked=p.guard;usageLocalRender();}
 $('u1387-refresh').onclick=usage1387Fill;
 $('u1387-save').onclick=()=>{if(currentRole!=='admin')return;const p={};for(const k of ['budget','fx','read','write','delete']){const el=$('u1387-p-'+k),v=Number(el.value);if(el.value===''||!Number.isFinite(v)||v<0||(['budget','fx'].includes(k)&&v===0)){alert('비용 설정 값을 확인하세요.');return;}p[k]=v;}p.guard=$('u1387-p-guard').checked;try{localStorage.setItem(usageLocalKey()+'-settings',JSON.stringify(p));usage1387Fill();}catch(_){alert('브라우저 설정 저장 실패');}};
-new MutationObserver(()=>{const root=$('usage1387Local');if(root?.getClientRects().length&&currentRole==='admin'){usageLocalRender();if(!$('u1387-p-budget').value)usage1387Fill();}}).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class','hidden']});
+// Only observe admin visibility and role changes, never rendered usage table descendants.
+let usage13892Visible=false,usage13892Frame=0;
+function usage13892Visibility(){
+ if(usage13892Frame)return;
+ usage13892Frame=requestAnimationFrame(()=>{usage13892Frame=0;const root=$('usage1387Local');const visible=!!(root?.getClientRects().length&&currentRole==='admin');if(visible&&!usage13892Visible){usage13892Visible=true;if(!$('u1387-p-budget').value)usage1387Fill();else usageLocalRender();}else if(!visible){usage13892Visible=false;}});
+}
+const usage13892Observer=new MutationObserver(usage13892Visibility);
+for(const node of [$('admin'),document.body,$('usage1387Local')])if(node)usage13892Observer.observe(node,{attributes:true,attributeFilter:['class','hidden','style']});
+usage13892Visibility();
 
 // Preserve folder permission handle, clear only file fingerprints when changing source folder.
 const mega137Pick=$('megaFolderPick').onclick;$('megaFolderPick').onclick=async()=>{if(megaImportBusy)return;const before=megaFolder;await mega137Pick();if(megaFolder&&megaFolder!==before){try{localStorage.removeItem(mega137RecordKey(megaAuth()));}catch(_){}stats133Raw=null;stats133Sig='';stats133Fresh();}};
@@ -13561,7 +13569,11 @@ document.querySelector('.menu button[data-target="stats133"]')?.addEventListener
   }else{
     applyDashboardHoverTips();
   }
-  new MutationObserver(applyDashboardHoverTips).observe(document.documentElement,{childList:true,subtree:true});
+  let hoverTipFrame=0;
+  new MutationObserver(records=>{
+    if(hoverTipFrame||!records.some(r=>Array.from(r.addedNodes).some(n=>n.nodeType===1&&(n.matches('button,.issue-edit,.issue-delete')||n.querySelector('button,.issue-edit,.issue-delete')))))return;
+    hoverTipFrame=requestAnimationFrame(()=>{hoverTipFrame=0;applyDashboardHoverTips();});
+  }).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
 
@@ -13577,11 +13589,11 @@ document.querySelector('.menu button[data-target="stats133"]')?.addEventListener
         const t=(el.textContent||'').trim();
         if(t==='장애'){
           found=true;
-          el.classList.add('issue-category');
+          if(!el.classList.contains('issue-category')) el.classList.add('issue-category');
         }
       });
-      if(found) row.setAttribute('data-issue-category','장애');
-      else row.removeAttribute('data-issue-category');
+      if(found && row.getAttribute('data-issue-category')!=='장애') row.setAttribute('data-issue-category','장애');
+      else if(!found && row.hasAttribute('data-issue-category')) row.removeAttribute('data-issue-category');
     });
   }
   if(document.readyState==='loading'){
@@ -13589,7 +13601,8 @@ document.querySelector('.menu button[data-target="stats133"]')?.addEventListener
   }else{
     markOutageIssues();
   }
-  new MutationObserver(markOutageIssues).observe(document.documentElement,{childList:true,subtree:true});
+  const bindIssueObserver=()=>{const root=document.getElementById('issueListBody');if(root)new MutationObserver(markOutageIssues).observe(root,{childList:true,subtree:true,characterData:true});};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindIssueObserver,{once:true});else bindIssueObserver();
 })();
 </script>
 
