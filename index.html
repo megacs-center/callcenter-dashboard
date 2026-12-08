@@ -5498,7 +5498,7 @@ const $ = id => document.getElementById(id);
 
 const pageVersionParam = window.__pageVersion || (()=>{ try { return sessionStorage.getItem("callcenterPageVersion") || ""; } catch (_) { return ""; } })();
 if (document.getElementById("pageVersion")) {
-  document.getElementById("pageVersion").textContent = "v141.4" + (pageVersionParam ? " · " + pageVersionParam : "");
+  document.getElementById("pageVersion").textContent = "v141.5" + (pageVersionParam ? " · " + pageVersionParam : "");
 }
 const count = v => Math.round(Number(v) || 0);
 const fmt = v => Math.round(Number(v)||0).toLocaleString("ko-KR");
@@ -13230,6 +13230,27 @@ onAuthStateChanged(auth,()=>{v1395Invalidate();v1395Cache=null;v1395Epoch++;$('v
 $('megaAiCtxPreview').onclick=async()=>{try{v1395Invalidate();const p=aiSelectedPeriodInfo();if(!p)throw Error('분석기간을 선택하세요.');const key=v1395Key();const c=await v1395BuildContext(p);if(key!==v1395Key())throw Error('기간 또는 자료 변경: 다시 조회하세요.');megaShow('megaAi',c);v1395PreviewKey=key;v1395PreviewContext=c; }catch(e){$('megaAiCtxText').textContent=e.message;}};
 let v140VocPreview=null,v140VocApproved=null,v140VocChecking=false;
 
+// v141.5: shared validators and keyword helpers must be visible to both module-level CX functions and the local connector.
+const kw1411Catalog={
+ '메가패스':['메가패스','메가 패스','프리미엄패스','베이직패스'], '뉴스타트':['뉴스타트','뉴 스타트','newstart','뉴 스타트 패스'],
+ '교재 패키지':['교재패키지','교재 패키지','풀패키지','코어패키지','커리큘럼패키지','교재교환권','교재 교환권','교환권','중복구매','중복 구매'],
+ '폐강강좌':['폐강','판매종료강좌','판매 종료 강좌','강좌재등록','강좌 재등록','재수강'], '환불':['환불','결제취소','카드취소','캐쉬환불','캐시환불'],
+ '환급':['환급','독학100','증빙서류'], '런처 해제':['런처','런쳐','학습전용모드','학습전용기기','스마트탭','스마트태블릿','원격해제'],
+ '통합회원':['통합회원','통합 회원','엠베스트','엘리하이','회원전환'], '회원정보':['아이디','비밀번호','id/pw','로그인','회원가입','회원탈퇴'],
+ '교재 반송':['반송','반품','수취거부','회수','교재교환'], '인증 반려':['인증반려','인증 반려','서류반려','서류 반려','재제출','추가서류'],
+ '판매 종료':['판매종료','판매 종료','판매마감','가격변경','가격인상','판매기간'], '결제 오류':['결제오류','결제실패','승인실패','잔액부족','결제불가'],
+ '배송':['배송','출고','택배','배송지','미배송'], '수강 오류':['재생오류','수강불가','동영상오류','플레이어','재생불가'],
+ '할인권':['할인권','할인쿠폰','쿠폰','중복할인'], '잔여 캐쉬':['잔여캐쉬','잔여캐시','교재캐쉬','교재캐시','메가캐쉬','메가캐시'],
+ '민원·불편':['민원','미수긍','불만','컴플레인','항의','재문의','반복문의','예외처리','처리불가','오류','장애']
+};
+const kwNorm1411=x=>String(x||'').toLowerCase().replace(/[\s·_\-]/g,'');
+const kwTerms1411=k=>[k,...(kw1411Catalog[k]||[])].map(kwNorm1411).filter(Boolean);
+const kwText1411=r=>kwNorm1411((r.question||'')+' '+(r.answer||''));
+const kwMatch1411=(text,k)=>kwTerms1411(k).some(t=>text.includes(t));
+const kwSignal1411=r=>/민원|미수긍|불만|항의|재문의|반복\s*문의|장애|오류|예외\s*처리|반려|재제출|처리\s*불가/.test((r.question||'')+' '+(r.answer||''));
+const count42=n=>Number.isSafeInteger(n)&&n>=0;
+function label42(k){if(typeof k!=='string'||k.length<2||k.length>35||!/[가-힣a-z]/i.test(k)||/[<>@\[\]{}]|\d{4,}/.test(k)||vocMask(k)!==k)throw Error('키워드 형식/가림 검증 실패');return k;}
+
 const CX143_HEADS=['주요 문의 및 발생 배경','주요 상담내용 심층분석','신규·특이사항 및 이상징후','즉시 조치 및 근본 개선','보고용 3줄 요약'];
 function cx143Shift(s,n){const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
 function cx143CompareText(mode){return mode==='weekday'?'요일보정':'전년동일';}
@@ -13255,7 +13276,7 @@ function cx143Baseline(f,c,rows,ev){
  return {recentBaseline:{status:complete?'complete':'partial',windows,previous,total:metric(b.total,c.currentTotal,total,previous.total),codes,keywords,scope:'1~7일의 7/14/21/28일 전 동일요일 구간. 네 구간 및 당해 전체 등록 시만 평균/증감 산출. 영업시간·공휴일·당일 마감 미보정. 키워드 언급 기록이며 의미별 건수 아님.'},baselineSamples};
 }
 function cx143Evidence(){
- const extra=by('vocTerms').value.split(/[\n,]+/).map(vstr).filter(Boolean),selected=voc.selected.filter(r=>!r.omitted&&(r.question||r.answer));
+ const extra=$('vocTerms').value.split(/[\n,]+/).map(vstr).filter(Boolean),selected=voc.selected.filter(r=>!r.omitted&&(r.question||r.answer));
  const result=[],used=new Set(),topics=voc.stats?.focus1411?.keywords||[];
  function add(r,period,prefix){if(!r||!r.question&&!r.answer)return;const key=JSON.stringify([period,r.date,r.code,r.direction,r.question,r.answer]);if(used.has(key))return;const row={sourceRef:prefix+String(result.length+1).padStart(2,'0'),period,date:r.date,code:r.code,direction:r.direction,question:vocMask(String(r.question||''),extra).slice(0,180),answer:vocMask(String(r.answer||''),extra).slice(0,240)};if(result.length>=18||v126Bytes([...result,row])>8500)return;used.add(key);result.push(row);}
  for(const period of ['당해','전년']){
@@ -13836,23 +13857,6 @@ const oldArchivePeriod=archive1405Period;archive1405Period=function(){show1406()
 onAuthStateChanged(auth,()=>{loadSerial++;localLoaded=false;localUid='';localData=[];activeKey='';show1406();if(currentRole==='admin'&&auth.currentUser)refresh1406();});
 
 // v141.1: single-page VOC workflow and local, bounded content selection.
-const kw1411Catalog={
- '메가패스':['메가패스','메가 패스','프리미엄패스','베이직패스'], '뉴스타트':['뉴스타트','뉴 스타트','newstart','뉴 스타트 패스'],
- '교재 패키지':['교재패키지','교재 패키지','풀패키지','코어패키지','커리큘럼패키지','교재교환권','교재 교환권','교환권','중복구매','중복 구매'],
- '폐강강좌':['폐강','판매종료강좌','판매 종료 강좌','강좌재등록','강좌 재등록','재수강'], '환불':['환불','결제취소','카드취소','캐쉬환불','캐시환불'],
- '환급':['환급','독학100','증빙서류'], '런처 해제':['런처','런쳐','학습전용모드','학습전용기기','스마트탭','스마트태블릿','원격해제'],
- '통합회원':['통합회원','통합 회원','엠베스트','엘리하이','회원전환'], '회원정보':['아이디','비밀번호','id/pw','로그인','회원가입','회원탈퇴'],
- '교재 반송':['반송','반품','수취거부','회수','교재교환'], '인증 반려':['인증반려','인증 반려','서류반려','서류 반려','재제출','추가서류'],
- '판매 종료':['판매종료','판매 종료','판매마감','가격변경','가격인상','판매기간'], '결제 오류':['결제오류','결제실패','승인실패','잔액부족','결제불가'],
- '배송':['배송','출고','택배','배송지','미배송'], '수강 오류':['재생오류','수강불가','동영상오류','플레이어','재생불가'],
- '할인권':['할인권','할인쿠폰','쿠폰','중복할인'], '잔여 캐쉬':['잔여캐쉬','잔여캐시','교재캐쉬','교재캐시','메가캐쉬','메가캐시'],
- '민원·불편':['민원','미수긍','불만','컴플레인','항의','재문의','반복문의','예외처리','처리불가','오류','장애']
-};
-const kwNorm1411=x=>String(x||'').toLowerCase().replace(/[\s·_\-]/g,'');
-const kwTerms1411=k=>[k,...(kw1411Catalog[k]||[])].map(kwNorm1411).filter(Boolean);
-const kwText1411=r=>kwNorm1411((r.question||'')+' '+(r.answer||''));
-const kwMatch1411=(text,k)=>kwTerms1411(k).some(t=>text.includes(t));
-const kwSignal1411=r=>/민원|미수긍|불만|항의|재문의|반복\s*문의|장애|오류|예외\s*처리|반려|재제출|처리\s*불가/.test((r.question||'')+' '+(r.answer||''));
 function kwRank1411(rows){const m=new Map(Object.keys(kw1411Catalog).map(k=>[k,{keyword:k,now:0,old:0,cases:0}]));for(const r of rows){if(r.omitted)continue;const text=kwText1411(r);for(const [k,x] of m)if(kwMatch1411(text,k)){x[r.period==='전년'?'old':'now']+=v140Weight(r);x.cases++;}}return [...m.values()].filter(x=>x.cases).sort((a,b)=>b.now-a.now||b.old-a.old||a.keyword.localeCompare(b.keyword));}
 function kwPick1411(rows,selected,limits={cases:90,bytes:72000}){
  const available=rows.filter(r=>!r.omitted&&(r.question||r.answer));const ranked=kwRank1411(rows);const topics=selected.length?selected:ranked.slice(0,6).map(x=>x.keyword);const groups=new Map();
@@ -13895,11 +13899,9 @@ const BRIDGE42='http://127.0.0.1:18742';
 const INSTRUCTION42='실제 질문·답변과 문의 발생 배경을 중심으로 핵심 3~5개 이슈만 분석. 지정 키워드 우선, 관련 없는 이슈 확대 금지. 코드가 달라도 동일 이슈 통합. 다빈도 외 민원·미수긍·신규 가능성도 검토. 신규·해결 여부·발생 원인 단정 금지. 통계 반복 금지. 핵심 요약, 주요 질문·답변, 발생 배경 및 통계 근거, 특이사항·개선 방향, 보고용 문구에 집중.';
 const SCOPE42='SQLite 등록 전수에서 사전·유사표현 또는 직접 입력을 검색한 언급 기록 건수. 키워드 간 중복 가능. 의미상 의도별 정확 건수/고유 회원 수가 아님. 정성 분석은 선별 Q&A 한정. 미확인 날짜는 0건 아님. 통계는 상담내용 분석 근거로 사용.';
 let bridge42Token='',bridge42Uid='',bridge42Rank=null,bridge42RankKey='',bridge42Timer=null,bridge42Pending=null,bridge42Seq=0,bridge42Connecting=false,coverage42Approved=new Set();
-const count42=n=>Number.isSafeInteger(n)&&n>=0;
 const sha42=/^[a-f0-9]{64}$/;
 const focusSelection42=x=>x?.focus?.mode==='keyword'?[...(x.focus.keywords||[])]:x?[]:null;
 function sameKeywords42(a,b){if(!Array.isArray(a)||!Array.isArray(b))return a===b;return JSON.stringify(a.map(kwNorm1411).sort())===JSON.stringify(b.map(kwNorm1411).sort());}
-function label42(k){if(typeof k!=='string'||k.length<2||k.length>35||!/[가-힣a-z]/i.test(k)||/[<>@\[\]{}]|\d{4,}/.test(k)||vocMask(k)!==k)throw Error('키워드 형식/가림 검증 실패');return k;}
 function verifyCoverage42(c,p){
  if(!c||!sha42.test(c.revision)||!v140ValidDate(c.start)||!v140ValidDate(c.end)||!['date','weekday'].includes(c.mode)||c.start>c.end||c.priorStart!==vocPrior(c.start,c.mode)||c.priorEnd!==vocPrior(c.end,c.mode)||c.priorEnd>=c.start)throw Error('로컬 기간 검증 실패');
  if(p&&(c.start!==p.requested_start||c.end!==p.requested_end||c.mode!==p.compare_mode))throw Error('로컬 응답과 요청 기간 불일치');
