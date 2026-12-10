@@ -4401,7 +4401,7 @@ body{background:var(--bg);letter-spacing:-.12px}
 </div></section>
 
 <section id="ai" class="section"><div id="v145Launch" data-role="admin" style="display:none;margin:8px 0"><button id="v145Open" type="button" class="btn primary">AI 전문 운영 분석 (V3.0 최적화)</button></div><div id="v145LocalReport" data-role="admin" hidden>
-<div class="v143Header"><h2>AI 전문 운영 분석</h2><button type="button" class="btn secondary" id="v145Back">기존 분석 / 데이터 관리</button></div>
+<div class="v143Header"><h2>AI 전문 운영 분석</h2><button type="button" class="btn secondary" id="v145Back">자료 관리 / 기존 분석</button></div>
 <div class="v143Setup"><div class="v145tools"><button type="button" class="btn secondary" id="v143Connect">로컬 분석 엔진 연결</button><span id="v143Connection">미연결</span></div>
 <div class="v145tools"><label>기간 <select id="v143Preset"><option value="custom">직접 지정</option><option value="day">일간</option><option value="week">주간</option><option value="month">월간</option><option value="quarter">분기</option><option value="half">반기</option><option value="year">연간</option></select></label><label>시작 <input type="date" id="v143Start"></label><label>종료 <input type="date" id="v143End"></label><label>비교 <select id="v143Mode"><option value="none">당해만</option><option value="weekday">전년 동일요일</option><option value="date">전년 동일기간</option><option value="previous">직전 동일일수</option></select></label></div>
 <div class="v145tools"><button type="button" class="btn secondary" id="v143Plan" disabled>① 자료·기존 분석 확인 (무료)</button><label>신규 API 최대 <input type="number" id="v143Cap" min="0" max="0" value="0" step="1" style="width:75px">회</label><button type="button" class="btn primary" id="v143Run" disabled>② 전문 운영 분석 실행 / 조회</button><button type="button" class="btn secondary" id="v143Stop" disabled>중단</button></div><p id="v143PlanInfo" class="sub">기간 선택 후 사전 확인을 실행하세요.</p><p id="v145Status" role="status" class="sub">로컬 연결 프로그램을 실행하세요. 기본 호출 한도는 0회입니다.</p></div>
@@ -5503,7 +5503,7 @@ const $ = id => document.getElementById(id);
 
 const pageVersionParam = window.__pageVersion || (()=>{ try { return sessionStorage.getItem("callcenterPageVersion") || ""; } catch (_) { return ""; } })();
 if (document.getElementById("pageVersion")) {
-  document.getElementById("pageVersion").textContent = "v143.0" + (pageVersionParam ? " · " + pageVersionParam : "");
+  document.getElementById("pageVersion").textContent = "v143.0-R3" + (pageVersionParam ? " · " + pageVersionParam : "");
 }
 const count = v => Math.round(Number(v) || 0);
 const fmt = v => Math.round(Number(v)||0).toLocaleString("ko-KR");
@@ -14234,10 +14234,10 @@ function parse(text){
   if(mode==='candidates'){if(line.startsWith('- [최종 참조 미확인]')){let v=line.replace(/^- \[최종 참조 미확인\]\s*/,'');candidates.push({text:clean(v.split(/\s*\/\s*근거\s+R\d/)[0]),refs:safeRefs(v)});}continue;}
   if(mode!=='body')continue;
   if(/^## /.test(line)){section={title:clean(line.slice(3)),items:[]};sections.push(section);item=null;group='';continue;}
-  if(/^### /.test(line)){if(!section)continue;item={title:clean(line.slice(4)),refs:safeRefs(line),paragraphs:[]};section.items.push(item);group='';continue;}
+  if(/^#{3,4} /.test(line)){if(!section)continue;item={title:clean(line.replace(/^#{3,4} /,'')),refs:safeRefs(line),paragraphs:[]};section.items.push(item);group='';continue;}
   if(!section)continue;if(!item){item={title:'',refs:[],paragraphs:[]};section.items.push(item);}
-  const label=line.match(/^\*\*(주요 문의내용|실제 상담 및 처리내용|상담 및 처리내용|분석 의견|분석 및 확인사항)\*\*\s*[:：]?\s*(.*)$/);
-  if(label){group=label[1];if(!label[2])continue;item.paragraphs.push({text:clean(label[2]),bullet:false,refs:safeRefs(line),group});continue;}
+  const label=line.match(/^\*\*(주요 문의\s*내용|실제 상담 및 처리\s*내용|상담 및 처리\s*내용|분석 의견|분석 및 확인사항)\*\*\s*[:：]?\s*(.*)$/);
+  if(label){group=label[1].replace('문의 내용','문의내용').replace('처리 내용','처리내용');if(!label[2])continue;item.paragraphs.push({text:clean(label[2]),bullet:false,refs:safeRefs(line),group});continue;}
   item.paragraphs.push({text:clean(line.replace(/^[-*•]\s+/,'')),bullet:/^[-*•]\s+/.test(line),refs:safeRefs(line),group});
  }
  if(!sections.length)throw Error('보고서 본문 항목을 찾지 못했습니다.');
@@ -14247,10 +14247,13 @@ function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefi
 function countText(refs,weights){
  const ids=[...new Set(refs)];if(!ids.length||!weights)return '전체 건수 미집계';
  let cur=0,prior=0;for(const id of ids){const w=weights[id];if(!w||!Number.isSafeInteger(w.n)||w.n<1||!['current','prior'].includes(w.period))return '전체 건수 미집계';if(w.period==='current')cur+=w.n;else prior+=w.n;}
- return `참조 기록 당해 ${cur.toLocaleString()}건${prior?' · 비교 '+prior.toLocaleString()+'건':''} / 전체 미집계`;
+ return `관련 근거 당해 ${cur.toLocaleString()}건${prior?' · 비교 '+prior.toLocaleString()+'건':''} · 전체 미집계`;
 }
 function render(r,weights=null,notice='기존 보고서 · 신규 API 0회'){
- const out=q('v145ReportBody');out.replaceChildren();out.append(node('h2',r.title),...r.meta.map(x=>node('p',x,'v145meta')),node('p','원문 의미 검토 전 확정 사용 금지 · '+notice,'v145warning'),node('p','건수 기준: 전수 의미 분류가 없는 기존 자료는 미집계. 참조 기록 수는 전체 문의 건수 또는 고유 회원 수가 아니며 항목 간 중복될 수 있습니다.','v143CountNote'));
+ const out=q('v145ReportBody');out.replaceChildren();out.append(node('h2',r.title));
+ const kpis=node('div',undefined,'v143Kpis');const cur=r.meta.find(x=>x.startsWith('당해:'))||'',old=r.meta.find(x=>x.startsWith('비교:'))||'';
+ for(const [label,value,meta] of [['분석 상담기록',cur.match(/([\d,]+)건/)?.[0]||'미확인',cur],['비교 분석',old?(old.match(/([\d,]+)건/)?.[0]||'미확인'):'미실시',old]]){const cell=node('div',undefined,'v143Kpi');cell.append(node('p',label,'v143KpiLabel'),node('p',value,'v143KpiValue'));if(meta)cell.append(node('p',meta,'v145meta'));kpis.append(cell);}
+ out.append(kpis,node('p','원문 의미 검토 전 확정 사용 금지 · '+notice,'v145warning'),node('p','건수: 관련 근거 기록의 가중합이며 전체 문의건수는 미집계입니다. 항목 간 중복 가능 · 전년 비교 미확보 시 미실시.','v143CountNote'));
  for(const s of r.sections){let title=s.title.replace(/^\d+\.\s*/, '');if(title==='주요 운영 문제')title='주요 문의 및 운영 이슈';if(title==='별도의 중요 소수 발견')title='주요 특이사항 및 미인지 이슈';if(title==='핵심 종합 진단')title='종합 분석';if(title==='교차분석')title='교차분석 및 구조적 문제';if(title==='원인별 개선 우선순위와 확인 자료')title='운영 개선 및 확인사항';
   if(title==='분석 범위와 해석 기준'||title==='한계'){const d=node('details',undefined,'v143Scope');d.append(node('summary',title));for(const it of s.items)for(const p of it.paragraphs)d.append(node('p',p.text));out.append(d);continue;}
   const sec=node('section',undefined,'v145section'),isIssue=/주요 문의 및 운영 이슈/.test(title),special=/특이사항/.test(title);sec.append(node('h3',title));if(special)sec.classList.add('v145special');
@@ -14261,14 +14264,14 @@ function render(r,weights=null,notice='기존 보고서 · 신규 API 0회'){
     if(p.group!==previous){previous=p.group;op=null;list=null;if(previous){if(/분석 의견|분석 및 확인사항/.test(previous)){op=node('div',undefined,'v145opinion');op.append(node('strong','분석 의견'));article.append(op);}else{article.append(node('h5',previous==='상담 및 처리내용'?'실제 상담 및 처리내용':previous,'v143Sub'));}}}
     const target=op||article;if(p.bullet){if(!list){list=node('ul',undefined,'v143Bullets');target.append(list);}const li=node('li');li.append(node('span',p.text));if(isIssue&&p.group==='주요 문의내용')li.append(node('span',' · '+countText(p.refs,weights),'v143Count'));list.append(li);}else{list=null;target.append(node('p',p.text));}
    }
-   if(isIssue&&!it.paragraphs.some(p=>p.group))article.append(node('p','기존 자유형 분석 결과입니다. 세부 문의·답변·분석 의견의 의미별 재구성이 필요합니다.','v143CountNote'));
+   if(isIssue&&!it.paragraphs.some(p=>p.group))article.append(node('p','저장 원문형 보고서 · 별도 구조화본이 없는 항목입니다.','v143CountNote'));
    sec.append(article);
   }out.append(sec);
  }
- if(r.candidates.length){const d=node('details',undefined,'v143Candidates');d.append(node('summary',`추가 보존 후보 ${r.candidates.length}개 (검토용 · 중복 가능)`));d.append(node('p','최종 참조 미확인은 의미상 누락 확정이 아닙니다. 기존 원문 후보는 로컬 분석 폴더에 보존됩니다.'));for(const c of r.candidates)d.append(node('p',c.text));out.append(d);}
+ if(r.candidates.length){const d=node('details',undefined,'v143Candidates');d.open=false;d.append(node('summary',`내부 검증용 · 추가 보존 후보 ${r.candidates.length}개`));d.append(node('p','최종 참조 미확인은 의미상 누락 확정이 아닙니다. 기존 원문 후보는 로컬 분석 폴더에 보존됩니다.'));for(const c of r.candidates)d.append(node('p',c.text));out.append(d);}
  q('v145Copy').disabled=q('v145Print').disabled=false;
 }
-function show(on){if(on&&!authorized())return;ai.classList.toggle('v145local',on);panel.hidden=!on;q('v145Open').hidden=on;}
+function show(on){if(on&&!authorized())return;ai.classList.toggle('v145local',on);panel.hidden=!on;q('v145Open').hidden=on;q('v145Launch').classList.toggle('v143LegacyReturn',!on&&authorized());}
 function status(s){q('v145Status').textContent=s;}
 function clearReport(){report=null;owner='';q('v145File').value='';q('v145ReportBody').replaceChildren();q('v145Copy').disabled=q('v145Print').disabled=true;}
 function invalidate(){planInfo=null;q('v143PlanInfo').textContent='기간을 선택한 뒤 사전 확인을 실행하세요.';q('v143Cap').value='0';q('v143Cap').max='0';q('v143Run').disabled=true;}
@@ -14283,13 +14286,13 @@ function periodPreset(){const t=q('v143Preset').value;if(t==='custom')return;con
 q('v143Connect').onclick=async()=>{if(!authorized()||busy)return;const t=prompt('START_V143_CONNECTOR.bat 창의 연결 코드를 입력하세요.');if(!t)return;token=t.trim();invalidate();controls();try{const h=await call('health',{});q('v143Connection').textContent='연결 완료 · '+h.engine+' · 병렬 '+h.workers+'개'+(h.key_configured?'':' · 무료 조회 전용');status('연결 완료. 분석기간을 선택하세요.');if(h.active_job){job=h.active_job;busy=true;controls();pollJob();}}catch(e){token='';q('v143Connection').textContent='연결 실패 · 연결 프로그램 및 브라우저 로컬 네트워크 권한 확인';status(e.message);}controls();};
 q('v143Preset').onchange=()=>{periodPreset();controls();};q('v143Start').onchange=()=>{periodPreset();invalidate();controls();};for(const id of ['v143End','v143Mode'])q(id).onchange=()=>{if(id==='v143End')q('v143Preset').value='custom';invalidate();controls();};
 q('v143Plan').onclick=async()=>{if(busy)return;busy=true;invalidate();controls();status('원본 자료 및 저장 결과 확인 중 · API 0회');try{const r=await call('plan',request());planInfo=r;const p=r.plan,v=r.reuse;q('v143Cap').max=String(v.new_upper);q('v143Cap').value='0';q('v143PlanInfo').textContent=Object.entries(p.coverage).map(([k,c])=>`${k==='current'?'당해':'비교'} ${c.start} ~ ${c.end}: ${c.records.toLocaleString()}건 · ${c.registered}/${c.expected}일 확보`).join(' / ')+` · ${v.complete?'동일 완료 보고서 있음 · API 0회':v.historical_available?'과거 저장 보고서 있음 · API 0회 (현재 자료와 구분)':`캐시 ${v.leaf_hits}/${v.leaf_calls}묶음 · 신규 호출 상한 ${v.new_upper}회`}`;status(v.complete?'기존 보고서 조회 가능':v.historical_available?'과거 저장 보고서 조회 가능 · '+(v.history_note||'저장 자료 기준')+' · 0회 유지':v.history_errors?.length?'저장 보고서 검증 실패 · '+v.history_errors.join(' / '):'신규 분석은 호출 한도를 직접 설정한 후 실행하세요. 기본 0회(무료).');}catch(e){status(e.message);}finally{busy=false;controls();}};
-async function pollJob(){if(!busy||!job)return;try{const j=await call('status',{job});status(`${j.message} · ${Math.floor(j.seconds)}초`);if(j.state==='running'){poll=setTimeout(pollJob,1000);return;}if(j.state==='done'){try{const r=j.report;report=parse(r.draft);owner=auth.currentUser.uid;render(report,r.reference_weights,r.historical?'과거 저장 보고서 · 현재 원문 신규 분석 아님 · '+(r.history_note||'저장 자료 기준')+' · API 0회':r.reused?'기존 분석 재사용 · API 0회':`이번 신규 API ${r.new_calls}회`);status(`보고서 표시 완료 · 이번 신규 API ${r.new_calls}회 · 로컬 저장`);}catch(e){status('분석 결과는 로컬에 저장됨 · 화면 변환 오류: '+e.message);}}else status('분석 미완료 · '+j.message);busy=false;job='';invalidate();controls();}catch(e){status('연결 확인 필요 · '+e.message+' · 연결 유지 시 재조회합니다.');if(busy&&token&&authorized())poll=setTimeout(pollJob,3000);}}
+async function pollJob(){if(!busy||!job)return;try{const j=await call('status',{job});status(`${j.message} · ${Math.floor(j.seconds)}초`);if(j.state==='running'){poll=setTimeout(pollJob,1000);return;}if(j.state==='done'){try{const r=j.report;report=parse(r.draft);owner=auth.currentUser.uid;render(report,r.reference_weights,r.historical?'과거 저장 보고서 · '+(r.editorial_view?'보고용 재구성 · ':'')+'현재 원문 신규 분석 아님 · '+(r.history_note||'저장 자료 기준')+' · API 0회':r.reused?(r.editorial_view?'기존 분석 재사용 · 보고용 재구성 · API 0회':'기존 분석 재사용 · API 0회'):`이번 신규 API ${r.new_calls}회`);status(`보고서 표시 완료 · 이번 신규 API ${r.new_calls}회 · 로컬 저장${r.editorial_view?' · 보고용 재구성 적용':''}${r.editorial_note?' · '+r.editorial_note:''}`);}catch(e){status('분석 결과는 로컬에 저장됨 · 화면 변환 오류: '+e.message);}}else status('분석 미완료 · '+j.message);busy=false;job='';invalidate();controls();}catch(e){status('연결 확인 필요 · '+e.message+' · 연결 유지 시 재조회합니다.');if(busy&&token&&authorized())poll=setTimeout(pollJob,3000);}}
 q('v143Run').onclick=async()=>{if(busy||!planInfo)return;const cap=Number(q('v143Cap').value);if(!Number.isSafeInteger(cap)||cap<0||cap>planInfo.reuse.new_upper){status('호출 한도 확인');return;}if(cap>0&&!planInfo.key_configured){status('API Key가 설정되어 있지 않습니다. 로컬 연결 프로그램에서 설정하세요.');return;}if(!confirm(cap>0?`최대 신규 API ${cap}회 · 비식별 자료 외부 API 전송에 대한 사내 승인을 확인했습니다. 실행할까요?`:'신규 API 호출 0회로 저장 결과 조회/복구를 실행할까요?'))return;busy=true;clearReport();controls();try{const j=await call('run',{ticket:planInfo.ticket,cap,approved:true});job=j.job;controls();pollJob();}catch(e){status(e.message);busy=false;invalidate();controls();}};
 q('v143Stop').onclick=async()=>{if(!job)return;try{const r=await call('stop',{job});status(r.message);}catch(e){status(e.message);}};
 q('v145Open').onclick=()=>{legacy=false;show(true);};q('v145Back').onclick=()=>{legacy=true;show(false);};q('v145Clear').onclick=()=>{if(!busy){clearReport();status('화면 초기화 · 저장 파일은 유지됩니다.');}};
 q('v145File').onchange=async()=>{if(!authorized()||busy)return;const f=q('v145File').files[0];if(!f)return;const uid=auth.currentUser.uid,id=++serial;try{if(f.size>8*1024*1024)throw Error('8MB 이하의 보고서 TXT만 지원합니다.');const t=await f.text();if(id!==serial||!authorized()||auth.currentUser.uid!==uid)return;report=parse(t);owner=uid;render(report);status('TXT 보고서 불러오기 완료 · API 0회');}catch(e){if(id===serial){clearReport();status(e.message);}}};
 function printable(){const x=q('v145ReportBody').cloneNode(true);x.querySelectorAll('details').forEach(d=>d.remove());return x;}
-q('v145Copy').onclick=async()=>{if(!authorized()||owner!==auth.currentUser.uid||!report)return;const x=printable();const txt=[...x.querySelectorAll('h2,h3,h4,h5,p,li')].map(n=>n.tagName==='LI'?'• '+n.textContent:n.textContent+(n.tagName==='H4'&&n.nextElementSibling?' · '+n.nextElementSibling.textContent:'')).join('\n\n');try{await navigator.clipboard.writeText(txt);status('보고용 텍스트 복사 완료');}catch{status('클립보드 권한 제한 · 화면에서 직접 복사하세요.');}};
+q('v145Copy').onclick=async()=>{if(!authorized()||owner!==auth.currentUser.uid||!report)return;const x=printable();const txt=[...x.querySelectorAll('h2,h3,h4,h5,p,li,.v145opinion > strong')].map(n=>n.tagName==='LI'?'• '+n.textContent:n.textContent+(n.tagName==='H4'&&n.nextElementSibling?' · '+n.nextElementSibling.textContent:'')).join('\n\n');try{await navigator.clipboard.writeText(txt);status('보고용 텍스트 복사 완료');}catch{status('클립보드 권한 제한 · 화면에서 직접 복사하세요.');}};
 q('v145Print').onclick=()=>{if(authorized()&&owner===auth.currentUser.uid&&report)window.print();};
 const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'});q('v143Start').value=q('v143End').value=today;controls();
 new MutationObserver(()=>{if(ai.classList.contains('active')&&authorized()&&!legacy&&!ai.classList.contains('v145local'))show(true);}).observe(ai,{attributes:true,attributeFilter:['class']});
@@ -14958,7 +14961,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pinned)close()});
 @media(max-width:700px){#v145LocalReport .v143Bullets li .v143Count{float:none;display:block;margin-left:0}}
 
 #v145LocalReport[hidden],#v145Open[hidden]{display:none!important}
-#ai.v145local>:not(#v145LocalReport):not(style){display:none!important}
+#ai#ai.v145local > :not(#v145LocalReport):not(style),#ai#ai.v145local #main1411,#ai#ai.v145local #u1402,#ai#ai.v145local #u1404Actions,#ai#ai.v145local #phase146,#ai#ai.v145local #v1406Register{display:none!important}
+#ai:not(.v145local) #v145Launch.v143LegacyReturn{display:block!important}
+#v145LocalReport .v143Kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:#f4f6f8;padding:12px 16px;margin:12px 0;border-radius:6px}#v145LocalReport .v143KpiLabel{font-size:13px;color:#52657c;margin:0 0 4px}#v145LocalReport .v143KpiValue{font-weight:700;font-size:25px;color:#173858;margin:0 0 4px}#v145LocalReport .v143Count{font-size:12px;color:#52657c} #v145LocalReport .v143Sub{font-weight:700} #v145LocalReport .v145opinion{background:#f1f4f8} #v145LocalReport .v143Candidates:not([open])>*:not(summary){display:none!important}
 #v145LocalReport{margin:10px 0;padding:18px 24px;background:#fff;border:1px solid #e0e6ef;border-radius:8px;color:#243447;box-shadow:none}
 #v145LocalReport .v145tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
 #v145LocalReport h2{color:#173858;font-size:23px;margin:20px 0 6px}
