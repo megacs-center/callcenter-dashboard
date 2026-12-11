@@ -3483,6 +3483,7 @@ body{background:var(--bg);letter-spacing:-.12px}
 #v145LocalReport .r7-detail-body p strong{color:#3d536d;display:inline-block;margin-right:4px}
 @media print{#v145LocalReport .r7-detail{break-inside:avoid;border-color:#dce3ea}}
 </style>
+<style id="r747-style">#r63Published,#r63Publish,#r63PublishBox{display:none!important}#v143Stop:disabled{display:none!important}#v145Copy:disabled,#v145Print:disabled{display:none!important}</style>
 </head>
 <body class="auth-pending">
 <div id="authGate" class="auth-gate">
@@ -5520,7 +5521,7 @@ const $ = id => document.getElementById(id);
 
 const pageVersionParam = window.__pageVersion || (()=>{ try { return sessionStorage.getItem("callcenterPageVersion") || ""; } catch (_) { return ""; } })();
 if (document.getElementById("pageVersion")) {
-  document.getElementById("pageVersion").textContent = "v143.0-R7.4.6" + (pageVersionParam ? " · " + pageVersionParam : "");
+  document.getElementById("pageVersion").textContent = "v143.0-R7.4.7" + (pageVersionParam ? " · " + pageVersionParam : "");
 }
 const count = v => Math.round(Number(v) || 0);
 const fmt = v => Math.round(Number(v)||0).toLocaleString("ko-KR");
@@ -14456,8 +14457,22 @@ function publicationText63(){const x=printable();x.querySelectorAll('.v145warnin
 q('r63Publish').onclick=()=>{if(!authorized()||!token||!report||owner!==auth.currentUser.uid||busy)return;q('r63PublishText').value=publicationText63();q('r63PublishApproved').checked=false;q('r63PublishStatus').textContent='게시 전 본문 확인 · API 0회';q('r63PublishBox').hidden=false;};q('r63PublishCancel').onclick=()=>{q('r63PublishBox').hidden=true;q('r63PublishText').value='';q('r63PublishApproved').checked=false;};
 q('r63PublishConfirm').onclick=async()=>{if(!authorized()||!token||!report||owner!==auth.currentUser.uid||busy||!q('r63PublishApproved').checked)return;const uid=auth.currentUser.uid,payload={title:report.title,period:report.meta.join(' / '),body:q('r63PublishText').value};if(!confirm('검토한 보고서를 승인된 일반 계정에 공개할까요?'))return;const btn=q('r63PublishConfirm');btn.disabled=true;try{const checked=await call('publish-check',payload);if(!checked.valid){q('r63PublishStatus').textContent='게시 차단 · '+checked.issues.map(x=>x.field+' '+x.line+'줄: '+x.types.join(', ')).join(' / ');return;}if(!authorized()||auth.currentUser.uid!==uid)throw Error('로그인 변경');await setDoc(doc(firestore,'professionalAnalysisReports',crypto.randomUUID()),{...payload,schema:'professional-report-r63',publishedAt:new Date().toISOString(),publishedByUid:uid});q('r63PublishBox').hidden=true;q('r63PublishText').value='';status('검토 보고서 게시 완료 · API 0회');await loadShared63(true);}catch(e){q('r63PublishStatus').textContent='게시 실패 · '+e.message+' · Firestore 쓰기 권한 확인';}finally{btn.disabled=false;}};
 window.r63StopBeforeLogout=async()=>{if(job&&token&&authorized())try{await call('stop',{job});}catch{}};
-window.r63ApplyRole=()=>{q('r63Withdraw').hidden=!authorized();if(!authorized()){show(false);clearReport();}else if(ai.classList.contains('active')&&!legacy){show(true);auto143();}if(ai.classList.contains('active'))loadShared63();};
-document.querySelector('.menu button[data-target="ai"]')?.addEventListener('click',()=>{if(auth.currentUser)loadShared63();});
+window.r63ApplyRole=()=>{q('r63Withdraw').hidden=!authorized();if(!authorized()){show(false);clearReport();}else if(ai.classList.contains('active')&&!legacy){show(true);auto143();}};
+document.querySelector('.menu button[data-target="ai"]')?.addEventListener('click',()=>{});
+
+const r747advanced=document.createElement('details');r747advanced.style.margin='8px 0';const r747summary=document.createElement('summary');r747summary.textContent='고급 설정 및 API 비용 관리';r747advanced.append(r747summary);
+q('v143PlanInfo').before(r747advanced);
+const r747tools=document.createElement('div');r747tools.className='v145tools';r747advanced.append(r747tools);
+for(const el of [forget143,q('v143KeySettings'),q('v145Back'),q('v143OldHistory'),q('v143Plan'),q('v143Cap').closest('label'),q('v143FreeReport'),q('v145File').closest('label')])r747tools.append(el);
+r747advanced.append(q('v143OpsDetails'),q('v143CostDetails'));
+for(const x of q('v143OpsChoices').querySelectorAll('input[value]'))x.checked=true;
+const r747coverage=document.createElement('details');const r747cs=document.createElement('summary');r747cs.textContent='상담자료 등록 현황';q('v143CoverageBox').before(r747coverage);r747coverage.append(r747cs,q('v143CoverageBox'));
+const r747run=q('v143Run').onclick,r747plan=q('v143Plan').onclick;
+q('v143Run').textContent='AI 전문 운영 분석 실행';
+q('v143Run').onclick=async()=>{if(busy||connecting||!authorized()||!token)return;await r747plan();if(!planInfo){r747advanced.open=true;return;}const v=planInfo.reuse;if(v.complete||v.legacy_report||v.historical_available||v.new_upper===0){q('v143Cap').value='0';await r747run();return;}r747advanced.open=true;q('v143CostDetails').open=true;if(planInfo.hasOps){q('v143OpsDetails').open=true;q('v143OpsRaw').open=true;}status('신규 분석 필요 · 예상 호출 및 운영자료 확인 후 한도 입력과 전송 승인, 분석 실행 버튼을 눌러 주세요.');};
+// When the operator explicitly approves the plan, use its existing guarded run handler without re-planning.
+const r747approved=document.createElement('button');r747approved.type='button';r747approved.className='btn secondary';r747approved.textContent='승인한 한도로 분석 실행';r747approved.onclick=r747run;r747tools.append(r747approved);
+
 const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'});q('v143Start').value=q('v143End').value=today;q('v143CoverageMonth').value=today.slice(0,7);controls();
 setInterval(()=>auto143(),5000);
 new MutationObserver(()=>{if(ai.classList.contains('active')&&authorized()&&!legacy&&!ai.classList.contains('v145local')){show(true);auto143();}}).observe(ai,{attributes:true,attributeFilter:['class']});
@@ -14482,13 +14497,32 @@ const r74prev=d=>{const y=+d.slice(0,4)-1,m=+d.slice(5,7),n=Math.min(+d.slice(8)
 function r74admin(){if(currentRole!=='admin'||!auth.currentUser)throw Error('관리자 로그인 필요');return auth.currentUser.uid;}
 async function r74call(action,body){if(!r74LocalCall)throw Error('로컬 커넥터 초기화 필요');return r74LocalCall(action,body);}
 function r74status(msg){R74$('r74ImportStatus').textContent=msg;}
+
+// R7.4.7 browser-only cumulative workbook reader (aggregate rows only).
+async function r747Workbook(file,channel){
+ const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:false});
+ const sheet=(name,header)=>{if(!wb.Sheets[name])throw Error(name+' 시트 없음');const rows=XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,raw:true,defval:null,blankrows:false});if(header.some((v,i)=>rows[0]?.[i]!==v))throw Error(name+' 헤더 불일치');return rows.slice(1);};
+ const txt=v=>String(v??''); const integer=v=>{if(!Number.isSafeInteger(v)||v<0)throw Error('문의량 숫자 검증 실패');return v;};
+ const date=v=>{if(typeof v==='number'){const d=XLSX.SSF.parse_date_code(v);if(!d)throw Error('일자 오류');v=`${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`;}const d=String(v).slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!Number.isFinite(Date.parse(d))||new Date(d).toISOString().slice(0,10)!==d)throw Error('일자 오류');return d;};
+ const catalog=new Map(),states=new Map(),raw=new Map(),months={};
+ for(const r of sheet('전체코드 관리',['대분류','중분류','소분류','코드','문의유형'])){if(r[3]==null)continue;const c=txt(r[3]).trim();if(!c||catalog.has(c))throw Error('상담코드 중복/누락');catalog.set(c,[r[0],r[1],r[2],r[4]].map(txt));}
+ const ok=v=>['완료','잠정'].includes(v);
+ for(const r of sheet('수집이력',['기준일자','상태','코드 수','문의량'])){if(r[0]==null)continue;const d=date(r[0]);if(states.has(d))throw Error('수집이력 날짜 중복');states.set(d,{state:r[1],total:ok(r[1])?integer(r[3]):null,count:ok(r[1])?integer(r[2]):null,updated:txt(r[5]),grades:channel==='call'&&!txt(r[4]).includes('학년 미제공')});}
+ for(const r of sheet('RAW_DATA',['기준일자','순위','대분류','중분류','소분류','코드','문의유형','문의량','고1','고2','고3','N수','기타','정보없음'])){if(r[0]==null)continue;const d=date(r[0]),c=txt(r[5]).trim(),n=integer(r[7]),st=states.get(d);if(!raw.has(d))raw.set(d,new Map());const map=raw.get(d);if(!c||map.has(c)||!st||!ok(st.state))throw Error(d+' 원천 코드/일자 중복 또는 수집상태 불일치');const g=Array.from({length:6},(_,i)=>r[i+8]==null?null:integer(r[i+8]));if(st.grades&&(g.includes(null)||g.reduce((a,b)=>a+b,0)!==n))throw Error(d+' 학년 합계 불일치');if(!catalog.has(c))catalog.set(c,[r[2],r[3],r[4],r[6]].map(txt));map.set(c,{code:c,n,...(st.grades?{g}:{})});}
+ const dates=[];let total=0,complete=0;
+ for(const d of [...states.keys()].sort()){const st=states.get(d);if(!ok(st.state))continue;const rows=raw.get(d)||new Map();if(rows.size!==st.count||[...rows.values()].reduce((a,r)=>a+r.n,0)!==st.total)throw Error(d+' 수집이력/원본 합계 불일치');const k=d.slice(0,7),m=months[k]??={channel,month:k,days:{},catalog:Object.create(null)};m.days[d]={state:st.state,total:st.total,updated:st.updated,grades:st.grades,rows:[...rows.keys()].sort().map(c=>rows.get(c)).filter(r=>r.n)};for(const c of rows.keys())m.catalog[c]=catalog.get(c);dates.push(d);total+=st.total;complete+=st.state==='완료'?1:0;}
+ const hashes={};for(const [k,m] of Object.entries(months)){const bytes=new TextEncoder().encode(r74canonical(m));hashes[k]=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');}
+ return {data:months,months:hashes,total,complete,first:dates[0]||'',last:dates.at(-1)||''};
+}
+async function r747Plan(uid){const h=megaFolderUid===uid&&megaFolder?megaFolder:await megaFolderStore(uid);if(!h||await h.queryPermission({mode:'read'})!=='granted')throw Error('원본 폴더 읽기 권한 필요 · 원본 폴더 지정 후 전체불러오기');let dir;try{dir=await (await h.getDirectoryHandle('VOC_자동수집')).getDirectoryHandle('data');}catch(e){throw Error('VOC_자동수집/data 폴더 미확보 · 기존값 유지');}const out={};for(const [ch,name] of Object.entries({call:'콜VOC통계_일별누적.xlsx',board:'게시판VOC통계_일별누적.xlsx'})){try{const fh=await dir.getFileHandle(name),f=await fh.getFile();out[ch]=await r747Workbook(f,ch);const after=await fh.getFile();if(after.lastModified!==f.lastModified||after.size!==f.size)throw Error('수집 파일 변경 중 · 다시 실행');}catch(e){out[ch]={error:e.message};}}return out;}
+
 async function r74import(force=false,auto=false){if(r74ImportBusy)return;let uid;try{uid=r74admin();}catch(e){r74status(e.message);return;}r74ImportBusy=true;const btns=['megaFolderLoad','mega137Force','r74ImportOnly'].map(R74$).filter(Boolean),old=btns.map(b=>b.disabled);btns.forEach(b=>b.disabled=true);try{
- r74status('콜·게시판 누적 Excel 검증 중 (API 0회)');const p=await r74call('voc-import-plan',{});const entries=Object.entries(p).filter(([k,v])=>!v.error);const errors=Object.entries(p).filter(([k,v])=>v.error).map(([k,v])=>k+' '+v.error);if(!entries.length)throw Error(errors.join(' / '));
+ r74status('콜·게시판 누적 Excel 검증 중 (API 0회)');const p=await r747Plan(uid);const entries=Object.entries(p).filter(([k,v])=>!v.error);const errors=Object.entries(p).filter(([k,v])=>v.error).map(([k,v])=>k+' '+v.error);if(!entries.length)throw Error(errors.join(' / '));
  const summary=entries.map(([k,v])=>(k==='call'?'콜':'게시판')+': '+v.first+' ~ '+v.last+' / '+v.complete+'일 / '+r74num(v.total)+'건').join('\n');
  if(!auto&&!confirm('VOC 집계 Firestore 공유 반영 (상담 원문 없음)\n'+summary+(errors.length?'\n제외: '+errors.join(' / '):'')+'\n신규·수정 월만 저장합니다.')){r74status('VOC 저장 취소');return;}
  let changed=0,same=0,failed=0;for(const [channel,v] of entries){for(const [month,hash] of Object.entries(v.months)){if(r74admin()!==uid)throw Error('로그인 변경');const id=channel+'_'+month,ref=doc(firestore,R74COL,id);try{
  const existing=await getDocFromServer(ref);if(!force&&existing.exists()&&existing.data().sourceHash===hash){same++;continue;}
- const incoming=await r74call('voc-import-month',{channel,month,hash});if(r74admin()!==uid)throw Error('로그인 변경');
+ const incoming=v.data[month];if(r74admin()!==uid)throw Error('로그인 변경');
  const wrote=await runTransaction(firestore,async tx=>{if(r74admin()!==uid)throw Error('로그인 변경');const snap=await tx.get(ref),old=snap.exists()?snap.data():{};if(!force&&old.sourceHash===hash)return false;const days={...(old.days||{})};for(const [d,x] of Object.entries(incoming.days)){const o=days[d];if(o&&String(o.updated)>String(x.updated))continue;if(o&&o.state==='완료'&&x.state!=='완료')continue;if(o&&o.updated===x.updated&&r74canonical(o)!==r74canonical(x))throw Error(d+' 동일 수정시각 충돌');days[d]=x;}
  const catalog={...(old.catalog||{}),...incoming.catalog};const data={schema:'voc-month-r74',channel,month,days,catalog,sourceHash:hash,updatedAt:new Date().toISOString(),updatedByUid:uid};if(new TextEncoder().encode(JSON.stringify(data)).length>800000)throw Error('월 문서 크기 초과');tx.set(ref,data);return true;});if(wrote)changed++;else same++;
  }catch(e){failed++;errors.push(id+' '+e.message);if(isQuotaError(e))throw e;}r74status(`VOC 저장 · 변경 ${changed}월 / 유지 ${same}월 / 오류 ${failed}월`);}}
@@ -14608,9 +14642,11 @@ function r744Controls(){r745Visibility();const m=R74$('consultModeSelect').value
 function r744Range(){if(R74$('consultModeSelect').value==='period')return {s:R74$('r744Start').value,e:R74$('r744End').value};const y=R74$('consultYearSelect').value,m=R74$('consultMonthSelectLive').value,last=dashboardLatestCompletedDate(),s=y+'-'+(m==='all'?'01':String(m).padStart(2,'0'))+'-01',end=m==='all'?y+'-12-31':r74end(s.slice(0,7));return {s,e:end>last?last:end};}
 function r744Init(){const y=R74$('consultYearSelect'),m=R74$('consultMonthSelectLive'),now=+r74date().slice(0,4);y.replaceChildren(...Array.from({length:now-2024},(_,i)=>r74option(String(now-i),String(now-i)+'년')));m.replaceChildren(r74option('all','전체'),...Array.from({length:12},(_,i)=>r74option(String(i+1),String(i+1)+'월')));m.value=String(Math.max(1,+dashboardLatestCompletedDate().slice(5,7)||12));for(const id of ['consultModeSelect','consultYearSelect','consultMonthSelectLive','r744Start','r744End'])R74$(id).onchange=()=>{r744Controls();r74view();};for(const [id,delta] of [['consultPrevMonthBtn',-1],['consultNextMonthBtn',1]])R74$(id).onclick=()=>{let n=Number(m.value);if(!n)n=delta<0?13:0;n+=delta;if(n<1||n>12){const yy=+y.value+(n<1?-1:1);if(![...y.options].some(o=>+o.value===yy))return;y.value=String(yy);n=n<1?12:1;}m.value=String(n);r74view();};r744Controls();}
 function r746BulkResult(){const root=R74$('mega137Results');root.querySelector('[data-r746-voc]')?.remove();const line=r74el('div',R74$('r74ImportStatus').textContent);line.dataset.r746Voc='1';root.append(line);}
-function r74init(){r744Init();R74$('r74CollectStart').value='2025-01-01';R74$('r74CollectEnd').value=new Date(Date.parse(r74date())-86400000).toISOString().slice(0,10);R74$('r74Connect').onclick=async()=>{const b=R74$('r74Connect'),i=R74$('r74ImportOnly');b.disabled=i.disabled=true;try{await r74ConnectLocal?.();}finally{b.disabled=i.disabled=false;}};R74$('r74ImportOnly').onclick=()=>r74import();R74$('r743Refresh').onclick=()=>r74view(true);R74$('r743Grade').onchange=()=>r74view();R74$('consultChannelSelect').onchange=()=>r74view();R74$('consultTrendSeriesCount').onchange=r743Trend;R74$('consultTrendYoyMode').onchange=r743Trend;for(const b of document.querySelectorAll('[data-r74-collector]'))b.onclick=()=>r74collector(b.dataset.r74Collector);const original=R74$('megaFolderLoad').onclick,force=R74$('mega137Force').onclick;R74$('megaFolderLoad').onclick=async()=>{if(r74ImportBusy)return;await original();await r74import(false);r746BulkResult();};R74$('mega137Force').onclick=async()=>{if(r74ImportBusy)return;await force();await r74import(true);r746BulkResult();};
+function r74init(){r744Init();R74$('r74CollectStart').value='2025-01-01';R74$('r74CollectEnd').value=new Date(Date.parse(r74date())-86400000).toISOString().slice(0,10);R74$('r74Connect').onclick=async()=>{const b=R74$('r74Connect'),i=R74$('r74ImportOnly');b.disabled=i.disabled=true;try{await r74ConnectLocal?.();}finally{b.disabled=i.disabled=false;}};R74$('r74ImportOnly').onclick=()=>r74import();R74$('r743Refresh').onclick=()=>r74view(true);R74$('r743Grade').onchange=()=>r74view();R74$('consultChannelSelect').onchange=()=>r74view();R74$('consultTrendSeriesCount').onchange=r743Trend;R74$('consultTrendYoyMode').onchange=r743Trend;for(const b of document.querySelectorAll('[data-r74-collector]'))b.onclick=()=>r74collector(b.dataset.r74Collector);const original=R74$('megaFolderLoad').onclick,force=R74$('mega137Force').onclick;R74$('megaFolderLoad').onclick=async()=>{if(r74ImportBusy)return;await original();if(!R74$('mega137Results').textContent.includes('저장 취소')){await r74import(false);r746BulkResult();}};R74$('mega137Force').onclick=async()=>{if(r74ImportBusy)return;await force();if(!R74$('mega137Results').textContent.includes('저장 취소')){await r74import(true);r746BulkResult();}};
  const menu=document.querySelector('.menu');menu.querySelector('button[data-target="consultgrade"]').style.display='none';menu.addEventListener('click',e=>{const id=e.target.closest('button[data-target]')?.dataset.target;if(id==='consulttype')r74view();if(id==='admin'&&r74CollectorActive)r74collector();});r74initMonthly();setInterval(()=>{if(currentRole==='admin'&&auth.currentUser&&r74CollectorActive)r74collector();},3000);onAuthStateChanged(auth,()=>{r74ViewSeq++;r743Snapshot=null;r74ViewOwner='';r74MonthCache.clear();r74CollectorActive=false;r74CollectorSeq=0;r743Clear('로그인 후 조회해 주세요.');R74$('r74CollectLog').textContent='';r74Csv=[];});}
 r74init();r741init();
+const r747launch=document.createElement('button');r747launch.type='button';r747launch.className='btn primary';r747launch.textContent='▶ 수집 엔진 실행';R74$('r74Connect').before(r747launch);r747launch.onclick=()=>R74$('v143LaunchR6').onclick();R74$('r74ImportOnly').style.display='none';
+
 
 (function bindOperationIssuesUI(){
   const run=()=>{
