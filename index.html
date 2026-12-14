@@ -2008,16 +2008,11 @@ th{position:sticky;top:0;background:#f8fafc}
 #consulttype .consult-number-sub{font-size:10px}
 #consulttype .consult-rank-table th,
 #consulttype .consult-rank-table td{padding:6px 8px;font-size:11px}
-#consulttype .consult-rank-table th:nth-child(1),
-#consulttype .consult-rank-table td:nth-child(1){width:6%!important}
-#consulttype .consult-rank-table th:nth-child(2),
-#consulttype .consult-rank-table td:nth-child(2){width:43%!important}
-#consulttype .consult-rank-table th:nth-child(3),
-#consulttype .consult-rank-table td:nth-child(3){width:18%!important}
-#consulttype .consult-rank-table th:nth-child(4),
-#consulttype .consult-rank-table td:nth-child(4){width:14%!important}
-#consulttype .consult-rank-table th:nth-child(5),
-#consulttype .consult-rank-table td:nth-child(5){width:19%!important}
+
+
+
+
+
 
 #consulttype .consult-change-grid{gap:8px;margin-bottom:0}
 #consulttype .consult-highlight-head{padding:9px 11px;font-size:11px}
@@ -5906,7 +5901,7 @@ const $ = id => document.getElementById(id);
 
 const pageVersionParam = window.__pageVersion || (()=>{ try { return sessionStorage.getItem("callcenterPageVersion") || ""; } catch (_) { return ""; } })();
 if (document.getElementById("pageVersion")) {
-  document.getElementById("pageVersion").textContent = "v143.0-R7.6.15.1" + (pageVersionParam ? " · " + pageVersionParam : "");
+  document.getElementById("pageVersion").textContent = "v143.0-R7.6.15.2" + (pageVersionParam ? " · " + pageVersionParam : "");
 }
 const count = v => Math.round(Number(v) || 0);
 const fmt = v => Math.round(Number(v)||0).toLocaleString("ko-KR");
@@ -17028,3 +17023,19 @@ body.dashboard-admin #ai:not(.r63-history-only)>:not(#v145LocalReport):not(#r63P
 (()=>{const norm=t=>t.trim().replace(/\s+/g,'');const names=new Set(['올해','전년','증감','전년대비','비중']);function apply(t){if(!t.closest('.section')||t.closest('#community')||!t.tHead||t.tHead.rows.length!==1)return;const h=[...t.tHead.rows[0].cells];if(h.some(c=>c.colSpan!==1||c.rowSpan!==1))return;const cols=h.map(c=>norm(c.textContent));for(const [i,n] of cols.entries()){if(!names.has(n))continue;h[i].classList.add('mega-num');for(const b of t.tBodies)for(const row of b.rows){if(row.cells.length!==h.length||[...row.cells].some(c=>c.colSpan!==1))continue;const c=row.cells[i];c.classList.add('mega-num');if(n==='증감'||n==='전년대비'){const v=c.textContent.trim();const parsed=Number(v.replace(/[▲▼,%p+\s]/g,''));const cls=/^[▲+]/.test(v)||v==='신규'?'mega-up':/^[▼−-]\s*\d/.test(v)?'mega-down':Number.isFinite(parsed)&&v&&parsed===0?'mega-flat':null;c.classList.remove('mega-up','mega-down','mega-flat');if(cls)c.classList.add(cls);}}}}
 let pending=false;function update(){pending=false;document.querySelectorAll('.section.active table').forEach(apply);}function schedule(){if(!pending){pending=true;requestAnimationFrame(update);}}document.addEventListener('DOMContentLoaded',()=>{schedule();new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,characterData:true});document.addEventListener('click',schedule);});})();
 </script>
+<style id="r76152-voc-table-layout">
+#consulttype .consult-panel > .tableWrap {overflow-x:auto!important;min-width:0;max-width:100%;}
+#consulttype .consult-panel > .tableWrap > table.consult-rank-table {width:100%!important;min-width:740px!important;max-width:none!important;table-layout:fixed!important;}
+#consulttype .consult-panel > .tableWrap > table.consult-rank-table :is(th,td) {box-sizing:border-box!important;padding:8px 12px!important;position:static;vertical-align:middle;}
+#consulttype .consult-panel > .tableWrap > table.consult-rank-table :is(th,td):nth-child(1) {width:5%!important;text-align:center;}
+#consulttype .consult-panel > .tableWrap > table.consult-rank-table :is(th,td):nth-child(2) {width:30%!important;text-align:left;white-space:normal;overflow-wrap:anywhere;}
+#consulttype .consult-panel > .tableWrap > table.consult-rank-table :is(th,td):nth-child(n+3) {width:13%!important;text-align:right;white-space:nowrap!important;overflow-wrap:normal;font-variant-numeric:tabular-nums;}
+#consulttype .consult-analysis-card .tableWrap,#consulttype .consult-highlight-box .tableWrap,#consulttype .consult-change-grid .tableWrap {overflow-x:auto!important;min-width:0;max-width:100%;}
+#consulttype .consult-analysis-card .consult-top-table,#consulttype .consult-highlight-box .consult-top-table,#consulttype .consult-change-grid .consult-top-table {width:100%!important;min-width:570px!important;max-width:none!important;table-layout:fixed!important;}
+#consulttype .consult-analysis-card .consult-top-table :is(th,td),#consulttype .consult-highlight-box .consult-top-table :is(th,td),#consulttype .consult-change-grid .consult-top-table :is(th,td) {box-sizing:border-box!important;padding:7px 8px!important;vertical-align:middle;}
+#consulttype .consult-analysis-card .consult-top-table :is(th,td):nth-child(1) {width:7%!important;text-align:center;}
+#consulttype .consult-analysis-card .consult-top-table :is(th,td):nth-child(2) {width:28%!important;white-space:normal;overflow-wrap:anywhere;}
+#consulttype .consult-analysis-card .consult-top-table :is(th,td):nth-child(n+3) {width:13%!important;text-align:right;white-space:nowrap!important;overflow-wrap:normal;}
+#consulttype .consult-change-grid .consult-top-table :is(th,td):nth-child(1) {width:35%!important;white-space:normal;overflow-wrap:anywhere;}
+#consulttype .consult-change-grid .consult-top-table :is(th,td):nth-child(n+2) {width:13%!important;text-align:right;white-space:nowrap!important;overflow-wrap:normal;}
+</style>
