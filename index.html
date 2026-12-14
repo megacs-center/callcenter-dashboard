@@ -4454,7 +4454,7 @@ body.dashboard-admin #ai#ai#ai#ai#ai#ai#ai > #newVoc,body.dashboard-admin #r768D
 
   <div class="consult-image-toolbar card">
     <div class="consult-image-toolbar-left">
-      <div class="consult-filter-unit" ><span class="consult-month-label">분석기준</span><select class="consult-month-select" id="consultModeSelect"><option value="monthly">월간</option><option value="period">기간별</option></select></div>
+      <div class="consult-filter-unit" ><span class="consult-month-label">분석기준</span><select class="consult-month-select" id="consultModeSelect"><option value="monthly">월별</option><option value="period">기간별</option></select></div>
       <div class="consult-filter-unit"><span class="consult-month-label">상담구분</span><select class="consult-month-select" id="consultChannelSelect"><option value="all">전체(Call+게시판)</option><option value="인바운드 상담" selected>Call</option><option value="게시판 상담">게시판</option></select></div>
       <div class="consult-mode-controls" id="consultMonthlyControls">
         <div class="consult-filter-unit"><span class="consult-month-label">분석연도</span><select class="consult-month-select" id="consultYearSelect"></select></div>
@@ -4466,7 +4466,7 @@ body.dashboard-admin #ai#ai#ai#ai#ai#ai#ai > #newVoc,body.dashboard-admin #r768D
         <input class="consult-month-select" type="date" id="r744Start" aria-label="조회 시작일"> ~ <input class="consult-month-select" type="date" id="r744End" aria-label="조회 종료일"><span class="consult-period-date" id="consultPeriodDateText" hidden>-</span>
       </div>
       <div class="consult-filter-unit" id="r766CompareWrap" hidden><span class="consult-month-label">비교기준</span><select class="consult-month-select" id="r766Compare"><option value="weekday">요일보정</option><option value="date">전년동일</option></select></div>
-      <div class="consult-filter-unit"><span class="consult-month-label">학년</span><select class="consult-month-select" id="r743Grade"><option value="all">전체</option><option>고1</option><option>고2</option><option>고3</option><option>N수</option><option>기타</option><option>정보없음</option></select></div><button type="button" class="btn primary" id="r766Search">조회</button><button type="button" class="btn secondary" id="vocV12Export">V1.2 통합분석 통계 내보내기</button><span id="vocV12Status" role="status" class="sub"></span><button type="button" class="btn secondary" id="r743Refresh" title="Firestore 원본 다시 조회">새로고침</button><span class="consult-month-help" id="consultMonthHelp">콜·게시판 VOC 누적자료 조회 대기</span>
+      <div class="consult-filter-unit"><span class="consult-month-label">학년</span><select class="consult-month-select" id="r743Grade"><option value="all">전체</option><option>고1</option><option>고2</option><option>고3</option><option>N수</option><option>기타</option><option>정보없음</option></select></div><button type="button" class="btn primary" id="r766Search">조회</button><span class="consult-month-help" id="consultMonthHelp" aria-live="polite"></span>
     </div>
   </div>
 
@@ -4481,12 +4481,12 @@ body.dashboard-admin #ai#ai#ai#ai#ai#ai#ai > #newVoc,body.dashboard-admin #r768D
   </div>
 
   <div class="card consult-panel consult-section-space">
-    <div class="consult-number-title"><span class="num-box">1</span><h3>상담유형 TOP10</h3><span class="consult-number-sub" id="consultTopShareNote">※ 비중은 선택월 기준</span></div>
-    <div class="consult-analysis-head" id="consultCompareModeWrap"><div class="consult-chart-legend-note">비교기준에 따라 TOP10 그래프와 주요 변화가 함께 변경됩니다.</div><div class="consult-filter-inline"><span class="consult-month-label">비교기준</span><select class="consult-month-select" id="consultCompareMode"><option value="prev">전월 대비</option><option value="yoy" selected>전년 대비</option></select></div></div>
+    <div class="consult-number-title"><span class="num-box">1</span><h3>상담유형 TOP10</h3></div>
+    <div class="consult-analysis-head" id="consultCompareModeWrap"><div class="consult-filter-inline"><span class="consult-month-label">비교기준</span><select class="consult-month-select" id="consultCompareMode"><option value="prev">전월 대비</option><option value="yoy" selected>전년 대비</option></select></div></div>
     <div class="tableWrap">
       <table class="consult-rank-table">
-        <thead><tr><th style="width:60px">순위</th><th>상담유형</th><th class="num" style="width:120px">건수</th><th class="num" style="width:90px">비중</th><th class="num" style="width:125px" id="consultTopCompareHead">전월 대비</th></tr></thead>
-        <tbody id="consultTop10CategoryBody"><tr><td colspan="5" style="text-align:center;color:#8a96a6;padding:22px">데이터 등록 후 표시됩니다.</td></tr></tbody>
+        <thead><tr><th style="width:60px">순위</th><th>상담유형</th><th class="num">올해</th><th class="num">전년</th><th class="num">증감</th><th class="num" id="consultTopCompareHead">전년대비</th><th class="num">비중</th></tr></thead>
+        <tbody id="consultTop10CategoryBody"><tr><td colspan="7" style="text-align:center;color:#8a96a6;padding:22px">데이터 등록 후 표시됩니다.</td></tr></tbody>
       </table>
     </div>
     <div class="consult-subchart-section">
@@ -4498,30 +4498,30 @@ body.dashboard-admin #ai#ai#ai#ai#ai#ai#ai > #newVoc,body.dashboard-admin #r768D
   </div>
 
   <div class="card consult-panel consult-section-space">
-    <div class="consult-number-title"><span class="num-box">2</span><h3 id="consultChangeTitle">전월 대비 주요 변화</h3></div>
+    <div class="consult-number-title"><span class="num-box">2</span><h3 id="consultChangeTitle">전년 대비 주요 변화</h3></div>
     <div class="consult-change-grid">
       <div class="consult-highlight-box up">
-        <div class="consult-highlight-head" id="consultIncreaseTitle">전월 대비 증가 TOP5</div>
+        <div class="consult-highlight-head" id="consultIncreaseTitle">전년 대비 증가 TOP5</div>
         <div id="consultIncreaseBody"><div class="consult-empty"><div class="consult-empty-title">전월 데이터 등록 시 표시</div></div></div>
       </div>
       <div class="consult-highlight-box down">
-        <div class="consult-highlight-head" id="consultDecreaseTitle">전월 대비 감소 TOP5</div>
+        <div class="consult-highlight-head" id="consultDecreaseTitle">전년 대비 감소 TOP5</div>
         <div id="consultDecreaseBody"><div class="consult-empty"><div class="consult-empty-title">전월 데이터 등록 시 표시</div></div></div>
       </div>
     </div>
   </div>
 
   <div class="card consult-panel consult-section-space">
-    <div class="consult-number-title"><span class="num-box">3</span><h3>상담유형 상세분석</h3><span class="consult-number-sub">(대분류 선택 시 중/소분류 TOP10 조회)</span></div>
+    <div class="consult-number-title"><span class="num-box">3</span><h3>상담유형 상세분석</h3></div>
     <div class="consult-analysis-head"><div></div><div class="consult-filter-inline"><span class="consult-month-label">대분류 선택</span><select class="consult-month-select" id="consultDrillCategorySelect"></select></div></div>
     <div class="consult-analysis-grid">
       <div class="consult-analysis-card">
         <div class="consult-analysis-card-title">중분류 TOP10</div>
-        <div class="tableWrap"><table class="consult-top-table"><thead><tr><th style="width:50px">순위</th><th>중분류</th><th class="num">건수</th><th class="num">비중</th></tr></thead><tbody id="consultMidTopBody"><tr><td colspan="4" style="text-align:center;color:#8a96a6;padding:22px">데이터 등록 후 표시됩니다.</td></tr></tbody></table></div>
+        <div class="tableWrap"><table class="consult-top-table"><thead><tr><th style="width:50px">순위</th><th>중분류</th><th class="num">올해</th><th class="num">전년</th><th class="num">증감</th><th class="num">전년대비</th><th class="num">비중</th></tr></thead><tbody id="consultMidTopBody"><tr><td colspan="7" style="text-align:center;color:#8a96a6;padding:22px">데이터 등록 후 표시됩니다.</td></tr></tbody></table></div>
       </div>
       <div class="consult-analysis-card">
         <div class="consult-analysis-card-title">소분류 TOP10</div>
-        <div class="tableWrap"><table class="consult-top-table"><thead><tr><th style="width:50px">순위</th><th>소분류</th><th class="num">건수</th><th class="num">비중</th></tr></thead><tbody id="consultSmallTopBody"><tr><td colspan="4" style="text-align:center;color:#8a96a6;padding:22px">데이터 등록 후 표시됩니다.</td></tr></tbody></table></div>
+        <div class="tableWrap"><table class="consult-top-table"><thead><tr><th style="width:50px">순위</th><th>소분류</th><th class="num">올해</th><th class="num">전년</th><th class="num">증감</th><th class="num">전년대비</th><th class="num">비중</th></tr></thead><tbody id="consultSmallTopBody"><tr><td colspan="7" style="text-align:center;color:#8a96a6;padding:22px">데이터 등록 후 표시됩니다.</td></tr></tbody></table></div>
       </div>
     </div>
   </div>
@@ -4553,7 +4553,7 @@ body.dashboard-admin #ai#ai#ai#ai#ai#ai#ai > #newVoc,body.dashboard-admin #r768D
     </div>
     <div class="consult-detail-toggle-row"><button type="button" class="btn secondary" id="consultDetailToggleBtn">상세 데이터 펼쳐보기 ▼</button></div>
     <div class="tableWrap hidden" id="consultDetailWrap">
-      <table class="consult-detail-table"><thead><tr><th>상담구분</th><th>대분류</th><th>중분류</th><th>소분류</th><th>문의유형</th><th class="num" id="consultDetailMonthHead">선택월</th><th class="num" id="consultDetailPrevHead">전월</th><th class="num">전년 대비</th><th class="num consult-monthly-yoy-col" id="consultDetailYoyHead">전년</th><th class="num consult-monthly-yoy-col">전년 대비</th></tr></thead><tbody id="consultDetailBody"><tr><td colspan="10" style="text-align:center;color:#8a96a6;padding:22px">데이터 등록 후 표시됩니다.</td></tr></tbody></table>
+      <table class="consult-detail-table"><thead><tr><th>상담구분</th><th>대분류</th><th>중분류</th><th>소분류</th><th>문의유형</th><th class="num" id="consultDetailMonthHead">올해</th><th class="num" id="consultDetailPrevHead">전년</th><th class="num">증감</th><th class="num" id="consultDetailRateHead">전년대비</th><th class="num consult-monthly-yoy-col" id="consultDetailYoyHead">전년</th><th class="num consult-monthly-yoy-col">전년 대비</th></tr></thead><tbody id="consultDetailBody"><tr><td colspan="9" style="text-align:center;color:#8a96a6;padding:22px">데이터 등록 후 표시됩니다.</td></tr></tbody></table>
     </div>
     <div class="consult-note-small" id="consultCompareNote">※ 전월 대비 증감률은 소수점 첫째자리 반올림 기준입니다.</div>
   </div>
@@ -4571,7 +4571,7 @@ body.dashboard-admin #ai#ai#ai#ai#ai#ai#ai > #newVoc,body.dashboard-admin #r768D
 
   <div class="consult-image-toolbar card grade-consult-toolbar">
     <div class="consult-image-toolbar-left">
-      <div class="consult-filter-unit"><span class="consult-month-label">분석기준</span><select class="consult-month-select" id="gradePageMode"><option value="monthly">월간</option><option value="period">특정기간</option></select></div>
+      <div class="consult-filter-unit"><span class="consult-month-label">분석기준</span><select class="consult-month-select" id="gradePageMode"><option value="monthly">월별</option><option value="period">기간별</option></select></div>
       <div class="consult-filter-unit"><span class="consult-month-label">상담구분</span><select class="consult-month-select" id="gradePageChannel" disabled><option value="인바운드 상담">CALL</option></select></div>
       <div class="consult-mode-controls" id="gradePageMonthlyControls">
         <div class="consult-filter-unit"><span class="consult-month-label">분석연도</span><select class="consult-month-select" id="gradePageYear"></select></div>
@@ -4763,7 +4763,7 @@ body.dashboard-admin #ai#ai#ai#ai#ai#ai#ai > #newVoc,body.dashboard-admin #r768D
 <style>#voc .voc-panel{padding:16px;margin:12px 0}#voc .voc-panel h3{margin:0 0 12px}#voc .voc-table{overflow:auto;max-height:440px}#voc table{min-width:0;width:100%}#voc th,#voc td{white-space:normal;overflow-wrap:anywhere;vertical-align:top;font-size:12px}#voc .voc-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}#voc input:not([type=checkbox]),#voc select,#voc textarea{border:1px solid #cbd5e1;border-radius:6px;padding:8px;max-width:100%}#vocSummary{white-space:pre-wrap;line-height:1.7}#voc .voc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:900px){#voc .voc-grid{grid-template-columns:1fr}}#voc button:disabled{opacity:.5;cursor:not-allowed}#voc .voc-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}#voc .voc-kpis .kpi{min-width:0;padding:13px}#voc .voc-kpis .kv{font-size:25px}#voc .voc-report-block{padding:12px 14px;border:1px solid #dce4ef;border-radius:8px;margin:8px 0;white-space:pre-wrap;line-height:1.65}#voc .voc-report-block h4{color:#174b86;margin:0 0 6px}#voc .voc-up{color:#b42318}#voc .voc-down{color:#1767d9}#voc details.voc-panel>summary{font-weight:700;cursor:pointer;color:#174b86} @media(max-width:900px){#voc .voc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
 <div class="detail-title">VOC Intelligence · 주요 문의 및 상담 답변 분석</div>
 <style>#voc [data-voc-pane][hidden]{display:none!important}#voc .voc-kpis .kpi{height:auto!important;min-height:78px!important;max-height:none!important;display:block!important;margin:0;padding:12px 14px!important}#voc .voc-kpis .kv{margin-top:6px;line-height:1.25;text-align:left}#voc .voc-table{max-height:none;overflow-x:auto}#voc .voc-table td,#voc .voc-table th{word-break:keep-all;overflow-wrap:break-word}#voc #vocResult table{table-layout:fixed}#voc #vocResult table th:first-child{width:8%}#voc #vocResult table th:nth-child(2){width:22%}#voc #vocResult table td{line-height:1.55;padding:9px}#voc #vocResult details{margin:8px 0}#voc .voc-results-nav{border-bottom:1px solid #dce4ef;padding-bottom:10px;margin-top:14px}#voc .voc-results-nav button.primary{background:#1767d9;color:white}#voc .voc-report-block{font-size:14px;line-height:1.65}#voc .voc-detail-notes{padding:10px 12px;background:#f6f8fc;border-radius:6px;line-height:1.65;font-size:12px}</style><div class="voc-toolbar"><button class="btn secondary" id="vocTabData">데이터 등록·AI 분석</button><button class="btn secondary" id="vocTabReport">기간별 분석·조회</button></div>
-<div class="card voc-panel" id="vocAccumPanel" data-role="admin" style="display:none"><h3>누적 데이터 기간별 분석</h3><div class="voc-toolbar"><select id="vocAccumEngine"><option value="fast">빠른 답변 분석 누적</option><option value="precise">정밀분석 누적</option></select><select id="vocPreset"><option value="custom">직접 지정</option><option value="day">일간</option><option value="week">주간 (월~일)</option><option value="month">월간</option><option value="year">연간</option></select><input type="date" id="vocAccumStart"><input type="date" id="vocAccumEnd"><select id="vocAccumMode"><option value="date">전년동일</option><option value="weekday" selected>요일보정</option></select><button class="btn primary" id="vocAccumRun">누적 결과 조회</button><button class="btn secondary" id="vocAccumAI" disabled>기간 종합 AI 분석</button></div><p id="vocAccumStatus">저장된 일별 분석만 집계합니다. 미등록 일자는 0건으로 간주하지 않습니다.</p></div>
+<div class="card voc-panel" id="vocAccumPanel" data-role="admin" style="display:none"><h3>누적 데이터 기간별 분석</h3><div class="voc-toolbar"><select id="vocAccumEngine"><option value="fast">빠른 답변 분석 누적</option><option value="precise">정밀분석 누적</option></select><select id="vocPreset"><option value="custom">직접 지정</option><option value="day">일간</option><option value="week">주간 (월~일)</option><option value="month">월별</option><option value="year">연간</option></select><input type="date" id="vocAccumStart"><input type="date" id="vocAccumEnd"><select id="vocAccumMode"><option value="date">전년동일</option><option value="weekday" selected>요일보정</option></select><button class="btn primary" id="vocAccumRun">누적 결과 조회</button><button class="btn secondary" id="vocAccumAI" disabled>기간 종합 AI 분석</button></div><p id="vocAccumStatus">저장된 일별 분석만 집계합니다. 미등록 일자는 0건으로 간주하지 않습니다.</p></div>
 <div class="card voc-panel" id="vocDataPanel" data-role="admin" style="display:none">
 <section id="vocLocalLauncher" class="voc-panel" style="border:1px solid #dce4ee;border-radius:8px;padding:16px;margin:0 0 16px;background:#f8fafc">
 <h3 style="margin:0 0 8px">01. 원본 상담이력 가림 처리 및 검증</h3>
@@ -4799,7 +4799,7 @@ body.dashboard-admin #ai#ai#ai#ai#ai#ai#ai > #newVoc,body.dashboard-admin #r768D
 <section id="r63Published" class="card" style="margin-bottom:12px"><h3>검토 완료 분석 보고서</h3><div class="v145tools" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><select id="r63ReportSelect" aria-label="게시 보고서 선택"><option value="">게시 보고서 선택</option></select><button type="button" class="btn secondary" id="r63Refresh">목록 새로고침</button><button type="button" class="btn secondary" id="r63SharedCopy" disabled>복사</button><button type="button" class="btn secondary" id="r63SharedPrint" disabled>인쇄 / PDF</button><button type="button" class="btn secondary" id="r63Withdraw" data-role="admin" hidden disabled>게시 취소</button></div><p id="r63SharedStatus" class="sub">관리자가 검토 후 게시한 보고서만 표시합니다.</p><article id="r63SharedBody"></article></section><div id="v145Launch" data-role="admin" style="display:none;margin:8px 0"><button id="v145Open" type="button" class="btn primary">VOC 분석으로 돌아가기</button></div><div id="v145LocalReport" data-role="admin" hidden>
 <div class="v143Header"><h2>VOC 분석</h2><button type="button" class="btn secondary" id="v145Back">▶ 상담자료 전처리·등록 (Python V4.8)</button><button type="button" class="btn secondary" id="v143OldHistory">과거 분석 이력</button></div>
 <div class="v143Setup"><div class="v145tools"><button type="button" class="btn primary" id="v143LaunchR6">▶ 전문 분석 엔진 실행</button><button type="button" class="btn secondary" id="v143Connect">로컬 분석 엔진 연결</button><button type="button" class="btn secondary" id="v143KeySettings">API Key 설정 (로컬)</button><span id="v143Connection">미연결</span></div>
-<div class="v145tools"><label>기간 <select id="v143Preset"><option value="custom">직접 지정</option><option value="day">일간</option><option value="week">주간</option><option value="month">월간</option><option value="quarter">분기</option><option value="half">반기</option><option value="year">연간</option></select></label><label>시작 <input type="date" id="v143Start"></label><label>종료 <input type="date" id="v143End"></label><label>비교 <select id="v143Mode"><option value="none">당해만</option><option value="weekday" selected>요일보정</option><option value="date">전년동일</option><option value="schedule">입시일정 보정</option><option value="previous">직전 동일일수</option></select></label></div>
+<div class="v145tools"><label>기간 <select id="v143Preset"><option value="custom">직접 지정</option><option value="day">일간</option><option value="week">주간</option><option value="month">월별</option><option value="quarter">분기</option><option value="half">반기</option><option value="year">연간</option></select></label><label>시작 <input type="date" id="v143Start"></label><label>종료 <input type="date" id="v143End"></label><label>비교 <select id="v143Mode"><option value="none">당해만</option><option value="weekday" selected>요일보정</option><option value="date">전년동일</option><option value="schedule">입시일정 보정</option><option value="previous">직전 동일일수</option></select></label></div>
 <div id="v143CoverageBox" style="margin:10px 0;padding:10px 12px;border:1px solid #dce4eb;background:#fff;border-radius:7px"><div class="v145tools"><strong>상담자료 등록 현황</strong><label>조회 월 <input type="month" id="v143CoverageMonth"></label><button type="button" class="btn secondary" id="v143CoverageRefresh" disabled>등록 현황 새로고침 (무료)</button></div><p id="v143CoverageStatus" class="sub" role="status">연결 후 자동 확인 · API 0회</p><div id="v143CoverageSummary" style="font-weight:600;color:#173858"></div><details id="v143CoverageDetails"><summary>일자별 등록 현황 펼쳐보기</summary><p class="sub">I/B·O/B는 상담기록의 등록 구분이며 실제 유입 채널이나 고유 회원 수가 아닙니다.</p><div style="max-height:330px;overflow:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th>일자</th><th>전체</th><th>I/B</th><th>O/B</th><th>기타</th><th>등록 상태</th></tr></thead><tbody id="v143CoverageRows"></tbody></table></div></details></div><div id="v143PrivacyBox" hidden style="margin:8px 0;padding:10px 12px;border:1px solid #e7c1bc;border-radius:6px"><strong style="color:#a52a25">운영자료 검증 결과 · 신규 전송 차단</strong><p class="sub">개인정보 의심 패턴입니다. 실제 개인정보 여부는 자료 관리자 검토가 필요합니다. 일치 원문은 여기 표시하지 않습니다. 승인 체크만으로 차단을 해제할 수 없습니다.</p><ul id="v143PrivacyList"></ul><p class="sub">해당 자료의 등록내용을 검토·가림 처리한 후 다시 확인하세요. 상담자료 등록 조회 및 기존 보고서 무료 조회는 계속 가능합니다.</p></div><details id="v143OpsDetails" style="margin:8px 0"><summary>분석 활용자료 · 기본 전체 포함 (외부 온라인 여론 수집 제외)</summary><div class="v145tools" id="v143OpsChoices"><label>
 <input id="r74IncludeVoc" type="checkbox" checked> 콜·게시판 VOC 원천통계 (기간 집계만)</label><label><input type="checkbox" checked disabled> 상담이력</label><label><input type="checkbox" value="operations" checked> 통합 운영실적</label><label><input type="checkbox" value="community" checked> 커뮤니티 등록 보고서</label><label><input type="checkbox" value="operationIssues" checked> 공지사항·주요 이슈</label><label><input type="checkbox" value="passProductSchedules" checked> 상품 판매 일정</label><label><input type="checkbox" value="academicSchedules" checked> 학사·이벤트 일정</label><label><input type="checkbox" value="refund" checked> 환불 현황</label><label><input type="checkbox" value="calendar" checked> 운영일정</label></div><p class="sub" id="v143OpsStatus">사전 확인 시 당해·비교 기간의 등록 자료를 조회합니다.</p><details id="v143OpsRaw"><summary>운영자료 상세 내용 확인 (신규 전송 승인 전 확인)</summary><pre id="v143OpsPreview" style="white-space:pre-wrap;max-height:340px;overflow:auto"></pre></details><label><input type="checkbox" id="v143OpsApproved"> 확인한 운영 참고자료의 외부 API 전송에 대해 사내 승인을 확인했습니다. (신규 분석에만 필요)</label></details><div class="v145tools"><button type="button" class="btn secondary" id="v143Plan" disabled>① 자료·기존 분석 확인 (무료)</button><label>신규 API 최대 <input type="number" id="v143Cap" min="0" max="0" value="0" step="1" style="width:75px">회</label><button type="button" class="btn primary" id="v143Run" disabled>② 전문 운영 분석 실행 / 조회</button><button type="button" class="btn secondary" id="v143FreeReport" disabled>기존 저장 보고서 무료 조회</button><button type="button" class="btn secondary" id="v143Stop" disabled>중단</button></div><details id="v143CostDetails" style="margin:6px 0"><summary>예상 토큰 및 비용 (선택)</summary><p id="v143Estimate" class="sub">사전 확인 후 표시</p><div class="v145tools"><label>입력 단가 USD / 100만 토큰 <input type="number" id="v143InputRate" min="0" step="any" placeholder="계약 단가" style="width:110px"></label><label>출력 단가 USD / 100만 토큰 <input type="number" id="v143OutputRate" min="0" step="any" placeholder="계약 단가" style="width:110px"></label></div><p id="v143CostEstimate" class="sub">단가를 입력하면 전체 계획의 보수적 비용 시나리오를 계산합니다. 실제 청구액이나 자동 비용 한도가 아닙니다.</p></details><p id="v143PlanInfo" class="sub">기간 선택 후 사전 확인을 실행하세요.</p><div id="r71Progress" hidden style="border:1px solid #d9e5f0;background:#fff;padding:10px 12px;border-radius:8px;margin:10px 0;font-size:12px;line-height:1.7"><strong id="r71Stage">분석 준비</strong><div id="r71LeafText"></div><progress id="r71LeafBar" max="100" value="0" style="width:100%;height:12px" hidden></progress><div id="r71Usage" style="color:#435c76;overflow-wrap:anywhere"></div><div id="r71Elapsed" style="color:#566b84"></div></div><p id="v145Status" role="status" class="sub" style="font-size:12px;font-weight:700;color:#264a73;overflow-wrap:anywhere">로컬 연결 프로그램을 실행하세요. 기본 호출 한도는 0회입니다.</p></div>
 <div class="v145tools v143ReportTools"><label>기존 보고서 TXT <input type="file" id="v145File" accept=".txt,.md,text/plain"></label><button type="button" class="btn secondary" id="v145Copy" disabled>보고용 복사</button><button type="button" class="btn secondary" id="v145Print" disabled>인쇄 / PDF</button><button type="button" class="btn secondary" id="v145Clear">화면 초기화</button><button type="button" class="btn primary" id="r63Publish" disabled>검토 후 게시</button></div><div id="r63PublishBox" hidden style="padding:12px;border:1px solid #ccd8e4;margin:8px 0"><strong>게시 전 최종 검토</strong><p class="sub">일반 계정에 공개되는 본문입니다. 상담원문·개인정보·내부 식별번호·검증자료를 제외하고 내용과 수치를 검토하세요.</p><textarea id="r63PublishText" rows="16" style="width:100%" aria-label="게시할 보고서 본문"></textarea><label><input type="checkbox" id="r63PublishApproved"> 내용과 수치를 검토했으며 사내 공유 승인 범위입니다.</label><div><button type="button" class="btn primary" id="r63PublishConfirm">검증 후 게시</button> <button type="button" class="btn secondary" id="r63PublishCancel">취소</button></div><p id="r63PublishStatus" class="sub"></p></div><div id="v145ReportBody"></div></div><div class="card v1401nav" data-role="admin" style="display:none"><button type="button" class="btn secondary" data-v1401-tab="manage">VOC 데이터 관리</button><button type="button" class="btn secondary" data-v1401-tab="voc">저장 보고서 (보조)</button><button type="button" class="btn primary" data-v1401-tab="ai">AI 심층분석</button></div>
@@ -5459,8 +5459,8 @@ body.dashboard-admin #ai#ai#ai#ai#ai#ai#ai > #newVoc,body.dashboard-admin #r768D
             <option value="refundstatus">환불 현황</option>
             <option value="mdm">MDM 원격</option>
             <option value="newsstart" style="display:none">뉴스타트 인증</option>
-            <option value="consulttype">상담유형 월간</option>
-            <option value="consultperiod">상담유형 특정기간</option>
+            <option value="consulttype">상담유형 월별</option>
+            <option value="consultperiod">상담유형 기간별</option>
             <option value="issues">공지사항 및 주요 이슈</option>
             <option value="academic">학사·입시 일정</option>
             <option value="passproduct">패스상품 일정</option>
@@ -5906,7 +5906,7 @@ const $ = id => document.getElementById(id);
 
 const pageVersionParam = window.__pageVersion || (()=>{ try { return sessionStorage.getItem("callcenterPageVersion") || ""; } catch (_) { return ""; } })();
 if (document.getElementById("pageVersion")) {
-  document.getElementById("pageVersion").textContent = "v143.0-R7.6.14" + (pageVersionParam ? " · " + pageVersionParam : "");
+  document.getElementById("pageVersion").textContent = "v143.0-R7.6.14.2" + (pageVersionParam ? " · " + pageVersionParam : "");
 }
 const count = v => Math.round(Number(v) || 0);
 const fmt = v => Math.round(Number(v)||0).toLocaleString("ko-KR");
@@ -10306,7 +10306,7 @@ function consultPrevAggregates(base,m){
 }
 function consultMakeChangeTable(items,emptyText,prevLabel="전월",curLabel="선택월"){
   if(!items.length) return `<div class="consult-empty"><div class="consult-empty-title">${emptyText}</div></div>`;
-  return `<div class="tableWrap"><table class="consult-top-table"><thead><tr><th>문의유형</th><th class="num">${prevLabel}</th><th class="num">${curLabel}</th><th class="num">증감률</th></tr></thead><tbody>${items.map(x=>`<tr><td><div class="consult-table-title">${consultEsc(x.r.inquiry||"-")}</div><div class="consult-rank-cat">${consultEsc(x.r.category1||"-")}</div></td><td class="num">${fmt(x.prev)}</td><td class="num"><b>${fmt(x.cur)}</b></td><td class="num"><span class="${consultRateClass(x.cur,x.prev)}">${consultRateText(x.cur,x.prev)}</span></td></tr>`).join("")}</tbody></table></div>`;
+  return `<div class="tableWrap"><table class="consult-top-table"><thead><tr><th>문의유형</th><th class="num">올해</th><th class="num">${prevLabel}</th><th class="num">증감</th><th class="num">${prevLabel}대비</th></tr></thead><tbody>${items.map(x=>`<tr><td><div class="consult-table-title">${consultEsc(x.r.inquiry||"-")}</div><div class="consult-rank-cat">${consultEsc(x.r.category1||"-")}</div></td><td class="num"><b>${fmt(x.cur)}</b></td><td class="num">${fmt(x.prev)}</td><td class="num ${consultRateClass(x.cur,x.prev)}">${x.cur-x.prev>0?"+":""}${fmt(x.cur-x.prev)}</td><td class="num"><span class="${consultRateClass(x.cur,x.prev)}">${consultRateText(x.cur,x.prev)}</span></td></tr>`).join("")}</tbody></table></div>`;
 }
 function consultDestroyChart(key){ if(charts[key]){ try{charts[key].destroy();}catch(e){} delete charts[key]; } }
 function consultRenderCategoryChart(m){
@@ -10470,18 +10470,19 @@ function renderOverviewGradeSummary(startDate,endDate){
   renderGradeModule(rows,'overview',basis,selection,months);
 }
 
+function consultSignedDelta(cur,prior){const d=Number(cur)-Number(prior);return (d>0?"+":"")+fmt(d);}
 function consultBuildTop10CategoryTable(items,total,compareMap,gradeMap=null){
-  if(!items.length) return '<tr><td colspan="5" style="text-align:center;color:#8a96a6;padding:22px">데이터가 없습니다.</td></tr>';
+  if(!items.length) return '<tr><td colspan="7" style="text-align:center;color:#8a96a6;padding:22px">데이터가 없습니다.</td></tr>';
   const body=items.map((x,i)=>{
     const base=compareMap?.get(x.name), share=total?x.value/total*100:0;
     const compareText=base===undefined?'-':`<span class="${consultRateClass(x.value,base)}">${consultRateText(x.value,base)}</span>`;
-    return `<tr><td class="consult-rank">${i+1}</td><td><b>${consultEsc(x.name)}</b></td><td class="num"><b>${fmt(x.value)}</b></td><td class="num">${share.toFixed(1)}%</td><td class="num">${compareText}</td></tr>`;
+    return `<tr><td class="consult-rank">${i+1}</td><td><b>${consultEsc(x.name)}</b></td><td class="num"><b>${fmt(x.value)}</b></td><td class="num">${base===undefined?"—":fmt(base)}</td><td class="num ${base===undefined?"":consultRateClass(x.value,base)}">${base===undefined?"—":consultSignedDelta(x.value,base)}</td><td class="num">${compareText}</td><td class="num">${share.toFixed(1)}%</td></tr>`;
   }).join('');
   const topTotal=items.reduce((s,x)=>s+(Number(x.value)||0),0);
   const topShare=total?topTotal/total*100:0;
   const baseTopTotal=compareMap && compareMap.size ? items.reduce((s,x)=>s+(Number(compareMap.get(x.name))||0),0) : null;
   const compareText=baseTopTotal===null?'-':`<span class="${consultRateClass(topTotal,baseTopTotal)}">${consultRateText(topTotal,baseTopTotal)}</span>`;
-  return body+`<tr class="consult-total-row"><td></td><td>총합계</td><td class="num">${fmt(topTotal)}</td><td class="num">${topShare.toFixed(1)}%</td><td class="num">${compareText}</td></tr>`;
+  return body+`<tr class="consult-total-row"><td></td><td>총합계</td><td class="num">${fmt(topTotal)}</td><td class="num">${baseTopTotal===null?"—":fmt(baseTopTotal)}</td><td class="num">${baseTopTotal===null?"—":consultSignedDelta(topTotal,baseTopTotal)}</td><td class="num">${compareText}</td><td class="num">${topShare.toFixed(1)}%</td></tr>`;
 }
 function consultRenderTop10Chart(items,compareMap,currentLabel,compareLabel){
   const canvas=$("consultTop10Chart"); if(!canvas) return;
@@ -10498,10 +10499,13 @@ function consultRenderTop10Chart(items,compareMap,currentLabel,compareLabel){
     options:{responsive:true,maintainAspectRatio:false,interaction:{mode:"index",intersect:false},plugins:{legend:{position:"top",align:"center",fullSize:true,labels:{boxWidth:14,boxHeight:14,font:{size:11,weight:"700"},padding:12,color:"#334155",usePointStyle:false}},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${fmt(c.parsed.y)}건`}}},scales:{x:{grid:{display:false},ticks:{font:{size:10},color:"#516074",maxRotation:30,minRotation:labels.length>=7?30:0}},y:{beginAtZero:true,grid:{color:"#e8edf4"},ticks:{font:{size:11},callback:v=>fmt(v)}}}}
   });
 }
-function consultMakeSimpleTopTable(items,labelField,emptyText){
-  if(!items.length) return `<tr><td colspan="4" style="text-align:center;color:#8a96a6;padding:22px">${emptyText}</td></tr>`;
+function consultMakeSimpleTopTable(items,labelField,emptyText,priorRows=[],keyField='',compareOK=false){
+  if(!items.length) return `<tr><td colspan="7" style="text-align:center;color:#8a96a6;padding:22px">${consultEsc(emptyText)}</td></tr>`;
   const total=items.reduce((s,x)=>s+(Number(x.value)||0),0);
-  return items.map((x,i)=>`<tr><td class="consult-rank">${i+1}</td><td><b>${consultEsc(x[labelField]||x.name||'-')}</b></td><td class="num"><b>${fmt(x.value)}</b></td><td class="num">${total?((x.value/total)*100).toFixed(1):'0.0'}%</td></tr>`).join('');
+  const priorMap=new Map(consultAggregateBy(priorRows,keyField).map(x=>[x.name,x.value]));
+  return items.map((x,i)=>{const prior=compareOK?(priorMap.get(x.name)||0):null;
+    return `<tr><td class="consult-rank">${i+1}</td><td><b>${consultEsc(x[labelField]||x.name||'-')}</b></td><td class="num"><b>${fmt(x.value)}</b></td><td class="num">${prior===null?'—':fmt(prior)}</td><td class="num ${prior===null?'':consultRateClass(x.value,prior)}">${prior===null?'—':consultSignedDelta(x.value,prior)}</td><td class="num ${prior===null?'':consultRateClass(x.value,prior)}">${prior===null?'—':consultRateText(x.value,prior)}</td><td class="num">${total?((x.value/total)*100).toFixed(1):'0.0'}%</td></tr>`;
+  }).join('');
 }
 function consultGenerateInsight(total, prevTotal, topCategory, topIncrease, topDecrease){
   if(!total) return '데이터 등록 후 핵심 특징이 표시됩니다.';
@@ -10582,7 +10586,7 @@ function renderConsultPeriod(){
   const prevTotal=r743Snapshot?.compareOK?prevRows.reduce((s,r)=>s+(Number(r._v)||0),0):null;
   const prevMap=new Map(prevRows.map(r=>[consultPeriodRowKey(r),Number(r._v)||0]));
   const categoryAgg=consultAggregateBy(active,"category1"), topCategory=categoryAgg[0]||null, top10=categoryAgg.slice(0,10);
-  const useMonthPrev=r743Snapshot.monthly&&$("consultMonthSelectLive").value!=="all"&&$("consultCompareMode").value==="prev", cmpOK=useMonthPrev?r743Snapshot.monthPrev!==null:r743Snapshot.compareOK, cmpRows=useMonthPrev?consultAggregatePeriodRows(r743Snapshot.monthPrevRows):prevRows,cmpLabel=useMonthPrev?"전월":"전년";
+  const useMonthPrev=false, cmpOK=useMonthPrev?r743Snapshot.monthPrev!==null:r743Snapshot.compareOK, cmpRows=useMonthPrev?consultAggregatePeriodRows(r743Snapshot.monthPrevRows):prevRows,cmpLabel=useMonthPrev?"전월":"전년";
   const prevCatMap=new Map(consultAggregateBy(cmpRows.filter(r=>(Number(r._v)||0)>0),"category1").map(x=>[x.name,x.value])); if(cmpOK)for(const x of categoryAgg)if(!prevCatMap.has(x.name))prevCatMap.set(x.name,0);
   const cmpMap=new Map(cmpRows.map(r=>[consultPeriodRowKey(r),Number(r._v)||0])), changeRows=new Map(curRows.map(r=>[consultPeriodRowKey(r),r]));for(const r of cmpRows)if(!changeRows.has(consultPeriodRowKey(r)))changeRows.set(consultPeriodRowKey(r),{...r,_v:0});const changes=[...changeRows.values()].map(r=>({r,cur:Number(r._v)||0,prev:cmpMap.get(consultPeriodRowKey(r))||0})).map(x=>({...x,delta:x.cur-x.prev}));
   const inc=(cmpOK?changes:[]).filter(x=>x.delta>0).sort((a,b)=>b.delta-a.delta).slice(0,5), dec=(cmpOK?changes:[]).filter(x=>x.delta<0).sort((a,b)=>a.delta-b.delta).slice(0,5);
@@ -10601,24 +10605,24 @@ function renderConsultPeriod(){
   if(r743Snapshot.monthly){const v=r743Snapshot.monthPrev; $("consultPrevLabel").textContent="전월 대비";$("consultPrevChange").textContent=v==null?"-":consultRateText(total,v);$("consultPrevChange").className=`val ${v==null?'':total>v?'up':total<v?'down':''}`;$("consultPrevSub").textContent=v==null?"전월 비교자료 미확보 / 연간 선택":"전월 "+fmt(v)+"건 대비 "+fmt(total-v)+"건";$("consultYoYLabel").textContent="전년 대비";$("consultYoYChange").style.fontSize="";$("consultYoYChange").textContent=prevTotal==null?"-":consultRateText(total,prevTotal);$("consultYoYChange").className=`val ${prevTotal==null?'':total>prevTotal?'up':total<prevTotal?'down':''}`;$("consultYoYSub").textContent=prevTotal==null?"전년 비교자료 미확보":"전년 "+fmt(prevTotal)+"건 대비 "+fmt(total-prevTotal)+"건";}
   $("consultTopCategoryKpi").textContent=topCategory?topCategory.name:"-"; $("consultTopCategoryKpiSub").textContent=topCategory?`${fmt(topCategory.value)}건 (${total?((topCategory.value/total)*100).toFixed(1):'0.0'}%)`:"-";
   $("consultTopIncreaseKpi").textContent=topIncrease?(topIncrease.r.inquiry||topIncrease.r.category1||"-"):"-"; $("consultTopIncreaseKpiSub").textContent=topIncrease?`${cmpLabel} 대비 ${consultRateText(topIncrease.cur,topIncrease.prev)}`:(cmpOK?"증가 유형 없음":cmpLabel+" 비교자료 미확보");
-  $("consultChangeTitle").textContent=cmpLabel+" 대비 주요 변화"; $("consultIncreaseTitle").textContent=cmpLabel+" 대비 증가 TOP5"; $("consultDecreaseTitle").textContent=cmpLabel+" 대비 감소 TOP5"; $("consultTopCompareHead").textContent=cmpLabel+" 대비"; $("consultCompareModeWrap")?.classList.toggle("hidden",!r743Snapshot.monthly||$("consultMonthSelectLive").value==="all"); $("consultCompareMode").onchange=renderConsultPeriod; document.querySelectorAll("#consulttype .consult-monthly-yoy-col").forEach(el=>el.classList.add("hidden"));
-  $("consultTopShareNote").textContent="※ 비중은 선택기간 기준"; $("consultDetailSectionNum").textContent="5"; $("consultCompareNote").textContent="※ 전년 비교기간 대비 증감률은 소수점 첫째자리 반올림 기준입니다.";
-  const showMonthPrev=r743Snapshot.monthly&&$("consultMonthSelectLive").value!=="all";
+  $("consultChangeTitle").textContent=cmpLabel+" 대비 주요 변화"; $("consultIncreaseTitle").textContent=cmpLabel+" 대비 증가 TOP5"; $("consultDecreaseTitle").textContent=cmpLabel+" 대비 감소 TOP5"; $("consultTopCompareHead").textContent=cmpLabel+"대비"; $("consultCompareModeWrap")?.classList.add("hidden"); $("consultCompareMode").onchange=renderConsultPeriod; document.querySelectorAll("#consulttype .consult-monthly-yoy-col").forEach(el=>el.classList.add("hidden"));
+  $("consultDetailSectionNum").textContent="5"; $("consultCompareNote").textContent="※ 전년 비교기간 대비 증감률은 소수점 첫째자리 반올림 기준입니다.";
+  const showMonthPrev=false;
   $("consultDetailMonthHead").textContent=showMonthPrev?"선택월":"올해"; $("consultDetailPrevHead").textContent=showMonthPrev?"전월":"전년";
-  $("consultDetailPrevHead").nextElementSibling.textContent=showMonthPrev?"전월 대비":"전년 대비";
+  $("consultDetailRateHead").textContent="전년대비";
   document.querySelectorAll("#consulttype .consult-monthly-yoy-col").forEach(el=>el.classList.toggle("hidden",!showMonthPrev));
   $("consultCompareNote").textContent=showMonthPrev?"※ 전월·전년 대비 증감률은 소수점 첫째자리 반올림 기준입니다.":"※ 전년 비교기간 대비 증감률은 소수점 첫째자리 반올림 기준입니다.";
   const periodGradeMap=null;
   $("consultTop10CategoryBody").innerHTML=consultBuildTop10CategoryTable(top10,total,prevCatMap,periodGradeMap);
-  const renderedSnapshot=r743Snapshot; requestAnimationFrame(()=>{if(r743Snapshot===renderedSnapshot)consultRenderTop10Chart(top10,prevCatMap,"선택기간 상담건수",cmpLabel+" 상담건수");});
-  if(cmpOK){ $("consultIncreaseBody").innerHTML=consultMakeChangeTable(inc,"증가한 문의유형이 없습니다.",cmpLabel,"선택기간"); $("consultDecreaseBody").innerHTML=consultMakeChangeTable(dec,"감소한 문의유형이 없습니다.",cmpLabel,"선택기간"); }
+  const renderedSnapshot=r743Snapshot; requestAnimationFrame(()=>{if(r743Snapshot===renderedSnapshot)consultRenderTop10Chart(top10,prevCatMap,"올해 상담건수",cmpLabel+" 상담건수");});
+  if(cmpOK){ $("consultIncreaseBody").innerHTML=consultMakeChangeTable(inc,"증가한 문의유형이 없습니다.",cmpLabel,"올해"); $("consultDecreaseBody").innerHTML=consultMakeChangeTable(dec,"감소한 문의유형이 없습니다.",cmpLabel,"올해"); }
   else { const msg='<div class="consult-empty"><div class="consult-empty-title">'+cmpLabel+' 비교자료 미확보/부분수집</div></div>'; $("consultIncreaseBody").innerHTML=msg; $("consultDecreaseBody").innerHTML=msg; }
 
   const drillSel=$("consultDrillCategorySelect"), catNames=categoryAgg.map(x=>x.name), oldDrill=drillSel?.value||"";
   if(drillSel){ drillSel.innerHTML=catNames.map(x=>`<option value="${consultEsc(x)}">${consultEsc(x)}</option>`).join(""); drillSel.value=catNames.includes(oldDrill)?oldDrill:(catNames[0]||""); drillSel.onchange=renderConsultPeriod; }
   const selectedCat=drillSel?.value||(catNames[0]||""), drillRows=active.filter(r=>(r.category1||"비회원")===selectedCat);
-  $("consultMidTopBody").innerHTML=consultMakeSimpleTopTable(consultAggregateBy(drillRows,"category2").slice(0,10),"name","중분류 데이터가 없습니다.");
-  $("consultSmallTopBody").innerHTML=consultMakeSimpleTopTable(consultAggregateBy(drillRows,"category3").slice(0,10),"name","소분류 데이터가 없습니다.");
+  $("consultMidTopBody").innerHTML=consultMakeSimpleTopTable(consultAggregateBy(drillRows,"category2").slice(0,10),"name","중분류 데이터가 없습니다.",prevRows.filter(r=>(r.category1||"비회원")===selectedCat),"category2",r743Snapshot.compareOK);
+  $("consultSmallTopBody").innerHTML=consultMakeSimpleTopTable(consultAggregateBy(drillRows,"category3").slice(0,10),"name","소분류 데이터가 없습니다.",prevRows.filter(r=>(r.category1||"비회원")===selectedCat),"category3",r743Snapshot.compareOK);
   r745Visibility(); if(r743Snapshot.monthly)r743Trend();
 
   const catFilter=$("consultCatFilter"), oldCat=catFilter.value, filterCats=[...new Set(active.map(r=>r.category1).filter(Boolean))].sort();
@@ -10644,7 +10648,7 @@ function consultGroupDetailRows(rows){
 }
 function renderConsultPeriodDetail(){
   const snap=r743Snapshot;if(!snap)return;
-  const name=$("consultPeriodSelect")?.value||"", pageChannel=consultSelectedChannel(), monthly=snap.monthly&&$("consultMonthSelectLive").value!=="all";
+  const name=$("consultPeriodSelect")?.value||"", pageChannel=consultSelectedChannel(), monthly=false;
   const curRaw=consultPeriodChannelRows(name,"올해",pageChannel), yoyRaw=consultPeriodChannelRows(name,"전년",pageChannel), monthRaw=monthly?snap.monthPrevRows:[];
   const key=r=>`${r.channel||''}|${r.code||''}`, current=new Map(curRaw.map(r=>[key(r),r])), prevByKey=new Map((monthly?monthRaw:yoyRaw).map(r=>[key(r),Number(r.count)||0])), yoyByKey=new Map(yoyRaw.map(r=>[key(r),Number(r.count)||0]));
   const prevOK=monthly?snap.monthPrev!==null:snap.compareOK;
@@ -10656,7 +10660,7 @@ function renderConsultPeriodDetail(){
   const rows=grouped.filter(r=>(r._cur>0||r._prev>0||r._yoy>0)&&(!cat||r.category1===cat)&&(!mid||r.category2===mid)&&(!small||r.category3===small)&&(!q||`${r.channel||''} ${r.inquiry||''} ${r.category1||''} ${r.category2||''} ${r.category3||''}`.toLowerCase().includes(q)));
   const filtered=rows.filter(r=>mode==="increase"?r._prev!==null&&r._cur>r._prev:mode==="decrease"?r._prev!==null&&r._cur<r._prev:mode==="new"?r._prev!==null&&r._prev===0&&r._cur>0:true).sort((a,b)=>b._cur-a._cur);
   const rate=(cur,v)=>v==null?'-':`<span class="${consultRateClass(cur,v)}">${consultRateText(cur,v)}</span>`;
-  $("consultDetailBody").innerHTML=filtered.map(r=>`<tr><td><span class="consult-badge">${consultEsc(r.channel||'-')}</span></td><td>${consultEsc(r.category1||'-')}</td><td>${consultEsc(r.category2||'-')}</td><td>${consultEsc(r.category3||'-')}</td><td>${consultEsc(r.inquiry||'-')}</td><td class="num">${fmt(r._cur)}</td><td class="num">${r._prev===null?'-':fmt(r._prev)}</td><td class="num">${rate(r._cur,r._prev)}</td><td class="num consult-monthly-yoy-col${monthly?'':' hidden'}">${r._yoy===null?'-':fmt(r._yoy)}</td><td class="num consult-monthly-yoy-col${monthly?'':' hidden'}">${rate(r._cur,r._yoy)}</td></tr>`).join("") || '<tr><td colspan="'+(monthly?10:8)+'" style="text-align:center;color:#8a96a6;padding:22px">조건에 맞는 상담유형이 없습니다.</td></tr>';
+  $("consultDetailBody").innerHTML=filtered.map(r=>`<tr><td><span class="consult-badge">${consultEsc(r.channel||'-')}</span></td><td>${consultEsc(r.category1||'-')}</td><td>${consultEsc(r.category2||'-')}</td><td>${consultEsc(r.category3||'-')}</td><td>${consultEsc(r.inquiry||'-')}</td><td class="num">${fmt(r._cur)}</td><td class="num">${r._prev===null?'-':fmt(r._prev)}</td><td class="num">${r._prev===null?"—":consultSignedDelta(r._cur,r._prev)}</td><td class="num">${rate(r._cur,r._prev)}</td><td class="num consult-monthly-yoy-col${monthly?'':' hidden'}">${r._yoy===null?'-':fmt(r._yoy)}</td><td class="num consult-monthly-yoy-col${monthly?'':' hidden'}">${rate(r._cur,r._yoy)}</td></tr>`).join("") || '<tr><td colspan="'+(monthly?11:9)+'" style="text-align:center;color:#8a96a6;padding:22px">조건에 맞는 상담유형이 없습니다.</td></tr>';
 }
 function renderConsultTypeLegacy(){
   const sel=$("consultMonthSelectLive"), channelSel=$("consultChannelSelect"), yearSel=$("consultYearSelect"), modeSel=$("consultModeSelect");
@@ -10670,7 +10674,7 @@ function renderConsultTypeLegacy(){
   $("consultPrevLabel").textContent="전월 대비"; $("consultYoYLabel").textContent="전년 대비"; $("consultYoYChange").style.fontSize="";
   $("consultCompareModeWrap")?.classList.remove("hidden");
   $("consultDetailPrevHead").textContent="전월"; document.querySelectorAll("#consulttype .consult-monthly-yoy-col").forEach(el=>el.classList.remove("hidden"));
-  $("consultTopShareNote").textContent="※ 비중은 선택월 기준"; $("consultDetailSectionNum").textContent="5"; $("consultCompareNote").textContent="※ 전월·전년 대비 증감률은 소수점 첫째자리 반올림 기준입니다.";
+  $("consultDetailSectionNum").textContent="5"; $("consultCompareNote").textContent="※ 전월·전년 대비 증감률은 소수점 첫째자리 반올림 기준입니다.";
   if(!consultTypeData.length){
     sel.innerHTML=""; yearSel.innerHTML=""; channelSel.value="all"; $("consultMonthHelp").textContent="관리자에서 월간 상담유형 Excel을 등록해 주세요."; consultRenderEmpty(); return;
   }
@@ -10744,7 +10748,7 @@ function renderConsultTypeLegacy(){
   requestAnimationFrame(()=>consultRenderTop10Chart(top10Categories,isAll?new Map():compareCatMap,isAll?"전체 상담건수":"선택월 상담건수",isAll?"비교 없음":`${compareLabel} 상담건수`));
 
   // Change sections
-  if(compareHas){ $('consultIncreaseBody').innerHTML=consultMakeChangeTable(inc,'증가한 문의유형이 없습니다.',compareLabel,'선택월'); $('consultDecreaseBody').innerHTML=consultMakeChangeTable(dec,'감소한 문의유형이 없습니다.',compareLabel,'선택월'); }
+  if(compareHas){ $('consultIncreaseBody').innerHTML=consultMakeChangeTable(inc,'증가한 문의유형이 없습니다.',compareLabel,'올해'); $('consultDecreaseBody').innerHTML=consultMakeChangeTable(dec,'감소한 문의유형이 없습니다.',compareLabel,'올해'); }
   else { const msg=`<div class="consult-empty"><div class="consult-empty-title">${isAll?'분석월을 선택하면 비교가 표시됩니다':compareLabel+' 데이터 등록 시 표시'}</div></div>`; $('consultIncreaseBody').innerHTML=msg; $('consultDecreaseBody').innerHTML=msg; }
 
   // detail analysis (mid/small top10 within chosen category)
@@ -10760,8 +10764,8 @@ function renderConsultTypeLegacy(){
   const drillRows=active.filter(r=>(r.category1||'비회원')===selectedCat);
   const midAgg=consultAggregateBy(drillRows,'category2').slice(0,10).map(x=>({name:x.name,value:x.value}));
   const smallAgg=consultAggregateBy(drillRows,'category3').slice(0,10).map(x=>({name:x.name,value:x.value}));
-  $('consultMidTopBody').innerHTML=consultMakeSimpleTopTable(midAgg,'name','중분류 데이터가 없습니다.');
-  $('consultSmallTopBody').innerHTML=consultMakeSimpleTopTable(smallAgg,'name','소분류 데이터가 없습니다.');
+  $('consultMidTopBody').innerHTML=consultMakeSimpleTopTable(midAgg,'name','중분류 데이터가 없습니다.',yoyInfo.rows.filter(r=>(r.category1||'비회원')===selectedCat),'category2',yoyInfo.has);
+  $('consultSmallTopBody').innerHTML=consultMakeSimpleTopTable(smallAgg,'name','소분류 데이터가 없습니다.',yoyInfo.rows.filter(r=>(r.category1||'비회원')===selectedCat),'category3',yoyInfo.has);
 
   // monthly trend
   consultRenderMonthlyChart(channel, available);
@@ -11184,10 +11188,10 @@ function consultRenderEmpty(){
   renderGradeModule([],'consult','학년정보 없음');
   $('consultNoData')?.classList.remove('hidden');
   ['consultTotal','consultPrevChange','consultYoYChange','consultTopCategoryKpi','consultTopIncreaseKpi'].forEach(id=>{if($(id)) $(id).textContent='-';});
-  if($('consultTop10CategoryBody')) $('consultTop10CategoryBody').innerHTML='<tr><td colspan="6" style="text-align:center;color:#8a96a6;padding:22px">관리자에서 상담유형 Excel을 등록해 주세요.</td></tr>';
-  if($('consultDetailBody')) $('consultDetailBody').innerHTML='<tr><td colspan="10" style="text-align:center;color:#8a96a6;padding:22px">데이터 등록 후 표시됩니다.</td></tr>';
-  if($('consultMidTopBody')) $('consultMidTopBody').innerHTML='<tr><td colspan="4" style="text-align:center;color:#8a96a6;padding:22px">데이터 등록 후 표시됩니다.</td></tr>';
-  if($('consultSmallTopBody')) $('consultSmallTopBody').innerHTML='<tr><td colspan="4" style="text-align:center;color:#8a96a6;padding:22px">데이터 등록 후 표시됩니다.</td></tr>';
+  if($('consultTop10CategoryBody')) $('consultTop10CategoryBody').innerHTML='<tr><td colspan="7" style="text-align:center;color:#8a96a6;padding:22px">관리자에서 상담유형 Excel을 등록해 주세요.</td></tr>';
+  if($('consultDetailBody')) $('consultDetailBody').innerHTML='<tr><td colspan="9" style="text-align:center;color:#8a96a6;padding:22px">데이터 등록 후 표시됩니다.</td></tr>';
+  if($('consultMidTopBody')) $('consultMidTopBody').innerHTML='<tr><td colspan="7" style="text-align:center;color:#8a96a6;padding:22px">데이터 등록 후 표시됩니다.</td></tr>';
+  if($('consultSmallTopBody')) $('consultSmallTopBody').innerHTML='<tr><td colspan="7" style="text-align:center;color:#8a96a6;padding:22px">데이터 등록 후 표시됩니다.</td></tr>';
   consultDestroyChart('consultMonthly');
 }
 
@@ -15942,18 +15946,19 @@ function r743JoinZero(cur,prev,s,e,ps,pe){const key=r=>r.channel+'|'+r.code,cm=n
  for(const r of [...prev])if(!cm.has(key(r)))cur.push({...r,count:0,startDate:s,endDate:e,year:+s.slice(0,4)});
  for(const r of [...cur])if(!pm.has(key(r)))prev.push({...r,count:0,startDate:ps,endDate:pe,year:+ps.slice(0,4)});}
 function r743Clear(msg){
+ R74$('consultMonthHelp')?.classList.remove('r7614voc-warning');
  const root=R74$('consulttype');if(!root)return;
  R74$('consultNoData').textContent=msg;R74$('consultNoData').classList.remove('hidden');R74$('consultMonthHelp').textContent=msg;
  r745Visibility();
  consultDestroyChart('consultMonthly');consultDestroyChart('consultTop10Compare');r745ChartState(false);
  for(const id of ['consultTotal','consultPrevChange','consultYoYChange','consultTopCategoryKpi','consultTopIncreaseKpi','consultTotalSub','consultPrevSub','consultYoYSub','consultTopCategoryKpiSub','consultTopIncreaseKpiSub'])if(R74$(id))R74$(id).textContent='-';
- for(const [id,cols] of [['consultTop10CategoryBody',5],['consultDetailBody',10],['consultMidTopBody',4],['consultSmallTopBody',4]]){const el=R74$(id);if(el){const row=document.createElement('tr'),cell=document.createElement('td');cell.colSpan=cols;cell.className='consult-empty';cell.textContent='조회 결과 없음 · 상단 안내 확인';row.append(cell);el.replaceChildren(row);}}
+ for(const [id,cols] of [['consultTop10CategoryBody',7],['consultDetailBody',9],['consultMidTopBody',7],['consultSmallTopBody',7]]){const el=R74$(id);if(el){const row=document.createElement('tr'),cell=document.createElement('td');cell.colSpan=cols;cell.className='consult-empty';cell.textContent='조회 결과 없음 · 상단 안내 확인';row.append(cell);el.replaceChildren(row);}}
  for(const id of ['consultIncreaseBody','consultDecreaseBody'])if(R74$(id))R74$(id).textContent='조회 결과 없음 · 상단 안내 확인';
  for(const id of ['consultDrillCategorySelect','consultCatFilter','consultMidFilter','consultSmallFilter'])if(R74$(id))R74$(id).replaceChildren(new Option('전체',''));
  R74$('consultPeriodDateText').textContent='-'; R74$('consultTop10ChartNote').textContent='조회 결과 없음';
  for(const id of ['consultPrevChange','consultYoYChange']){R74$(id).className='val';R74$(id).style.fontSize='';}
 } 
-function r745Visibility(){const root=R74$('consulttype');if(!root)return;const monthly=R74$('consultModeSelect').value==='monthly';R74$('r766CompareWrap').hidden=monthly;root.querySelector('.consult-kpis-5').classList.toggle('r766-period-kpis',!monthly);for(const el of root.querySelectorAll(':scope > .consult-kpis,:scope > .consult-panel')){el.style.display='';el.classList.toggle('hidden',el.id==='consultMonthlyTrendPanel'&&!monthly);}R74$('consultDetailSectionNum').textContent='5';R74$('consultCompareModeWrap').classList.toggle('hidden',!monthly||R74$('consultMonthSelectLive').value==='all');}
+function r745Visibility(){const root=R74$('consulttype');if(!root)return;const monthly=R74$('consultModeSelect').value==='monthly';R74$('r766CompareWrap').hidden=monthly;root.querySelector('.consult-kpis-5').classList.toggle('r766-period-kpis',!monthly);for(const el of root.querySelectorAll(':scope > .consult-kpis,:scope > .consult-panel')){el.style.display='';el.classList.toggle('hidden',el.id==='consultMonthlyTrendPanel'&&!monthly);}R74$('consultDetailSectionNum').textContent='5';R74$('consultCompareModeWrap').classList.add('hidden');}
 function r745ChartState(ready){for(const id of ['consultMonthlyChart','consultTop10Chart']){const canvas=R74$(id);if(!canvas)continue;const box=canvas.parentElement;box.style.display=ready?'':'none';const label=box.parentElement.querySelector('.r745-chart-empty');if(label)label.classList.toggle('hidden',ready);else if(!ready){const node=document.createElement('div');node.className='r745-chart-empty consult-empty';node.textContent='조회 가능한 데이터가 없습니다.';box.after(node);}}
 }
 function r743Trend(){
@@ -15996,7 +16001,7 @@ async function r766RenderView(cfg,seq,uid,force){
   if(monthPrev!==null){const meta=new Map(current.map(r=>[r.channel+'|'+r.code,r]));for(const r of monthPrevRows){const c=meta.get(r.channel+'|'+r.code);if(c)for(const k of ['category1','category2','category3','inquiry'])r[k]=c[k];}}
   const status=`${monthly?s+' ~ '+e+' · ':''}전년 ${ps} ~ ${pe} (${mode==='date'?'전년동일':'요일보정'}) · ${consultChannelLabel(channel)}${grade==='all'?'':' · '+grade} · 확보 ${ca.covered}/${ca.expected} 채널·일${ca.provisional?' · 잠정 '+ca.provisional+'일':''}${compareOK?'':' · 부분/미확보: 전체 증감률 미산출'}`;
   const snap={key:s+'|'+e,current,prior:previous,compareOK,periods:[],monthly,status,ps,pe,monthPrev,monthPrevRows,viewKey:key,at:Date.now()};r743Snapshot=snap;
-  r745Visibility();r745ChartState(true);R74$('consultTop10ChartNote').textContent='';renderConsultPeriod();R74$('consultMonthHelp').textContent=status;
+  r745Visibility();r745ChartState(true);R74$('consultTop10ChartNote').textContent='';renderConsultPeriod();R74$('consultMonthHelp').textContent=status;R74$('consultMonthHelp').classList.remove('r7614voc-warning');
   if(monthly){
    // Do not hold selected-period table/KPIs until annual graph completes.
    trendMsg.hidden=false;trendMsg.textContent='월별 추이 자료 조회 중…';consultDestroyChart('consultMonthly');
@@ -16006,7 +16011,7 @@ async function r766RenderView(cfg,seq,uid,force){
     trendMsg.hidden=true;r743Trend();
    }catch(err){if(valid()&&r743Snapshot===snap){snap.at=0;trendMsg.textContent='월별 추이 조회 실패 · 새로고침으로 다시 시도 (상담유형 통계는 유지)';}}
   }
- }catch(err){if(valid()){if(retained){r743Snapshot=retained;retained.at=0;R74$('consultMonthHelp').textContent=retained.status+' · 갱신 실패 / 이전 결과 · '+err.message;}else{r743Snapshot=null;r743Clear('VOC 조회 실패 · '+err.message+' · Firestore 권한 및 전체불러오기 확인');}}}
+ }catch(err){if(valid()){if(retained){r743Snapshot=retained;retained.at=0;R74$('consultMonthHelp').textContent='갱신 실패 · 이전 결과 표시 · '+err.message;R74$('consultMonthHelp').classList.add('r7614voc-warning');}else{r743Snapshot=null;r743Clear('VOC 조회 실패 · '+err.message+' · Firestore 권한 및 전체불러오기 확인');}}}
 }
 function renderConsultType(){if(R74$('consulttype')?.classList.contains('active'))return r74view();}
 
@@ -16037,38 +16042,12 @@ function r741init(){const y=R74$('r741Year'),current=+r74date().slice(0,4);y.rep
 function sliceMonthEnd(e,me){return e===r74end(e.slice(0,7))?me:me.slice(0,8)+String(Math.min(+e.slice(8),+me.slice(8))).padStart(2,'0');}
 function r744Controls(){r745Visibility();const m=R74$('consultModeSelect').value==='monthly';R74$('consultMonthlyControls').classList.toggle('hidden',!m);R74$('consultPeriodControls').classList.toggle('hidden',m);if(!R74$('r744Start').value)R74$('r744Start').value=R74$('startDate').value;if(!R74$('r744End').value)R74$('r744End').value=R74$('endDate').value;}
 function r744Range(){if(R74$('consultModeSelect').value==='period')return {s:R74$('r744Start').value,e:R74$('r744End').value};const y=R74$('consultYearSelect').value,m=R74$('consultMonthSelectLive').value,last=dashboardLatestCompletedDate(),s=y+'-'+(m==='all'?'01':String(m).padStart(2,'0'))+'-01',end=m==='all'?y+'-12-31':r74end(s.slice(0,7));return {s,e:end>last?last:end};}
-function r744Init(){const y=R74$('consultYearSelect'),m=R74$('consultMonthSelectLive'),now=+r74date().slice(0,4);y.replaceChildren(...Array.from({length:now-2024},(_,i)=>r74option(String(now-i),String(now-i)+'년')));m.replaceChildren(r74option('all','전체'),...Array.from({length:12},(_,i)=>r74option(String(i+1),String(i+1)+'월')));m.value=String(Math.max(1,+dashboardLatestCompletedDate().slice(5,7)||12));for(const id of ['consultModeSelect','consultYearSelect','consultMonthSelectLive','r766Compare'])R74$(id).onchange=()=>{r744Controls();r74view();};for(const id of ['r744Start','r744End'])R74$(id).onchange=()=>{r74ViewSeq++;r766ViewFlight=null;r743Snapshot=null;r743Clear('기간 변경 · 조회를 눌러 확인하세요.');};R74$('r766Search').onclick=()=>r74view();for(const [id,delta] of [['consultPrevMonthBtn',-1],['consultNextMonthBtn',1]])R74$(id).onclick=()=>{let n=Number(m.value);if(!n)n=delta<0?13:0;n+=delta;if(n<1||n>12){const yy=+y.value+(n<1?-1:1);if(![...y.options].some(o=>+o.value===yy))return;y.value=String(yy);n=n<1?12:1;}m.value=String(n);r74view();};r744Controls();}
+function r744Init(){const y=R74$('consultYearSelect'),m=R74$('consultMonthSelectLive'),now=+r74date().slice(0,4);y.replaceChildren(...Array.from({length:now-2024},(_,i)=>r74option(String(now-i),String(now-i)+'년')));m.replaceChildren(r74option('all','전체'),...Array.from({length:12},(_,i)=>r74option(String(i+1),String(i+1)+'월')));m.value=String(Math.max(1,+dashboardLatestCompletedDate().slice(5,7)||12));for(const id of ['consultModeSelect','consultYearSelect','consultMonthSelectLive','r766Compare'])R74$(id).onchange=()=>{r744Controls();r74view();};for(const id of ['r744Start','r744End'])R74$(id).onchange=()=>{r74ViewSeq++;r766ViewFlight=null;r743Snapshot=null;r743Clear('기간 변경 · 조회를 눌러 확인하세요.');};R74$('r766Search').onclick=()=>r74view(true);for(const [id,delta] of [['consultPrevMonthBtn',-1],['consultNextMonthBtn',1]])R74$(id).onclick=()=>{let n=Number(m.value);if(!n)n=delta<0?13:0;n+=delta;if(n<1||n>12){const yy=+y.value+(n<1?-1:1);if(![...y.options].some(o=>+o.value===yy))return;y.value=String(yy);n=n<1?12:1;}m.value=String(n);r74view();};r744Controls();}
 function r746BulkResult(){const root=R74$('mega137Results');root.querySelector('[data-r746-voc]')?.remove();const line=r74el('div',R74$('r74ImportStatus').textContent);line.dataset.r746Voc='1';root.append(line);}
-function r74init(){r744Init();R74$('r74CollectStart').value='2025-01-01';R74$('r74CollectEnd').value=new Date(Date.parse(r74date())-86400000).toISOString().slice(0,10);R74$('r74Connect').onclick=async()=>{const b=R74$('r74Connect'),i=R74$('r74ImportOnly');b.disabled=i.disabled=true;try{await r74ConnectLocal?.();}finally{b.disabled=i.disabled=false;}};R74$('r74ImportOnly').onclick=()=>r74import();R74$('r743Refresh').onclick=()=>r74view(true);R74$('r743Grade').onchange=()=>r74view();R74$('consultChannelSelect').onchange=()=>r74view();R74$('consultTrendSeriesCount').onchange=r743Trend;R74$('consultTrendYoyMode').onchange=r743Trend;for(const b of document.querySelectorAll('[data-r74-collector]'))b.onclick=()=>r74collector(b.dataset.r74Collector);const original=R74$('megaFolderLoad').onclick,force=R74$('mega137Force').onclick;R74$('megaFolderLoad').onclick=async()=>{if(r74ImportBusy)return;await original();if(!/저장 취소|전체 · 확인 필요:|자동 중단/.test(R74$('mega137Results').textContent)){await r74import(false);r746BulkResult();}};R74$('mega137Force').onclick=async()=>{if(r74ImportBusy)return;await force();if(!/저장 취소|전체 · 확인 필요:|자동 중단/.test(R74$('mega137Results').textContent)){await r74import(true);r746BulkResult();}};
+function r74init(){r744Init();R74$('r74CollectStart').value='2025-01-01';R74$('r74CollectEnd').value=new Date(Date.parse(r74date())-86400000).toISOString().slice(0,10);R74$('r74Connect').onclick=async()=>{const b=R74$('r74Connect'),i=R74$('r74ImportOnly');b.disabled=i.disabled=true;try{await r74ConnectLocal?.();}finally{b.disabled=i.disabled=false;}};R74$('r74ImportOnly').onclick=()=>r74import();R74$('r743Grade').onchange=()=>r74view();R74$('consultChannelSelect').onchange=()=>r74view();R74$('consultTrendSeriesCount').onchange=r743Trend;R74$('consultTrendYoyMode').onchange=r743Trend;for(const b of document.querySelectorAll('[data-r74-collector]'))b.onclick=()=>r74collector(b.dataset.r74Collector);const original=R74$('megaFolderLoad').onclick,force=R74$('mega137Force').onclick;R74$('megaFolderLoad').onclick=async()=>{if(r74ImportBusy)return;await original();if(!/저장 취소|전체 · 확인 필요:|자동 중단/.test(R74$('mega137Results').textContent)){await r74import(false);r746BulkResult();}};R74$('mega137Force').onclick=async()=>{if(r74ImportBusy)return;await force();if(!/저장 취소|전체 · 확인 필요:|자동 중단/.test(R74$('mega137Results').textContent)){await r74import(true);r746BulkResult();}};
  const menu=document.querySelector('.menu');menu.querySelector('button[data-target="consultgrade"]').style.display='none';menu.addEventListener('click',e=>{const id=e.target.closest('button[data-target]')?.dataset.target;if(id==='consulttype')r74view();if(id==='admin'&&r74CollectorActive)r74collector();});r74initMonthly();setInterval(()=>{if(currentRole==='admin'&&auth.currentUser&&r74CollectorActive)r74collector();},3000);onAuthStateChanged(auth,()=>{r766ResetCache();r74ViewOwner='';r74CollectorActive=false;r74CollectorSeq=0;r743Clear('로그인 후 조회해 주세요.');R74$('r74CollectLog').textContent='';r74Csv=[];});}
 r74init();r741init();
-// V1.2: reuse authenticated VOC statistics reader, no local engine dependency.
-async function vocV12Export(){
- const btn=R74$('vocV12Export'),status=R74$('vocV12Status');btn.disabled=true;
- try{
-  const uid=r74admin(), cfg=r766Config();
-  if(cfg.channel!=='all'||cfg.grade!=='all')throw Error('채널 전체 및 학년 전체로 설정해 주세요. DB와 동일한 범위로 분석합니다.');
-  if((Date.parse(cfg.e)-Date.parse(cfg.s))/86400000>365)throw Error('분석기간은 최대 366일입니다.');
-  status.textContent='VOC 원본 통계 조회 중…';
-  const out={schema:'voc-dashboard-code-v1',source:R74COL,mode:cfg.mode,scope:'all_channels_all_grades',periods:{}};
-  for(const [k,s,e] of [['current',cfg.s,cfg.e],['prior',cfg.ps,cfg.pe]]){
-   const data=await r74range(s,e,['call','board'],true);if(auth.currentUser?.uid!==uid||currentRole!=='admin')throw Error('로그인 변경');
-   const channels={};
-   for(const ch of ['call','board']){
-    const a=r74agg(data.filter(m=>m.channel===ch),s,e,'all','',[ch]);const covered=[...a.coverageKeys].map(v=>v.split('|')[1]).sort();
-    const provisional=[];for(const m of data)if(m.channel===ch)for(const [d,v] of Object.entries(m.days||{}))if(d>=s&&d<=e&&v.state==='잠정')provisional.push(d);
-    const rows=[...a.map.values()].map(v=>({code:v.code,meta:[0,1,2,3].map(i=>String(v.meta?.[i]??'')),count:v.n}));
-    // Include known catalog codes with zero only where a channel has coverage.
-    if(covered.length){const seen=new Set(rows.map(r=>r.code));for(const m of data)if(m.channel===ch)for(const [code,meta] of Object.entries(m.catalog||{}))if(!seen.has(code)){seen.add(code);rows.push({code,meta:[0,1,2,3].map(i=>String(meta?.[i]??'')),count:0});}}
-    channels[ch]={covered,provisional:[...new Set(provisional)].sort(),total:a.total,rows};
-   }out.periods[k]={start:s,end:e,channels};
-  }
-  if(!Object.values(out.periods.current.channels).some(c=>c.covered.length))throw Error('당해 VOC 통계 미등록');
-  const url=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=`VOC_V12_${cfg.s}_${cfg.e}_${cfg.mode}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-  status.textContent='통계 JSON 다운로드 완료 · V1.2에서 선택하세요. 미등록/잠정 일자는 파일에 별도 표시됩니다.';
- }catch(e){status.textContent='내보내기 실패: '+e.message;}finally{btn.disabled=false;}
-}
-R74$('vocV12Export').onclick=vocV12Export;
+
 
 (function(){const el=id=>document.getElementById(id);let working=false,epoch=0,folder='';
  function resetSource(){folder='';el('r7612SourceFolder').textContent='로컬 저장 폴더 확인 대기';el('r7612CopyFolder').disabled=true;}
@@ -16987,3 +16966,24 @@ body.dashboard-admin #ai:not(.r63-history-only)>:not(#v145LocalReport):not(#r63P
 </style>
 
 <style id="data-folder-separation-v1">#r74Admin{display:none!important}</style>
+
+<style id="r76141-consult-ui">
+#consulttype #consultMonthHelp{display:none!important}
+#consulttype #consultMonthHelp.r7614voc-warning{display:block!important;flex-basis:100%;color:#9a3412!important}
+#consulttype .consult-analysis-grid,#consulttype .consult-change-grid{gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#consulttype .consult-analysis-card,#consulttype .consult-highlight-box{min-width:0}
+#consulttype .consult-analysis-card .consult-top-table th,#consulttype .consult-analysis-card .consult-top-table td,#consulttype .consult-highlight-box .consult-top-table th,#consulttype .consult-highlight-box .consult-top-table td{padding:8px 9px;font-variant-numeric:tabular-nums;vertical-align:middle}
+#consulttype .consult-top-table .num{text-align:right;white-space:nowrap}
+#consulttype .consult-analysis-card .consult-top-table,#consulttype .consult-highlight-box .consult-top-table{min-width:460px}
+#consulttype .consult-analysis-card .tableWrap,#consulttype .consult-highlight-box .tableWrap{overflow-x:auto}
+#consulttype .consult-change-grid .consult-top-table th:first-child,#consulttype .consult-change-grid .consult-top-table td:first-child{width:36%!important}
+#consulttype .consult-change-grid .consult-top-table th:not(:first-child),#consulttype .consult-change-grid .consult-top-table td:not(:first-child){width:16%!important}
+#consulttype .consult-analysis-card .consult-top-table th:nth-child(1),#consulttype .consult-analysis-card .consult-top-table td:nth-child(1){width:8%!important}
+#consulttype .consult-analysis-card .consult-top-table th:nth-child(2),#consulttype .consult-analysis-card .consult-top-table td:nth-child(2){width:32%!important}
+#consulttype .consult-analysis-card .consult-top-table th:nth-child(n+3),#consulttype .consult-analysis-card .consult-top-table td:nth-child(n+3){width:15%!important}
+#consulttype .consult-top-table th{white-space:normal!important}
+#consulttype #consultCompareModeWrap{justify-content:flex-end}
+@media(max-width:1050px){#consulttype .consult-analysis-grid,#consulttype .consult-change-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style id="r76142-compare-order">#consulttype #consultCompareModeWrap{display:none!important}#consulttype .consult-analysis-card .consult-top-table th:nth-child(2),#consulttype .consult-analysis-card .consult-top-table td:nth-child(2){width:27%!important}#consulttype .consult-analysis-card .consult-top-table th:nth-child(n+3),#consulttype .consult-analysis-card .consult-top-table td:nth-child(n+3){width:13%!important}#consulttype .consult-analysis-card .consult-top-table{min-width:570px}#consulttype .consult-rank-table th.num,#consulttype .consult-rank-table td.num{text-align:right; font-variant-numeric:tabular-nums}#consulttype .consult-rank-table{min-width:620px}</style>
