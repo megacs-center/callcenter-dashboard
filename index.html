@@ -4448,7 +4448,7 @@ body.dashboard-admin #ai.r7612legacy>#r63Published{display:block!important}
         <input class="consult-month-select" type="date" id="r744Start" aria-label="조회 시작일"> ~ <input class="consult-month-select" type="date" id="r744End" aria-label="조회 종료일"><span class="consult-period-date" id="consultPeriodDateText" hidden>-</span>
       </div>
       <div class="consult-filter-unit" id="r766CompareWrap" hidden><span class="consult-month-label">비교기준</span><select class="consult-month-select" id="r766Compare"><option value="weekday">요일보정</option><option value="date">전년동일</option></select></div>
-      <div class="consult-filter-unit"><span class="consult-month-label">학년</span><select class="consult-month-select" id="r743Grade"><option value="all">전체</option><option>고1</option><option>고2</option><option>고3</option><option>N수</option><option>기타</option><option>정보없음</option></select></div><button type="button" class="btn primary" id="r766Search">조회</button><button type="button" class="btn secondary" id="r743Refresh" title="Firestore 원본 다시 조회">새로고침</button><span class="consult-month-help" id="consultMonthHelp">콜·게시판 VOC 누적자료 조회 대기</span>
+      <div class="consult-filter-unit"><span class="consult-month-label">학년</span><select class="consult-month-select" id="r743Grade"><option value="all">전체</option><option>고1</option><option>고2</option><option>고3</option><option>N수</option><option>기타</option><option>정보없음</option></select></div><button type="button" class="btn primary" id="r766Search">조회</button><button type="button" class="btn secondary" id="vocV12Export">V1.2 통합분석 통계 내보내기</button><span id="vocV12Status" role="status" class="sub"></span><button type="button" class="btn secondary" id="r743Refresh" title="Firestore 원본 다시 조회">새로고침</button><span class="consult-month-help" id="consultMonthHelp">콜·게시판 VOC 누적자료 조회 대기</span>
     </div>
   </div>
 
@@ -16013,6 +16013,34 @@ function r746BulkResult(){const root=R74$('mega137Results');root.querySelector('
 function r74init(){r744Init();R74$('r74CollectStart').value='2025-01-01';R74$('r74CollectEnd').value=new Date(Date.parse(r74date())-86400000).toISOString().slice(0,10);R74$('r74Connect').onclick=async()=>{const b=R74$('r74Connect'),i=R74$('r74ImportOnly');b.disabled=i.disabled=true;try{await r74ConnectLocal?.();}finally{b.disabled=i.disabled=false;}};R74$('r74ImportOnly').onclick=()=>r74import();R74$('r743Refresh').onclick=()=>r74view(true);R74$('r743Grade').onchange=()=>r74view();R74$('consultChannelSelect').onchange=()=>r74view();R74$('consultTrendSeriesCount').onchange=r743Trend;R74$('consultTrendYoyMode').onchange=r743Trend;for(const b of document.querySelectorAll('[data-r74-collector]'))b.onclick=()=>r74collector(b.dataset.r74Collector);const original=R74$('megaFolderLoad').onclick,force=R74$('mega137Force').onclick;R74$('megaFolderLoad').onclick=async()=>{if(r74ImportBusy)return;await original();if(!R74$('mega137Results').textContent.includes('저장 취소')){await r74import(false);r746BulkResult();}};R74$('mega137Force').onclick=async()=>{if(r74ImportBusy)return;await force();if(!R74$('mega137Results').textContent.includes('저장 취소')){await r74import(true);r746BulkResult();}};
  const menu=document.querySelector('.menu');menu.querySelector('button[data-target="consultgrade"]').style.display='none';menu.addEventListener('click',e=>{const id=e.target.closest('button[data-target]')?.dataset.target;if(id==='consulttype')r74view();if(id==='admin'&&r74CollectorActive)r74collector();});r74initMonthly();setInterval(()=>{if(currentRole==='admin'&&auth.currentUser&&r74CollectorActive)r74collector();},3000);onAuthStateChanged(auth,()=>{r766ResetCache();r74ViewOwner='';r74CollectorActive=false;r74CollectorSeq=0;r743Clear('로그인 후 조회해 주세요.');R74$('r74CollectLog').textContent='';r74Csv=[];});}
 r74init();r741init();
+// V1.2: reuse authenticated VOC statistics reader, no local engine dependency.
+async function vocV12Export(){
+ const btn=R74$('vocV12Export'),status=R74$('vocV12Status');btn.disabled=true;
+ try{
+  const uid=r74admin(), cfg=r766Config();
+  if(cfg.channel!=='all'||cfg.grade!=='all')throw Error('채널 전체 및 학년 전체로 설정해 주세요. DB와 동일한 범위로 분석합니다.');
+  if((Date.parse(cfg.e)-Date.parse(cfg.s))/86400000>365)throw Error('분석기간은 최대 366일입니다.');
+  status.textContent='VOC 원본 통계 조회 중…';
+  const out={schema:'voc-dashboard-code-v1',source:R74COL,mode:cfg.mode,scope:'all_channels_all_grades',periods:{}};
+  for(const [k,s,e] of [['current',cfg.s,cfg.e],['prior',cfg.ps,cfg.pe]]){
+   const data=await r74range(s,e,['call','board'],true);if(auth.currentUser?.uid!==uid||currentRole!=='admin')throw Error('로그인 변경');
+   const channels={};
+   for(const ch of ['call','board']){
+    const a=r74agg(data.filter(m=>m.channel===ch),s,e,'all','',[ch]);const covered=[...a.coverageKeys].map(v=>v.split('|')[1]).sort();
+    const provisional=[];for(const m of data)if(m.channel===ch)for(const [d,v] of Object.entries(m.days||{}))if(d>=s&&d<=e&&v.state==='잠정')provisional.push(d);
+    const rows=[...a.map.values()].map(v=>({code:v.code,meta:[0,1,2,3].map(i=>String(v.meta?.[i]??'')),count:v.n}));
+    // Include known catalog codes with zero only where a channel has coverage.
+    if(covered.length){const seen=new Set(rows.map(r=>r.code));for(const m of data)if(m.channel===ch)for(const [code,meta] of Object.entries(m.catalog||{}))if(!seen.has(code)){seen.add(code);rows.push({code,meta:[0,1,2,3].map(i=>String(meta?.[i]??'')),count:0});}}
+    channels[ch]={covered,provisional:[...new Set(provisional)].sort(),total:a.total,rows};
+   }out.periods[k]={start:s,end:e,channels};
+  }
+  if(!Object.values(out.periods.current.channels).some(c=>c.covered.length))throw Error('당해 VOC 통계 미등록');
+  const url=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=`VOC_V12_${cfg.s}_${cfg.e}_${cfg.mode}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  status.textContent='통계 JSON 다운로드 완료 · V1.2에서 선택하세요. 미등록/잠정 일자는 파일에 별도 표시됩니다.';
+ }catch(e){status.textContent='내보내기 실패: '+e.message;}finally{btn.disabled=false;}
+}
+R74$('vocV12Export').onclick=vocV12Export;
+
 (function(){const el=id=>document.getElementById(id);let working=false,epoch=0,folder='';
  function resetSource(){folder='';el('r7612SourceFolder').textContent='로컬 저장 폴더 확인 대기';el('r7612CopyFolder').disabled=true;}
  function render(x){for(const k of ['voc','history','semantic']){const v=x.programs[k];el('r768_'+k).textContent=v.running?'실행 중':v.registered?'실행 가능':(v.reason||'경로 등록 필요');}const h=x.history;el('r768HistorySummary').textContent=h?'전처리 DB 등록 확인 · 세부 현황은 아래 03번에서 확인':'등록 DB 확인 필요';el('r7612Total').textContent=h?h.total.toLocaleString()+'건':'—';el('r7612Latest').textContent=h?.last||'—';el('r7612Range').textContent=h?.first&&h?.last?h.first+' ~ '+h.last:'—';el('r7612SourceState').textContent=h?(h.same_source?'전처리 등록 DB와 분석 원본 DB 경로 일치':'전처리 등록 DB와 분석 원본 DB 경로 불일치 · 설정 확인'):'전처리 등록 DB 확인 필요';}
