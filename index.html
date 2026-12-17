@@ -15784,6 +15784,45 @@ const r747run=async()=>{if(busy||!planInfo)return;const old=planInfo;busy=true;c
 q('v143Run').textContent='분석 조회';
 q('v143Run').onclick=async()=>{r764Period.open=false;if(busy||connecting||!authorized()||r764Active)return;if(r767ConfigError){status(r767ConfigError+' · SETUP_V143.bat 실행 후 CONNECTOR 재시작');return;}if(!token){autoRetry143=0;autoPaused143=false;periodTouched63=true;restoreReportAttempted759=true;await auto143();if(!token){status('로컬 연결 필요 · START_V143_CONNECTOR.bat 실행 또는 환경 설정에서 연결');return;}if(r767ConfigError||busy||connecting)return;}r764Active=true;r764KeepCompletion=false;r764PollFails=0;r764Started=performance.now();r764Pct=0;r764Progress(0,'상담자료 및 연결 확인 중');r764Timer=setInterval(()=>{q('r71Elapsed').textContent='경과 시간 '+((performance.now()-r764Started)/1000).toFixed(1)+'초';},200);controls();try{await r747plan();if(!planInfo)throw Error('사전 확인 실패 · 환경 설정의 상세 상태 확인');const p=planInfo,v=p.reuse;if(v.count_error||v.new_upper!==0)throw Error(v.count_error||'무료 조회 가능한 계획이 아닙니다. 상담이력 분석 프로그램에서 준비 상태를 확인하세요.');r764Progress(25,'조회 계획 완료 · Python 엔진 처리 시작');busy=true;controls();const j=await call('run',{ticket:p.ticket,cap:0,approved:true});job=j.job;controls();pollJob();}catch(e){busy=false;invalidate();status('조회 실패 · '+e.message);r764Finish(false,'조회 실패 · 기존 보고서 유지');if(token&&!r767ConfigError&&authorized()&&confirm('현재 자료 조회에 실패했습니다. 동일 기간의 기존 저장 보고서를 조회할까요? 신규 API 0회 · 저장 당시 자료 기준'))await freeReport759(true);}};
 // When the operator explicitly approves the plan, use its existing guarded run handler without re-planning.
+/* VOC_GEMINI_LOCAL_PANEL_V1 -- add within existing authorized dashboard closure. */
+(()=>{
+ const old=q('v143Run');
+ if(!old||document.getElementById('vocGeminiLocalPanel'))return;
+ const panel=document.createElement('div');panel.id='vocGeminiLocalPanel';panel.style.cssText='margin:14px 0;padding:16px;background:#fff;border:1px solid #dce6f1;border-radius:9px;color:#243449;';panel.hidden=true;
+ const title=document.createElement('h3');title.textContent='VOC 심층분석 · Gemini';title.style.cssText='font-size:18px;margin:0 0 8px;color:#285a91';panel.append(title);
+ const info=document.createElement('p');info.textContent='로컬 Gemini DB 분석 프로그램에서 생성한 검토 완료 HTML을 열어 보세요. 이 화면은 결과 조회 전용이며 별도의 API 호출이나 서버 업로드를 하지 않습니다.';info.style.fontSize='14px';panel.append(info);
+ const pick=document.createElement('input');pick.type='file';pick.accept='.html,.htm,text/html';panel.append(pick);
+ const clear=document.createElement('button');clear.type='button';clear.textContent='결과 닫기';clear.className='btn secondary';panel.append(clear);
+ const note=document.createElement('p');note.style.fontSize='13px';panel.append(note);
+ const frame=document.createElement('iframe');frame.title='VOC 심층분석 결과';frame.setAttribute('sandbox','allow-scripts');frame.referrerPolicy='no-referrer';frame.style.cssText='width:100%;height:80vh;min-height:560px;border:0;display:none;background:#fff';panel.append(frame);
+ old.parentElement.insertAdjacentElement('afterend',panel);
+ // Existing Firebase administrator predicate is retained. No new authentication or network endpoint.
+ const allowed=()=>{try{return authorized()&&!!auth.currentUser?.uid}catch{return false}};
+ let owner='',generation=0;
+ const reset=()=>{generation++;frame.removeAttribute('srcdoc');frame.style.display='none';pick.value='';note.textContent='';owner='';};
+ function visibility(){const ok=allowed();if(!ok||(owner&&owner!==auth.currentUser?.uid))reset();panel.hidden=!ok;}
+ clear.addEventListener('click',reset);
+ pick.addEventListener('change',async()=>{
+   if(!allowed()){reset();return}const f=pick.files?.[0];if(!f)return;const uid=auth.currentUser.uid;const g=++generation;frame.removeAttribute('srcdoc');frame.style.display='none';
+   try{
+     if(f.size>15*1024*1024)throw Error('보고서 크기 제한 초과');
+     const template=document.createElement('template');template.innerHTML=await f.text();const doc=template.content;
+     if(!allowed()||auth.currentUser.uid!==uid||generation!==g)return;
+     if(doc.querySelector('title')?.textContent!=='VOC 심층분석'||!doc.querySelector('main')||!doc.querySelector('main nav')||!doc.querySelector('main section'))throw Error('Gemini 심층분석 결과 HTML만 선택하세요.');
+     const main=doc.querySelector('main');
+     // Never run imported code. Strip navigation, active embeds and external resources.
+     const tags=new Set('main header nav section article h1 h2 h3 p div span b strong i br small button details summary table thead tbody tr th td svg circle path polyline line rect text g'.split(' '));
+     main.querySelectorAll('*').forEach(x=>{if(!tags.has(x.localName.toLowerCase()))x.remove()});
+     [main,...main.querySelectorAll('*')].forEach(x=>{for(const a of [...x.attributes])if(!/^(class|id|style|hidden|open|type|colspan|rowspan|role|aria-[a-z-]+|viewbox|width|height|cx|cy|r|x|y|x1|x2|y1|y2|d|points|fill|stroke|stroke-width|stroke-linecap|stroke-dasharray|stroke-dashoffset|transform|font-size|font-weight|text-anchor)$/i.test(a.name))x.removeAttribute(a.name);});
+     const styles=[...doc.querySelectorAll('style')].map(x=>x.textContent).join('\n').replace(/<\/style/gi,'');
+     const safeNav=`<script>const sections=[...document.querySelectorAll('main section')],buttons=[...document.querySelectorAll('main nav button')];function show(i){sections.forEach((s,j)=>s.hidden=j!==i);buttons.forEach((b,j)=>b.classList.toggle('active',j===i))}buttons.forEach((b,i)=>b.addEventListener('click',()=>show(i)));show(0);<\/script>`;
+     frame.srcdoc='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; form-action \'none\'; base-uri \'none\'"><style>'+styles+'</style></head><body>'+main.outerHTML+safeNav+'</body></html>';
+     owner=uid;frame.style.display='block';note.textContent='로컬 보고서 표시 중 · API 0회 · 검토 변경 시 최신 HTML을 다시 열어 주세요.';
+   }catch(e){if(g===generation){reset();note.textContent='결과 표시 실패: '+e.message;}}
+ });
+ visibility();setInterval(visibility,500);
+})();
+
 const r747approved=document.createElement('button');r747approved.type='button';r747approved.className='btn secondary';r747approved.textContent='승인한 한도로 분석 실행';r747approved.onclick=r747run; r747approved.hidden=true; q('v143Plan').hidden=true; q('v143Cap').closest('label').hidden=true; q('v145File').closest('label').hidden=true;
 
 async function r761Evidence(ids){if(!authorized()||!token)return;const source=r761Result;const dlg=document.createElement('dialog');dlg.className='r761drawer';const close=node('button','닫기','btn secondary');close.onclick=()=>dlg.close();const select=document.createElement('select');ids.forEach((id,i)=>select.append(new Option((i+1)+' · '+(source.evidence_index[id]?.date||'')+' · '+id,id)));const content=node('div');dlg.append(close,select,content);document.body.append(dlg);dlg.addEventListener('close',()=>dlg.remove());const draw=async()=>{const id=select.value,ref=source.evidence_index[id];content.replaceChildren(node('p','근거 조회 중'));try{const v=await call('semantic-evidence',{date:ref.date,key:ref.key});if(!dlg.open||select.value!==id||!authorized()||r761Result!==source)return;content.replaceChildren();for(const [label,txt] of [['회원 문의',v.question],['상담 답변',v.answer]]){content.append(node('h3',label));const p=node('p');const at=txt.indexOf(v.meaning.quote);if(at>=0){p.append(document.createTextNode(txt.slice(0,at)),node('mark',v.meaning.quote),document.createTextNode(txt.slice(at+v.meaning.quote.length)));}else p.textContent=txt;content.append(p);}content.append(node('h3','AI 판단'),node('p',v.meaning.intent),node('p',v.meaning.background),node('p','처리 상태: '+v.meaning.status),node('p','인용문 원문 일치 · 해석 별도 검토'));}catch(e){content.replaceChildren(node('p',e.message));}};select.onchange=draw;dlg.showModal();draw();}
