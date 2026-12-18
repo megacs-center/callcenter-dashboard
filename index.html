@@ -5904,7 +5904,7 @@ const $ = id => document.getElementById(id);
 
 const pageVersionParam = window.__pageVersion || (()=>{ try { return sessionStorage.getItem("callcenterPageVersion") || ""; } catch (_) { return ""; } })();
 if (document.getElementById("pageVersion")) {
-  document.getElementById("pageVersion").textContent = "v143.0-R7.6.19" + (pageVersionParam ? " · " + pageVersionParam : "");
+  document.getElementById("pageVersion").textContent = "v143.0-R7.6.20" + (pageVersionParam ? " · " + pageVersionParam : "");
 }
 const count = v => Math.round(Number(v) || 0);
 const fmt = v => Math.round(Number(v)||0).toLocaleString("ko-KR");
@@ -13127,8 +13127,7 @@ onAuthStateChanged(auth, async user=>{
     if(currentRole==="admin"){
       await loadAccessList();
       startAiJobPolling();
-      await refreshAiJobStatus();
-      await renderDataStatusMonitor();
+      await refreshAiJobStatus(); // hidden legacy upload monitor is not fetched on login
     }
   }catch(e){
     console.error(e);
@@ -16155,8 +16154,10 @@ const r747launch=document.createElement('button');r747launch.type='button';r747l
 
 // New dashboard flow: browser files + existing authenticated aggregate statistics only.
 (function(){const el=id=>document.getElementById(id),txt=(id,v)=>el(id).textContent=v; // Keep existing registered import handlers and IDs intact. Only regroup their presentation.
- const fp=el('megaFolderPick'),fs=el('megaFolderStatus'),load=el('megaFolderLoad'),force=el('mega137Force');el('mcAdminFolder').append(fp,fs);el('mcAdminLoad').append(load);const vbtn=document.createElement('button');vbtn.type='button';vbtn.className='btn secondary';vbtn.textContent='VOC 통계만 불러오기';vbtn.onclick=async()=>{vbtn.disabled=true;try{r74admin();if(megaImportBusy||r74ImportBusy||ACTIVE_DATA_STATUS_TYPE||stat136Busy)throw Error('기존 등록 작업이 진행 중입니다.');await r74import(false);txt('mcAdminVocStatus',el('r74ImportStatus').textContent);}catch(e){txt('mcAdminVocStatus',e.message);}finally{vbtn.disabled=false;}};el('mcAdminLoad').append(vbtn);
- const adv=document.createElement('details'),sum=document.createElement('summary');sum.textContent='고급 등록 옵션 · 전체 강제 갱신';adv.append(sum,force);el('mcAdminLoad').after(adv);new MutationObserver(()=>txt('mcAdminVocStatus',el('r74ImportStatus').textContent)).observe(el('r74ImportStatus'),{childList:true,subtree:true,characterData:true});
+ const fp=el('megaFolderPick'),fs=el('megaFolderStatus'),load=el('megaFolderLoad'),force=el('mega137Force');
+ el('mcAdminLoad').append(load,fp);el('mcAdminFolder').append(fs);fp.textContent='폴더 변경';force.hidden=true;
+ new MutationObserver(()=>txt('mcAdminVocStatus',el('r74ImportStatus').textContent)).observe(el('r74ImportStatus'),{childList:true,subtree:true,characterData:true});
+
 })();
 /* VOC_SIMPLE_LOCAL_LINK_V1 */
 (()=>{
@@ -16171,6 +16172,17 @@ const r747launch=document.createElement('button');r747launch.type='button';r747l
  const allowed=()=>{try{return currentRole==='admin'&&!!auth.currentUser?.uid}catch{return false}};let gen=0,owner='',active='',state={},busy=false,shared=false,approval=null;const publish=make('button','공유 승인'),unpublish=make('button','공유 해제'),source=make('select');for(const [v,t] of [['local','로컬 결과'],['shared','공유 결과']])source.append(new Option(t,v));row.insertBefore(source,search);row.append(publish,unpublish);for(const b of [publish,unpublish]){b.type='button';b.className='btn secondary';b.disabled=true;}const collectionName='vocPublishedReportsV1';const readAllowed=()=>!!auth.currentUser&&['admin','user'].includes(currentRole);function validSession(uid){return readAllowed()&&auth.currentUser.uid===uid}const policySafe="<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'\">";
  function reset(){approval=null;publish.textContent='공유용 미리보기';publish.disabled=unpublish.disabled=true;shared=false;gen++;owner='';active='';state={};frame.removeAttribute('srcdoc');frame.style.display='none';list.replaceChildren();note.textContent='';}
  async function api(a,p={}){if(!allowed())throw Error('관리자 로그인 필요');const uid=auth.currentUser.uid,t=await auth.currentUser.getIdToken();if(!allowed()||uid!==auth.currentUser.uid)throw Error('인증 변경');const r=await fetch('http://127.0.0.1:18749/'+a,{method:'POST',headers:{'Content-Type':'application/json','X-Firebase-Id-Token':t},body:JSON.stringify(p),cache:'no-store',credentials:'omit'});const j=await r.json();if(!r.ok)throw Error(j.error||'연결 실패');if(!allowed()||uid!==auth.currentUser.uid)throw Error('인증 변경');return j;}
+ let checkingSystem=false;
+ async function checkSystem(){
+  if(!allowed()||checkingSystem)return;const uid=auth.currentUser.uid;
+  const set=(key,value,cls='')=>{const e=document.getElementById('adminConn_'+key);if(e){e.textContent=value;e.dataset.state=cls}};
+  const n=document.getElementById('adminConnNote');if(!n)return;checkingSystem=true;const btn=document.getElementById('adminConnectionRefresh');btn.disabled=true;
+  for(const k of ['link','collector','analysis','db'])set(k,'확인 중');n.textContent='';
+  try{const j=await api('health');if(!allowed()||auth.currentUser.uid!==uid)return;set('link','연결 정상','ok');for(const k of ['collector','analysis','db'])set(k,j[k]===true?'연결 정상':j[k]===false?'확인 필요':'상태 미지원',j[k]===true?'ok':'warn');n.textContent='확인: '+new Date().toLocaleString('ko-KR');}
+  catch(e){if(allowed()&&auth.currentUser.uid===uid){set('link','연결 확인 필요','warn');for(const k of ['collector','analysis','db'])set(k,'미확인');n.textContent='로컬 연결 서비스 또는 브라우저 접근 권한 확인 · '+e.message;}}
+  finally{checkingSystem=false;btn.disabled=false;}
+ }
+ document.addEventListener('click',e=>{if(e.target.closest('.menu button[data-target="admin"],#adminConnectionRefresh'))checkSystem()});
  const frameHeightScript='<script>(()=>{const emit=()=>{const root=document.querySelector("main")||document.body;const h=Math.ceil(root.getBoundingClientRect().bottom+window.scrollY+12);parent.postMessage({type:"voc-frame-height-7619",height:h},"*")};const boot=()=>{new ResizeObserver(emit).observe(document.querySelector("main")||document.body);emit();document.addEventListener("click",()=>requestAnimationFrame(emit))};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot()})();<\/script>';
  function frameReport(html,policy){frame.style.height='85vh';return html.replace(/<!doctype html>/i,m=>m+policy)+frameHeightScript}
  window.addEventListener('message',e=>{if(e.source!==frame.contentWindow||!readAllowed()||!active||e.data?.type!=='voc-frame-height-7619')return;const h=e.data.height;if(Number.isFinite(h)&&h>0&&h<200000)frame.style.height=Math.max(400,h)+'px'});
@@ -16182,8 +16194,55 @@ const r747launch=document.createElement('button');r747launch.type='button';r747l
  frame.srcdoc=frameReport(j.html,policy);frame.style.display='block';note.textContent='';}catch(e){if(g===gen)note.textContent=e.message}}
  search.onclick=async()=>{reset();const g=gen;try{if(!allowed()||source.value==='shared'){if(!readAllowed())throw Error('로그인 필요');const uid=auth.currentUser.uid;const snap=await sdk_getDocsFromServer(query(collection(firestore,collectionName),where('end','>=',start.value),limit(500)));if(g!==gen||!validSession(uid))return;owner=uid;const rows=snap.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.start<=end.value&&(!kind.value||r.kind===kind.value));for(const r of rows){const b=make('button',r.start+' ~ '+r.end+' · '+r.kind);b.className='btn secondary';b.onclick=async()=>{approval=null;publish.disabled=true;const epoch=++gen;try{const x=await sdk_getDocFromServer(doc(firestore,collectionName,r.id));if(epoch!==gen||!validSession(uid)||!x.exists())return;const v=x.data();if(v.schema!==1||typeof v.html!=='string')throw Error('공유 형식 오류');active=r.id;shared=true;publish.disabled=true;unpublish.disabled=!allowed();frame.srcdoc=frameReport(v.html,policySafe);frame.style.display='block';note.textContent='공유 결과 · 읽기 전용';}catch(e){note.textContent=e.message}};list.append(b);}note.textContent=rows.length+'건 조회';if(rows.length===1)list.firstChild.click();return;}const j=await api('list',{start:start.value,end:end.value,kind:kind.value});if(g!==gen)return;owner=auth.currentUser.uid;for(const r of j.items){const b=make('button',r.start+' ~ '+r.end+' · '+r.title);b.type='button';b.className='btn secondary';b.style.cssText='display:inline-block;margin:4px 6px 4px 0;text-align:left';b.onclick=()=>open(r.id);list.append(b)}note.textContent=j.items.length+'건 조회';if(j.items.length===1)open(j.items[0].id)}catch(e){if(g===gen)note.textContent='조회 실패 · '+e.message}};
  for(const [b,a] of [[launch,'launch-analysis'],[collect,'launch-collector']])b.onclick=async()=>{if(busy)return;busy=true;try{(b===collect?dataNote:note).textContent=(await api(a)).message}catch(e){(b===collect?dataNote:note).textContent=e.message}finally{busy=false}};
- const metricFields=[['raw','원본 등록'],['ok','전처리 완료'],['pending','전처리 대기'],['error','기술 오류'],['hold','검토 보류'],['days','등록 일수']];function metricRender(j={}){metrics.replaceChildren();for(const [k,t] of metricFields){const x=make('div');x.append(make('span',t),make('strong',j[k]==null?'—':Number(j[k]).toLocaleString('ko-KR')+(k==='days'?'일':'건')));metrics.append(x)}}metricRender();document.querySelector('.menu button[data-target="r768Data"]').addEventListener('click',()=>{if(allowed()&&!refresh.disabled)refresh.click()});refresh.onclick=async()=>{if(!allowed()||refresh.disabled)return;refresh.disabled=true;metricRender();dataNote.textContent='조회 중';try{const j=await api('status');if(!allowed())return;metricRender(j);dataNote.textContent=j.note||'운영 DB 읽기 전용 조회'}catch(e){dataNote.textContent='조회 실패 · '+e.message}finally{refresh.disabled=false}};publish.textContent='공유용 미리보기';publish.onclick=async()=>{if(!allowed()||!active)return;const id=active,uid=auth.currentUser.uid;try{if(!shared){const x=await api('publish-preview',{id});if(!validSession(uid)||!allowed()||id!==active)return;frame.srcdoc=frameReport(x.html,policySafe);shared=true;approval={id,uid,x};publish.textContent='공유 승인';note.textContent='공유용 미리보기 · 상담 근거 제외 · 모든 탭을 검토한 뒤 공유 승인을 누르세요.';return;}if(!approval||approval.id!==id||approval.uid!==uid)return;if(!confirm('사내 보안 승인 및 공유용 보고서의 개인정보·내용 검토를 완료했습니까? 일반 사용자에게 공개합니다.'))return;const x=await api('publish-preview',{id});if(x.html!==approval.x.html||!validSession(uid)||!allowed()||id!==active)throw Error('보고서가 변경되었습니다. 다시 조회 후 검토하세요.');await sdk_setDoc(doc(firestore,collectionName,id),{schema:1,start:x.start,end:x.end,kind:x.kind,html:x.html});note.textContent='공유 승인 완료';publish.disabled=true;unpublish.disabled=false;approval=null;}catch(e){note.textContent='공유 실패 · '+e.message}};unpublish.onclick=async()=>{if(!allowed()||!active||!confirm('일반 사용자 공유를 해제할까요?'))return;try{await sdk_deleteDoc(doc(firestore,collectionName,active));reset();note.textContent='공유 해제 완료'}catch(e){note.textContent=e.message}};let lastRole='';function visibility(){const ok=allowed(),read=readAllowed(),role=currentRole;if(role!==lastRole||(owner&&owner!==auth.currentUser?.uid)||!read&&owner){reset();source.value=ok?'local':'shared';lastRole=role;}panel.hidden=!read;newMenu.hidden=!read;launch.hidden=!ok;source.hidden=!ok;publish.hidden=unpublish.hidden=!ok;data.hidden=!ok;if(!ok){source.value='shared';metrics.replaceChildren();dataNote.textContent='';}else if(source.value!=='shared'&&source.value!=='local')source.value='local';}visibility();setInterval(visibility,500);
+ const metricFields=[['raw','원본 등록'],['ok','전처리 완료'],['pending','전처리 대기'],['error','기술 오류'],['hold','검토 보류'],['days','등록 일수']];function metricRender(j={}){metrics.replaceChildren();for(const [k,t] of metricFields){const x=make('div');x.append(make('span',t),make('strong',j[k]==null?'—':Number(j[k]).toLocaleString('ko-KR')+(k==='days'?'일':'건')));metrics.append(x)}}metricRender();let metricTimer=null,metricOwner='';
+ async function loadMetrics(force=false){
+  clearTimeout(metricTimer);if(!allowed()||refresh.disabled)return;
+  const uid=auth.currentUser.uid;refresh.disabled=true;if(metricOwner!==uid){metricRender();metricOwner=uid;}
+  dataNote.textContent='누적 현황 확인 중…';
+  try{const j=await api('status',{refresh:force});if(!allowed()||auth.currentUser.uid!==uid)return;
+    if(j.raw!=null)metricRender(j);dataNote.textContent=j.note||'운영 DB 읽기 전용 조회';
+    if(j.updated_at&&(j.refreshing||j.cache_error))dataNote.textContent+=' · 집계: '+new Date(j.updated_at).toLocaleString('ko-KR');
+    if(j.refreshing&&!j.cache_error&&document.getElementById('r768Data').classList.contains('active'))metricTimer=setTimeout(()=>{if(allowed()&&auth.currentUser.uid===uid&&document.getElementById('r768Data').classList.contains('active'))loadMetrics(false)},12000);
+  }catch(e){if(allowed()&&auth.currentUser.uid===uid)dataNote.textContent='조회 실패 · '+e.message}
+  finally{refresh.disabled=false}
+ }
+ document.querySelector('.menu button[data-target="r768Data"]').addEventListener('click',()=>loadMetrics(false));refresh.onclick=()=>loadMetrics(true);
+ publish.textContent='공유용 미리보기';publish.onclick=async()=>{if(!allowed()||!active)return;const id=active,uid=auth.currentUser.uid;try{if(!shared){const x=await api('publish-preview',{id});if(!validSession(uid)||!allowed()||id!==active)return;frame.srcdoc=frameReport(x.html,policySafe);shared=true;approval={id,uid,x};publish.textContent='공유 승인';note.textContent='공유용 미리보기 · 상담 근거 제외 · 모든 탭을 검토한 뒤 공유 승인을 누르세요.';return;}if(!approval||approval.id!==id||approval.uid!==uid)return;if(!confirm('사내 보안 승인 및 공유용 보고서의 개인정보·내용 검토를 완료했습니까? 일반 사용자에게 공개합니다.'))return;const x=await api('publish-preview',{id});if(x.html!==approval.x.html||!validSession(uid)||!allowed()||id!==active)throw Error('보고서가 변경되었습니다. 다시 조회 후 검토하세요.');await sdk_setDoc(doc(firestore,collectionName,id),{schema:1,start:x.start,end:x.end,kind:x.kind,html:x.html});note.textContent='공유 승인 완료';publish.disabled=true;unpublish.disabled=false;approval=null;}catch(e){note.textContent='공유 실패 · '+e.message}};unpublish.onclick=async()=>{if(!allowed()||!active||!confirm('일반 사용자 공유를 해제할까요?'))return;try{await sdk_deleteDoc(doc(firestore,collectionName,active));reset();note.textContent='공유 해제 완료'}catch(e){note.textContent=e.message}};let lastRole='';function visibility(){const ok=allowed(),read=readAllowed(),role=currentRole;if(role!==lastRole||(owner&&owner!==auth.currentUser?.uid)||!read&&owner){reset();source.value=ok?'local':'shared';lastRole=role;}panel.hidden=!read;newMenu.hidden=!read;launch.hidden=!ok;source.hidden=!ok;publish.hidden=unpublish.hidden=!ok;data.hidden=!ok;if(!ok){source.value='shared';metrics.replaceChildren();dataNote.textContent='';}else if(source.value!=='shared'&&source.value!=='local')source.value='local';}visibility();setInterval(visibility,500);
 })();
+
+function initUnifiedAdmin(){
+ const el=id=>document.getElementById(id),p=el('adminPanel');if(!p||el('adminConnectionCard'))return;
+ const reg=el('newAdminIntro')?.closest('.card.adminbox'),access=el('accessEmail')?.closest('.card'),legacy=el('firestoreUsageMonitor')?.closest('.card.adminbox');
+ if(!reg||!access||!legacy)return;
+ reg.classList.add('adminUnifiedCard');access.classList.add('adminUnifiedCard');
+ for(const c of [...p.children])if(c!==reg&&c!==access)c.classList.add('adminLegacyHidden');
+ const intro=el('newAdminIntro');intro.querySelector('h3').textContent='통합실적 등록';
+ for(const h of intro.querySelectorAll('h4,.mc-grid,:scope > .sub:not(#mcAdminVocStatus)'))h.hidden=true;
+ // Keep the actual folder status; remove the misleading fixed path.
+ intro.querySelector(':scope > .mc-path')?.remove();
+ const actions=el('mcAdminLoad'),folder=el('mcAdminFolder');actions.classList.add('adminUnifiedActions');
+ folder.classList.add('adminUnifiedFolder');
+ const status=document.createElement('div');status.id='adminImportStatus';status.setAttribute('role','status');status.textContent='등록 대기';
+ const summary=document.createElement('div');summary.className='adminImportSummary';summary.append(status,el('mcAdminVocStatus'));
+ const result=el('mega137Results'),detail=document.createElement('details');detail.id='adminImportDetail';const label=document.createElement('summary');label.textContent='처리 상세';detail.append(label,result,el('megaDailyIssueBox'));detail.hidden=true;
+ intro.append(summary,detail);
+ for(const node of [...reg.children])if(node!==intro)node.classList.add('adminLegacyHidden');
+ const accessTitle=access.querySelector('.access-manager-title');if(accessTitle)accessTitle.textContent='사용자 권한';
+ const sys=document.createElement('div');sys.className='card adminbox adminUnifiedCard';sys.id='adminConnectionCard';
+ sys.innerHTML='<div class="adminConnectionHead"><h3>시스템 연결 상태</h3><button type="button" class="btn secondary" id="adminConnectionRefresh">새로고침</button></div><div class="adminConnectionGrid">'+[['link','로컬 연결 서비스'],['collector','데이터 수집 프로그램'],['analysis','VOC 분석 프로그램'],['db','누적 DB']].map(([k,t])=>'<div><span>'+t+'</span><strong id="adminConn_'+k+'">확인 대기</strong></div>').join('')+'</div><p class="sub" id="adminConnNote" role="status"></p>';
+ p.append(sys);
+ // Retain errors and optional details without cluttering initial screen.
+ let uid='',running=false;
+ const activeAdmin=()=>window.__dashboardRole==='admin'&&!!auth.currentUser?.uid;
+ const statusText=()=>{if(!running)return;const t=el('megaDailyStatus').textContent; if(t&&!/파일을 선택|전체 불러오기 결과/.test(t))status.textContent=t;};
+ new MutationObserver(statusText).observe(el('megaDailyStatus'),{childList:true,subtree:true,characterData:true});
+ const load=el('megaFolderLoad'),pick=el('megaFolderPick'),loadAction=load.onclick,pickAction=pick.onclick;
+ load.onclick=async()=>{if(running||!activeAdmin()||megaImportBusy||r74ImportBusy||ACTIVE_DATA_STATUS_TYPE||stat136Busy)return;running=true;const owner=auth.currentUser.uid;status.textContent='전체 자료 확인 및 등록 중…';detail.hidden=true;detail.open=false;el('mcAdminVocStatus').textContent='';try{await loadAction();if(!activeAdmin()||auth.currentUser.uid!==owner)return;const lines=[...result.children].map(x=>x.textContent),total=lines.filter(t=>t.startsWith('전체 ·')).at(-1),voc=result.querySelector('[data-r746-voc]')?.textContent||'';status.textContent=(total||'처리 결과 확인 필요')+' · '+new Date().toLocaleString('ko-KR');el('mcAdminVocStatus').textContent=voc;detail.hidden=!lines.length&&el('megaDailyIssueBox').hidden;detail.open=/확인 필요|저장 취소|자동 중단|파일 없음|부분 반영 [1-9]|오류 [1-9]|제외 [1-9]|미처리 [1-9]/.test(lines.join(' ')+' '+voc);}catch(e){if(activeAdmin()&&auth.currentUser.uid===owner)status.textContent='등록 확인 필요 · '+e.message;}finally{running=false;}};
+ pick.onclick=async()=>{if(running||!activeAdmin())return;await pickAction();if(activeAdmin())status.textContent=el('megaDailyStatus').textContent;};
+ async function prepare(){if(!activeAdmin())return;const id=auth.currentUser.uid;if(uid!==id){uid=id;status.textContent='등록 대기';detail.hidden=true;el('mcAdminVocStatus').textContent='';}try{const h=megaFolderUid===id&&megaFolder?megaFolder:await megaFolderStore(id);if(activeAdmin()&&auth.currentUser.uid===id)el('megaFolderStatus').textContent=h?'연결 폴더: '+h.name:'연결 폴더 미지정 · 폴더 변경을 눌러 지정하세요.';}catch(e){if(activeAdmin()&&auth.currentUser.uid===id)el('megaFolderStatus').textContent='폴더 확인 필요';}}
+ document.querySelector('.menu button[data-target="admin"]')?.addEventListener('click',prepare);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initUnifiedAdmin,{once:true});else initUnifiedAdmin();
 
 </script>
 
@@ -17072,7 +17131,29 @@ let pending=false;function update(){pending=false;document.querySelectorAll('.se
 #consulttype .consult-change-grid .consult-top-table :is(th,td):nth-child(n+2) {width:13%!important;text-align:right;white-space:nowrap!important;overflow-wrap:normal;}
 </style>
 
-<script id="simple-admin-layout">document.addEventListener('DOMContentLoaded',()=>{const p=document.getElementById('adminPanel');if(!p)return;const cards=[...p.children];const reg=p.querySelector('#newAdminIntro')?.closest('.card.adminbox'),access=p.querySelector('#accessEmail')?.closest('.card'),sys=p.querySelector('#firestoreUsageMonitor')?.closest('.card.adminbox');if(!reg||!access||!sys||new Set([reg,access,sys]).size!==3)return;const bar=document.createElement('div');bar.className='simpleAdminTabs';const help=document.createElement('div');help.className='card adminbox';help.innerHTML='<h3>프로그램 연결 설정</h3><p>기존 수집·분석 프로그램 경로는 SETUP_LOCAL.bat에서 설정합니다. 로컬 연결 프로그램 실행 상태를 유지하세요.</p>';p.prepend(bar);p.append(help);const items=[[reg,'통합실적 등록'],[access,'사용자 권한'],[sys,'시스템 관리'],[help,'환경설정']];const h=reg.querySelector('h3');if(h)h.textContent='통합실적 등록';function activate(i){items.forEach(([el],j)=>{el.classList.toggle('simpleAdminInactive',i!==j);bar.children[j].classList.toggle('primary',i===j);bar.children[j].classList.toggle('secondary',i!==j);bar.children[j].setAttribute('aria-pressed',String(i===j))})}items.forEach(([el,t],i)=>{const b=document.createElement('button');b.type='button';b.className='btn secondary';b.textContent=t;b.onclick=()=>activate(i);bar.append(b)});activate(0);});</script><style id="r7618-simple">.menu button[data-target="ai"],.menu button[data-target="voc"],.menu button[data-target="consultgrade"],#ai,#voc{display:none!important}#r768Data > :not(#simpleDataPanel):not(style):not(script),#adminPanel > #r74Admin{display:none!important}#vocSimplePanel[hidden],#simpleDataPanel[hidden],#vocSimplePanel [hidden],.menu button[data-target="vocResultShared"][hidden]{display:none!important}#vocSimplePanel iframe{width:100%;border:0;background:white}#vocSimplePanel input,#vocSimplePanel select{padding:8px;border:1px solid #d7e0eb;border-radius:7px}.simpleMetrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.simpleMetrics>div{padding:16px;background:#f7faff;border:1px solid #dce6f1;border-radius:8px}.simpleMetrics strong{display:block;font-size:22px;margin-top:8px}</style>
+<style id="r7618-simple">.menu button[data-target="ai"],.menu button[data-target="voc"],.menu button[data-target="consultgrade"],#ai,#voc{display:none!important}#r768Data > :not(#simpleDataPanel):not(style):not(script),#adminPanel > #r74Admin{display:none!important}#vocSimplePanel[hidden],#simpleDataPanel[hidden],#vocSimplePanel [hidden],.menu button[data-target="vocResultShared"][hidden]{display:none!important}#vocSimplePanel iframe{width:100%;border:0;background:white}#vocSimplePanel input,#vocSimplePanel select{padding:8px;border:1px solid #d7e0eb;border-radius:7px}.simpleMetrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.simpleMetrics>div{padding:16px;background:#f7faff;border:1px solid #dce6f1;border-radius:8px}.simpleMetrics strong{display:block;font-size:22px;margin-top:8px}</style>
 <style>.simpleAdminFold{margin:12px 0;padding:14px;background:#fff;border:1px solid #dce6f1;border-radius:8px}.simpleAdminFold summary{cursor:pointer;font-size:15px;font-weight:800}.simpleAdminFold[open] summary{margin-bottom:12px}</style>
 
 <style id="r7619-layout">body:has(#vocResultShared.active) .top .filters{display:none!important}#vocSimplePanel>p:empty{display:none}#vocSimplePanel iframe{display:block;width:100%;border:0}#simpleDataPanel{max-width:1400px;margin:0 auto}#simpleDataPanel .simpleDataHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}#simpleDataPanel h2,#simpleDataPanel h3{margin:0}#simpleDataPanel .simpleDataHead:nth-child(2){border-top:1px solid #dce6f1;padding-top:18px}#simpleDataPanel .simpleMetrics{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}#simpleDataPanel[hidden]{display:none!important}#adminPanel .simpleAdminInactive{display:none!important}#adminPanel .simpleAdminTabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}#adminPanel #newAdminIntro .mc-grid{display:none}#adminPanel #newAdminIntro .mc-muted{margin-bottom:8px}</style>
+
+<style id="r7620-admin">
+body:not(.dashboard-admin) #adminPanel{display:none!important}
+body:has(#admin.active) .top .filters{display:none!important}
+#adminPanel .adminLegacyHidden,#adminPanel [hidden],#adminPanel .simpleAdminTabs{display:none!important}
+#adminPanel{max-width:1400px;margin:0 auto}
+#adminPanel .adminUnifiedCard{padding:20px!important;margin-bottom:14px!important}
+#adminPanel .adminUnifiedCard h3,#adminPanel .access-manager-title{font-size:18px!important;font-weight:800;margin:0 0 12px}
+#adminPanel .adminUnifiedFolder{margin:5px 0 12px;color:#53677b;font-size:13px}
+#adminPanel .adminUnifiedActions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 12px}
+#adminPanel .adminImportSummary{padding:10px 12px;border:1px solid #e0e7ef;border-radius:7px;background:#f6f8fb;font-size:13px;color:#344b63;line-height:1.6}
+#adminPanel #mcAdminVocStatus:empty{display:none}
+#adminPanel #adminImportDetail{margin-top:10px;font-size:13px}
+#adminPanel #adminImportDetail summary{cursor:pointer;color:#426581}
+#adminPanel .adminConnectionHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+#adminPanel .adminConnectionHead h3{margin:0}
+#adminPanel .adminConnectionGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+#adminPanel .adminConnectionGrid>div{border:1px solid #dce5ee;border-radius:8px;padding:12px;background:#f7f9fc;font-size:13px}
+#adminPanel .adminConnectionGrid strong{display:block;margin-top:6px;color:#63768a}
+#adminPanel .adminConnectionGrid strong[data-state=ok]{color:#16734b}
+#adminPanel .adminConnectionGrid strong[data-state=warn]{color:#a65a13}
+</style>
