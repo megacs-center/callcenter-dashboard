@@ -5904,7 +5904,7 @@ const $ = id => document.getElementById(id);
 
 const pageVersionParam = window.__pageVersion || (()=>{ try { return sessionStorage.getItem("callcenterPageVersion") || ""; } catch (_) { return ""; } })();
 if (document.getElementById("pageVersion")) {
-  document.getElementById("pageVersion").textContent = "v143.0-R7.6.24" + (pageVersionParam ? " · " + pageVersionParam : "");
+  document.getElementById("pageVersion").textContent = "v143.0-R7.6.25" + (pageVersionParam ? " · " + pageVersionParam : "");
 }
 const count = v => Math.round(Number(v) || 0);
 const fmt = v => Math.round(Number(v)||0).toLocaleString("ko-KR");
@@ -16235,7 +16235,38 @@ const r747launch=document.createElement('button');r747launch.type='button';r747l
  // Reuse the complete locally generated report, not a rebuilt DOM. Sandbox + CSP block network, forms, popups and top navigation.
  const policy='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; img-src data:; connect-src \'none\'; form-action \'none\'; base-uri \'none\'">';
  frame.srcdoc=frameReport(j.html,policy);frame.style.display='block';note.textContent='';runAutoSync();}catch(e){if(g===gen)note.textContent=e.message}}
- search.onclick=async()=>{reset();const g=gen;try{if(!allowed()||source.value==='shared'){if(!readAllowed())throw Error('로그인 필요');const uid=auth.currentUser.uid;const snap=await sdk_getDocsFromServer(query(collection(firestore,collectionName),where('end','>=',start.value),limit(500)));if(g!==gen||!validSession(uid))return;owner=uid;const rows=snap.docs.map(d=>({id:d.id,...d.data()})).filter(r=>r.start<=end.value&&(!kind.value||r.kind===kind.value));for(const r of rows){const b=make('button',r.start+' ~ '+r.end+' · '+r.kind);b.className='btn secondary';b.onclick=async()=>{unpublish.disabled=true;const epoch=++gen;try{const x=await sdk_getDocFromServer(doc(firestore,collectionName,r.id));if(epoch!==gen||!validSession(uid)||!x.exists())return;const v=x.data();if(v.schema!==1||typeof v.html!=='string')throw Error('공유 형식 오류');active=r.id;shared=true;unpublish.disabled=true;frame.srcdoc=frameReport(v.html,policySafe);frame.style.display='block';note.textContent='공유 결과 · 읽기 전용';}catch(e){note.textContent=e.message}};list.append(b);}note.textContent=rows.length+'건 조회';if(rows.length===1)list.firstChild.click();return;}const j=await api('list',{start:start.value,end:end.value,kind:kind.value});if(g!==gen)return;owner=auth.currentUser.uid;for(const r of j.items){const b=make('button',r.start+' ~ '+r.end+' · '+r.title);b.type='button';b.className='btn secondary';b.style.cssText='display:inline-block;margin:4px 6px 4px 0;text-align:left';b.onclick=()=>open(r.id);list.append(b)}note.textContent=j.items.length+'건 조회';runAutoSync();if(j.items.length===1)open(j.items[0].id)}catch(e){if(g===gen)note.textContent='조회 실패 · '+e.message}};
+ function resultLabel(r,sharedResult){
+  const title=sharedResult?(r.kind==='custom'?'맞춤형 심층분석':'기본 VOC 심층분석'):(r.title||(r.kind==='custom'?'맞춤형 심층분석':'기본 VOC 심층분석'));
+  return r.start+' ~ '+r.end+' · '+title+(!sharedResult&&r.created?' · '+String(r.created).replace('T',' ').slice(0,16):'');
+ }
+ function showResultChoices(rows,sharedResult,onSelect){
+  list.replaceChildren();
+  if(!rows.length)return;
+  const sorted=rows.slice().sort((a,b)=>Number(b.start===start.value&&b.end===end.value)-Number(a.start===start.value&&a.end===end.value)||String(b.end).localeCompare(String(a.end))||String(b.start).localeCompare(String(a.start))||String(b.created||'').localeCompare(String(a.created||''))||String(a.id).localeCompare(String(b.id)));
+  const picker=make('select');picker.id='vocResultSelect';picker.setAttribute('aria-label','저장된 분석 결과 선택');picker.title='저장된 분석 결과 선택';
+  const placeholder=new Option('분석 결과 선택 ('+sorted.length+'건)','',true,true);placeholder.disabled=true;picker.append(placeholder);
+  const counts=new Map(),numbered=new Map();for(const r of sorted){const label=resultLabel(r,sharedResult);counts.set(label,(counts.get(label)||0)+1)}
+  for(const r of sorted){const label=resultLabel(r,sharedResult),n=(numbered.get(label)||0)+1;numbered.set(label,n);picker.append(new Option(label+(counts.get(label)>1?' · 결과 '+n+'/'+counts.get(label):''),r.id));}
+  picker.onchange=()=>{const selected=sorted.find(r=>r.id===picker.value);if(selected)onSelect(selected.id);};
+  list.append(picker);
+  if(sorted.length===1){picker.value=sorted[0].id;picker.onchange();}
+ }
+ search.onclick=async()=>{reset();const g=gen;try{
+  if(!start.value||!end.value||start.value>end.value)throw Error('조회 기간 확인');
+  if(!allowed()||source.value==='shared'){
+   if(!readAllowed())throw Error('로그인 필요');const uid=auth.currentUser.uid;
+   const snap=await sdk_getDocsFromServer(query(collection(firestore,collectionName),where('end','>=',start.value),limit(500)));
+   if(g!==gen||!validSession(uid))return;owner=uid;
+   const rows=snap.docs.map(d=>{const v=d.data();return {id:d.id,start:v.start,end:v.end,kind:v.kind};}).filter(r=>r.start<=end.value&&(!kind.value||r.kind===kind.value));
+   note.textContent=rows.length+'건 조회'+(snap.docs.length===500?' · 최대 500개 후보 조회, 기간을 좁혀 확인':'');
+   showResultChoices(rows,true,async id=>{
+    unpublish.disabled=true;const epoch=++gen;active='';frame.removeAttribute('srcdoc');frame.style.display='none';note.textContent='공유 결과 불러오는 중';
+    try{const x=await sdk_getDocFromServer(doc(firestore,collectionName,id));if(epoch!==gen||!validSession(uid))return;if(!x.exists())throw Error('공유 해제된 결과입니다');const v=x.data();if(v.schema!==1||typeof v.html!=='string')throw Error('공유 형식 오류');active=id;shared=true;unpublish.disabled=true;frame.srcdoc=frameReport(v.html,policySafe);frame.style.display='block';note.textContent='공유 결과 · 읽기 전용';}catch(e){if(epoch===gen)note.textContent=e.message}
+   });return;
+  }
+  const j=await api('list',{start:start.value,end:end.value,kind:kind.value});if(g!==gen||!allowed())return;owner=auth.currentUser.uid;
+  note.textContent=j.items.length+'건 조회'+(j.items.length===500?' · 최대 500건, 기간을 좁혀 확인':'');showResultChoices(j.items,false,id=>open(id));runAutoSync();
+ }catch(e){if(g===gen)note.textContent='조회 실패 · '+e.message}};
  for(const [b,a] of [[launch,'launch-analysis'],[collect,'launch-collector']])b.onclick=async()=>{if(busy)return;busy=true;try{(b===collect?dataNote:note).textContent=(await api(a)).message}catch(e){(b===collect?dataNote:note).textContent=e.message}finally{busy=false}};
  const metricFields=[['raw','원본 등록'],['ok','전처리 완료'],['pending','전처리 대기'],['error','기술 오류'],['hold','검토 보류'],['days','등록 일수']];function metricRender(j={}){metrics.replaceChildren();for(const [k,t] of metricFields){const x=make('div');x.append(make('span',t),make('strong',j[k]==null?'—':Number(j[k]).toLocaleString('ko-KR')+(k==='days'?'일':'건')));metrics.append(x)}}metricRender();let metricTimer=null,metricOwner='';
  async function loadMetrics(force=false){
@@ -17217,9 +17248,9 @@ body:has(#admin.active) .top .filters{display:none!important}
 <style id="r7623-full-width">
 #vocResultShared,#vocSimplePanel{width:100%;max-width:none;min-width:0;box-sizing:border-box}
 #vocResultToolbar{width:100%;box-sizing:border-box}
-#vocResultChooser{display:flex;flex:1 1 240px;align-items:center;flex-wrap:wrap;gap:6px;min-width:0;max-width:100%;max-height:124px;overflow-y:auto}
+#vocResultChooser{display:flex;flex:1 1 320px;align-items:center;min-width:0;max-width:100%;width:100%}
 #vocResultChooser:empty{display:none}
-#vocResultChooser>button{margin:0!important;max-width:100%;white-space:normal;text-align:left;overflow-wrap:anywhere}
+#vocResultChooser>select{margin:0!important;width:100%;max-width:100%;min-width:0;text-overflow:ellipsis;cursor:pointer}
 #vocSimplePanel iframe{display:block;width:100%!important;max-width:none!important;min-width:0;margin:14px 0 0!important;padding:0;border:0;box-sizing:border-box}
 #adminPanel{width:100%;max-width:none!important;min-width:0;margin:0!important;box-sizing:border-box}
 #adminPanel>#simpleDataPanel,#adminPanel>#dataRegistrationCard,#adminPanel>.adminUnifiedCard{width:100%;max-width:none!important;min-width:0;margin:0 0 14px!important;box-sizing:border-box}
